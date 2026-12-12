@@ -43,7 +43,7 @@ min-height:100%;
     height:100%;
 }
 
-/* Aura 3D Era Background */
+/* Aura 3D Era Background + Hạt li ti */
 #aura-bg {
     position: fixed;
     inset: -6%;
@@ -69,6 +69,37 @@ min-height:100%;
     transform: perspective(650px) rotateX(58deg) translateY(12%) translateZ(0);
     transform-origin: center center;
     opacity: 0.28;
+}
+
+#aura-particles {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.aura-particle {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.85), 0 0 12px rgba(0, 245, 212, 0.65);
+    animation: particleFloat linear infinite;
+    will-change: transform, opacity;
+}
+
+@keyframes particleFloat {
+    0% {
+        transform: translate3d(0, 12px, 0) scale(0.7);
+        opacity: 0.15;
+    }
+    50% {
+        opacity: 0.95;
+    }
+    100% {
+        transform: translate3d(0, -34px, 0) scale(1.15);
+        opacity: 0.1;
+    }
 }
 
 @keyframes aura3dField {
@@ -585,6 +616,28 @@ flash_title()
 		}, { passive: false });
 	})();
 
+	// Tạo các hạt li ti lấp lánh nền aura
+	(function(){
+		var host = document.getElementById('aura-particles');
+		if (!host) return;
+		var colors = ['#ffffff', '#00f5d4', '#ff2a85', '#ffe600', '#00bbf9'];
+		for (var i = 0; i < 34; i++) {
+			var dot = document.createElement('span');
+			var sz = 2 + (i % 4);
+			var col = colors[i % colors.length];
+			dot.className = 'aura-particle';
+			dot.style.width = sz + 'px';
+			dot.style.height = sz + 'px';
+			dot.style.left = ((i * 29) % 98) + '%';
+			dot.style.top = ((i * 23) % 96) + '%';
+			dot.style.background = col;
+			dot.style.boxShadow = '0 0 6px ' + col;
+			dot.style.animationDuration = (3.2 + (i % 5) * 0.9) + 's';
+			dot.style.animationDelay = ((i % 7) * -0.6) + 's';
+			host.appendChild(dot);
+		}
+	})();
+
 	function scrollTypewriterAndMenuToTop(){
 		var box = document.getElementById('typewriterScrollBox');
 		if (box) box.scrollTop = 0;
@@ -862,6 +915,7 @@ function dongy()
 
 <div id="aura-bg"></div>
 <div id="aura-grid-3d"></div>
+<div id="aura-particles"></div>
 
 <div class="mobile-question-box">
 	<h1>Em Có Yêu Anh Không ?</h1>
@@ -931,7 +985,7 @@ function dongy()
 			<div class="name-preview-box" id="generatedNamePreviewOut">▁▁⌇ Nội dung ⓋTên của bạn <img src="111.gif" alt="111" class="sparkle-gif-icon" /></div>
 		</div>
 
-		<div class="menu-hint-text" id="menuModeHint">Đang dùng mẫu chữ có sẵn + 111.gif. Bấm "Thu gọn" để thu nhỏ thẻ menu.</div>
+		<div class="menu-hint-text" id="menuModeHint">Đang dùng mẫu chữ có sẵn + 111.gif + hạt li ti. Bấm "Thu gọn" để thu nhỏ thẻ menu.</div>
 	</div>
 </div>
 
@@ -1238,7 +1292,7 @@ function selectTextMode(mode){
 	var hint = document.getElementById('menuModeHint');
 
 	if (mode === 'preset') {
-		if (hint) hint.textContent = 'Đang chạy mẫu chữ có sẵn + 111.gif.';
+		if (hint) hint.textContent = 'Đang chạy mẫu chữ có sẵn + 111.gif + hạt li ti.';
 		startCustomTypewriter(presetMensaje, 'Mẫu có sẵn: Anh yêu em... nhiều lắm...');
 	} else if (mode === 'custom') {
 		if (hint) hint.textContent = 'Nhập câu chữ theo ý bạn rồi bấm "Áp dụng & ghi".';
