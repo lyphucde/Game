@@ -206,7 +206,7 @@ min-height:100%;
 }
 
 .layermensaje.aura-typing,
-.layermensaje.aura-typing * {
+.layermensaje.aura-typing *:not(.gif-112-highlight) {
     background-image: linear-gradient(90deg, #ff2a85, #ff8a00, #ffe600, #00f5d4, #00bbf9, #9b5de5, #ff2a85) !important;
     background-size: 200% auto !important;
     -webkit-background-clip: text !important;
@@ -215,6 +215,31 @@ min-height:100%;
     -webkit-text-fill-color: transparent !important;
     animation: auraTextFlow 6s linear infinite !important;
     will-change: background-position;
+}
+
+/* Chữ nổi có nền 112.gif */
+.gif-112-highlight,
+.layermensaje.aura-typing .gif-112-highlight,
+.name-preview-box .gif-112-highlight {
+    display: inline-block !important;
+    color: #FF0000 !important;
+    -webkit-text-fill-color: #FF0000 !important;
+    font-weight: bold !important;
+    background-image: url("112.gif") !important;
+    background-color: rgba(255, 0, 0, 0.28) !important;
+    background-position: center !important;
+    background-size: cover !important;
+    -webkit-background-clip: initial !important;
+    background-clip: initial !important;
+    animation: none !important;
+    padding: 1px 6px !important;
+    border-radius: 6px !important;
+    border: 1px solid rgba(255, 230, 128, 0.75) !important;
+    text-shadow:
+        0 1px 0 #ffffff,
+        0 2px 4px rgba(0, 0, 0, 0.95),
+        0 0 10px rgba(255, 50, 50, 0.9) !important;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.55) !important;
 }
 
 @keyframes auraTextFlow {
@@ -660,7 +685,7 @@ flash_title()
 		'Thích em đến mức chẳng cần tìm thêm bất kỳ lý do nào khác.',
 		'Nụ cười của em có sức mạnh làm tan chảy mọi muộn phiền.',
 		'Mỗi khoảnh khắc bên em đều đáng trân quý như ngọc ngà.',
-		'Em là bản nhạc hay nhất mà anh muốn nghe mãi không chán.',
+		'Em là bản nhạc hay nhất mà anh muốn nghe lặp lại cả đời.',
 		'Gặp được em là duyên, giữ được em là điều anh luôn trân trọng.',
 		'Trái tim nhỏ bé nhưng chứa cả thế giới dịu dàng của em.',
 		'Thương em trọn vẹn, từ lúc em cười tươi tới lúc em làm nũng.',
@@ -755,6 +780,7 @@ flash_title()
 
 	// 5 mẫu tên đầy đủ theo các định dạng đã gửi + chữ cái ô vuông 🇦 🇧 🇨...
 	var nameStyleIndex = 0;
+	var gifHighlightEnabled = false;
 	var nameStyleLabels = [
 		'Mẫu 1: Viền ▁▁⌇ + Ⓥ',
 		'Mẫu 2: ✿ ♬ 亗 ★',
@@ -784,6 +810,18 @@ flash_title()
 		return '[b][c][ff9000]▁[ffffff]▁[808080]⌇ [FF6600]' + contentVal + ' [C][B][FFD319]Ⓥ[EE82EE]' + nameVal;
 	}
 
+	function escapeHtmlAttr(str){
+		return String(str || '')
+			.replace(/&/g, '&amp;')
+			.replace(/"/g, '&quot;')
+			.replace(/</g, '&lt;')
+			.replace(/>/g, '&gt;');
+	}
+
+	function wrapGif112Text(innerHtml){
+		return '<span class="gif-112-highlight" style="color: red; font-weight: bold; color:#FF0000;background: url(112.gif)">' + innerHtml + '</span>';
+	}
+
 	function renderHexColorPreviewHtml(rawCode){
 		var str = String(rawCode || '')
 			.replace(/&/g, '&amp;')
@@ -799,10 +837,19 @@ flash_title()
 			if (/^\[[0-9a-fA-F]{6}\]$/.test(seg)) {
 				curColor = '#' + seg.slice(1, 7);
 			} else {
-				out += '<span style="color:' + curColor + ';font-weight:700;">' + seg + '</span>';
+				var piece = '<span style="color:' + curColor + ';font-weight:700;">' + seg + '</span>';
+				if (gifHighlightEnabled) {
+					piece = wrapGif112Text(piece);
+				}
+				out += piece;
 			}
 		}
 		return out;
+	}
+
+	function toggleGif112Highlight(){
+		gifHighlightEnabled = !gifHighlightEnabled;
+		generateStyledName(false);
 	}
 
 	function generateStyledName(cycleNext, specificIndex){
@@ -824,9 +871,14 @@ flash_title()
 		var hintEl = document.getElementById('menuModeHint');
 		if (outEl) outEl.textContent = codeStr;
 		if (prevEl) prevEl.innerHTML = renderHexColorPreviewHtml(codeStr);
-		if (hintEl) hintEl.textContent = nameStyleLabels[nameStyleIndex] + ' • Tự ghi & copy ngay.';
 
-		var html = '<b>[ TẠO TÊN • ' + escapePlainText(nameStyleLabels[nameStyleIndex]) + ' ]</b><br><br>' + escapePlainText(codeStr);
+		var gifStatus = gifHighlightEnabled ? ' • Đang bật nền 112.gif' : '';
+		if (hintEl) hintEl.textContent = nameStyleLabels[nameStyleIndex] + gifStatus;
+
+		var typedBody = gifHighlightEnabled
+			? wrapGif112Text(escapePlainText(codeStr))
+			: escapePlainText(codeStr);
+		var html = '<b>[ TẠO TÊN • ' + escapePlainText(nameStyleLabels[nameStyleIndex]) + ' ]</b><br><br>' + typedBody;
 		startCustomTypewriter(html, codeStr.replace(/\r?\n/g, ' / '));
 	}
 
@@ -837,6 +889,9 @@ flash_title()
 			generateStyledName(false);
 			outEl = document.getElementById('generatedNameCodeOut');
 			text = outEl ? outEl.textContent.trim() : '';
+		}
+		if (gifHighlightEnabled) {
+			text = '<span style="color: red; font-weight: bold; color:#FF0000;background: url(112.gif)">' + text + '</span>';
 		}
 		copyTextWithFeedback(text, btnEl, 'Copy mã tên');
 	}
@@ -933,6 +988,7 @@ function dongy()
 				<button type="button" class="menu-small-btn" onclick="generateStyledName(false)">Tạo tên</button>
 				<button type="button" class="menu-small-btn" onclick="generateStyledName(true)">Đổi mẫu (5 mẫu)</button>
 				<button type="button" class="menu-small-btn" onclick="generateStyledName(false, 4)">Ghép 🇦🇧🇨</button>
+				<button type="button" class="menu-small-btn" onclick="toggleGif112Highlight()">Nền 112.gif</button>
 				<button type="button" class="menu-small-btn" onclick="copyGeneratedNameCode(this)">Copy mã tên</button>
 			</div>
 			<div class="name-code-box" id="generatedNameCodeOut">[b][c][ff9000]▁[ffffff]▁[808080]⌇ [FF6600]Nội dung [C][B][FFD319]Ⓥ[EE82EE]Tên của bạn</div>
@@ -966,9 +1022,9 @@ function dongy()
 presetMensaje= 
 
 
-'<font size="3" face="Courier New" color="#2B65EC"><span style="color: red; font-weight: bold; color:#FF0000;background: url(112.gif)">&nbsp;&nbsp;&nbsp; <span style="color: red; font-weight: bold; color:#FF0000;background: url(112.gif)"> Anh yêu  em... nhiều lắm ...<br><span style="color: red; font-weight: bold; color:#FF0000;background: url(112.gif)"><i class="fas fa-star fa-spin"><img alt="CN" loading="lazy" width="200" height="200" decoding="async" data-nimg="1" style="color:transparent" src="1.webp"/></font>'+' <br>'+ 
+'<font size="3" face="Courier New" color="#2B65EC">&nbsp;&nbsp;&nbsp;  Anh yêu  em... nhiều lắm ...<br></font>'+' <br>'+ 
 
-'<font color="#009933" size="3"><span style="color: red; font-weight: bold; color:#FF0000;background: url(112.gif)">Có những điều thật giản dị và dễ hiểu nhưng đôi khi trong cuộc sống, chúng ta lại phải mất cả một cuộc đời trải nghiệm mới nhận ra nó. Anh cứ  ngỡ mình đã yêu em vì  mái tóc dài, ánh mắt dịu hiền, hay nụ cười hồn nhiên.</font>                <br>           '+
+'<font color="#009933" size="3">Có những điều thật giản dị và dễ hiểu nhưng đôi khi trong cuộc sống, chúng ta lại phải mất cả một cuộc đời trải nghiệm mới nhận ra nó. Anh cứ  ngỡ mình đã yêu em vì  mái tóc dài, ánh mắt dịu hiền, hay nụ cười hồn nhiên.</font>                <br>           '+
 
 '<br>           '+
 
@@ -1283,7 +1339,7 @@ var thinh100Bank = [
 	'Gió thổi mây trôi, còn anh thì trôi thẳng vào lòng em mất rồi.',
 	'Có những câu chuyện kể hoài không chán, nhất là chuyện về chúng mình.',
 	'Bí kíp tối thượng của anh là luôn nhường em và luôn thương em!',
-	'Em là dấu chấm hết cho những ngày buồn tẻ của anh.',
+	'Em là dấu chấm hết cho những ngày cô đơn của anh.',
 	'Chạm nhẹ vào tay em thôi, linh khí trong người đã cuộn sóng.',
 	'Anh không phải nhà thơ, nhưng trước mặt em tự nhiên biết làm thơ.',
 	'Thiên địa bao la, nhưng góc ấm áp nhất của anh là cạnh em.',
