@@ -43,17 +43,17 @@ min-height:100%;
     height:100%;
 }
 
-/* Aura 3D Era Background */
+/* Aura 3D Era Background - Bản nháy màu */
 #aura-bg {
     position: fixed;
     inset: -6%;
     z-index: 0;
     pointer-events: none;
-    background: linear-gradient(130deg, #ff0080, #5b21b6, #00d4ff, #ff7b00, #ff0080);
-    background-size: 260% 260%;
-    animation: aura3dField 16s linear infinite;
-    opacity: 0.72;
-    will-change: background-position;
+    background: linear-gradient(130deg, #ff0080, #5b21b6, #00d4ff, #ff7b00, #10b981, #ff0080);
+    background-size: 320% 320%;
+    animation: auraColorJump 7s ease-in-out infinite;
+    opacity: 0.78;
+    will-change: background-position, filter;
     transform: translateZ(0);
 }
 
@@ -71,10 +71,27 @@ min-height:100%;
     opacity: 0.28;
 }
 
-@keyframes aura3dField {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
+@keyframes auraColorJump {
+    0% {
+        background-position: 0% 25%;
+        filter: hue-rotate(0deg) saturate(1.15);
+    }
+    25% {
+        background-position: 100% 45%;
+        filter: hue-rotate(85deg) saturate(1.35);
+    }
+    50% {
+        background-position: 65% 100%;
+        filter: hue-rotate(175deg) saturate(1.25);
+    }
+    75% {
+        background-position: 15% 65%;
+        filter: hue-rotate(270deg) saturate(1.35);
+    }
+    100% {
+        background-position: 0% 25%;
+        filter: hue-rotate(360deg) saturate(1.15);
+    }
 }
 
 /* Khung 3D Kỷ Nguyên Aura cho phần chữ tự ghi */
@@ -195,7 +212,7 @@ min-height:100%;
     cursor: pointer;
 }
 
-/* Khung chữ tự ghi */
+/* Khung chữ tự ghi + màu chữ aura nháy */
 .layermensaje.aura-typing {
     position: relative;
     margin: 0;
@@ -204,6 +221,27 @@ min-height:100%;
     word-wrap: break-word;
     overflow-wrap: break-word;
     contain: layout style;
+    animation: textAuraCycle 5.5s linear infinite;
+}
+
+@keyframes textAuraCycle {
+    0% { filter: hue-rotate(0deg) brightness(1.06); }
+    25% { filter: hue-rotate(90deg) brightness(1.14); }
+    50% { filter: hue-rotate(180deg) brightness(1.06); }
+    75% { filter: hue-rotate(270deg) brightness(1.14); }
+    100% { filter: hue-rotate(360deg) brightness(1.06); }
+}
+
+/* 111.gif gắn theo từng câu (không gắn từng chữ) */
+.gif-111-sentence,
+.layermensaje.aura-typing .gif-111-sentence {
+    display: inline;
+    background: url(111.gif) repeat;
+    background-color: transparent;
+    padding: 1px 3px;
+    border-radius: 4px;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
 }
 
 /* Chữ đỏ nổi rõ + hiệu ứng hạt lấp lánh 112.gif trên nét chữ (không tạo ô nền) */
@@ -815,17 +853,37 @@ flash_title()
 		return '<span class="gif-112-text" style="color: red; font-weight: bold; color:#FF0000;background: url(112.gif)">' + innerHtml + '</span>';
 	}
 
-	function apply112GifToTypedHtml(rawHtml){
+	function wrapGif111Sentence(sentenceHtml){
+		return '<span class="gif-111-sentence" style="background: url(111.gif) repeat;">' + sentenceHtml + '</span>';
+	}
+
+	// Gắn 111.gif theo từng câu (không gắn vào từng chữ) + giữ 112.gif cho chữ đỏ nổi bật
+	function apply111And112GifToTypedHtml(rawHtml){
 		var clean = String(rawHtml || '')
 			.replace(/<span[^>]*class=["']?gif-112-(?:text|highlight)["']?[^>]*>/gi, '')
+			.replace(/<span[^>]*class=["']?gif-111-sentence["']?[^>]*>/gi, '')
 			.replace(/<\/span>/gi, '');
 		if (!gifHighlightEnabled) return clean;
-		var parts = clean.split(/(<br\s*\/?>)/i);
-		return parts.map(function(part){
-			if (/^<br\s*\/?>$/i.test(part)) return part;
+
+		var lines = clean.split(/(<br\s*\/?>|<\/p\s*>)/i);
+		return lines.map(function(part){
+			if (!part) return '';
+			if (/^(?:<br\s*\/?>|<\/p\s*>)$/i.test(part)) return part;
 			var plainCheck = part.replace(/<[^>]+>/g, '').replace(/&nbsp;/gi, ' ').trim();
 			if (!plainCheck) return part;
-			return wrapGif112Text(part);
+
+			// Tách theo từng câu (dấu chấm câu kết thúc câu), giữ nguyên dấu câu ở cuối câu
+			var sentences = part.split(/([^.!?…]+(?:[.!?…]+|$))/g);
+			return sentences.map(function(s){
+				if (!s) return '';
+				var sPlain = s.replace(/<[^>]+>/g, '').replace(/&nbsp;/gi, ' ').trim();
+				if (!sPlain) return s;
+				var wrappedSentence = wrapGif111Sentence(s);
+				if (/color\s*:\s*(?:red|#ff0000|#ff3333)/i.test(s)) {
+					return wrapGif112Text(wrappedSentence);
+				}
+				return wrappedSentence;
+			}).join('');
 		}).join('');
 	}
 
@@ -875,7 +933,7 @@ flash_title()
 		if (outEl) outEl.textContent = codeStr;
 		if (prevEl) prevEl.innerHTML = renderHexColorPreviewHtml(codeStr);
 
-		var gifStatus = gifHighlightEnabled ? ' • Đang bật chữ 112.gif' : ' • Đang tắt chữ 112.gif';
+		var gifStatus = gifHighlightEnabled ? ' • Đang bật 111.gif (từng câu) & 112.gif' : ' • Đang tắt 111.gif & 112.gif';
 		if (hintEl) hintEl.textContent = nameStyleLabels[nameStyleIndex] + gifStatus;
 
 		var html = '<b>[ TẠO TÊN • ' + escapePlainText(nameStyleLabels[nameStyleIndex]) + ' ]</b><br><br>' + escapePlainText(codeStr);
@@ -988,14 +1046,14 @@ function dongy()
 				<button type="button" class="menu-small-btn" onclick="generateStyledName(false)">Tạo tên</button>
 				<button type="button" class="menu-small-btn" onclick="generateStyledName(true)">Đổi mẫu (5 mẫu)</button>
 				<button type="button" class="menu-small-btn" onclick="generateStyledName(false, 4)">Ghép 🇦🇧🇨</button>
-				<button type="button" class="menu-small-btn" onclick="toggleGif112Highlight()">Chữ 112.gif</button>
+				<button type="button" class="menu-small-btn" onclick="toggleGif112Highlight()">111 &amp; 112.gif</button>
 				<button type="button" class="menu-small-btn" onclick="copyGeneratedNameCode(this)">Copy mã tên</button>
 			</div>
 			<div class="name-code-box" id="generatedNameCodeOut">[b][c][ff9000]▁[ffffff]▁[808080]⌇ [FF6600]Nội dung [C][B][FFD319]Ⓥ[EE82EE]Tên của bạn</div>
 			<div class="name-preview-box" id="generatedNamePreviewOut">▁▁⌇ Nội dung ⓋTên của bạn</div>
 		</div>
 
-		<div class="menu-hint-text" id="menuModeHint">Đang dùng mẫu chữ có sẵn. Bấm "Thu gọn" để thu nhỏ thẻ menu.</div>
+		<div class="menu-hint-text" id="menuModeHint">Đang dùng mẫu chữ có sẵn • 111.gif theo từng câu • Aura nháy màu.</div>
 	</div>
 </div>
 
@@ -1040,7 +1098,7 @@ presetMensaje=
 
 '<p align="left"> <font face="Courier New" color="#333333" size="3">Copyright 2010 by changtraicuibap™<br>Email:hoanghaivnn_hp@yahoo.com or Y!M: hoanghaivnn_hp</font></p>'
 
-mensaje = apply112GifToTypedHtml(presetMensaje);
+mensaje = apply111And112GifToTypedHtml(presetMensaje);
 line = 0;
 cursor = '_';
 rafId = null;
@@ -1223,7 +1281,7 @@ function teclear(){
 }
 
 function startCustomTypewriter(newHtml, historyLabel){
-	mensaje = apply112GifToTypedHtml(newHtml);
+	mensaje = apply111And112GifToTypedHtml(newHtml);
 	line = 0;
 	cursor = '_';
 	userScrolledUp = true;
