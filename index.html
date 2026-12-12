@@ -43,17 +43,17 @@ min-height:100%;
     height:100%;
 }
 
-/* Aura 3D Era Background - Nhảy màu */
+/* Aura 3D Era Background */
 #aura-bg {
     position: fixed;
     inset: -6%;
     z-index: 0;
     pointer-events: none;
-    background: linear-gradient(130deg, #ff0080, #5b21b6, #00d4ff, #ff7b00, #10b981, #ff0080);
-    background-size: 320% 320%;
-    animation: auraColorJump 7s ease-in-out infinite;
-    opacity: 0.78;
-    will-change: background-position, filter;
+    background: linear-gradient(130deg, #ff0080, #5b21b6, #00d4ff, #ff7b00, #ff0080);
+    background-size: 260% 260%;
+    animation: aura3dField 16s linear infinite;
+    opacity: 0.72;
+    will-change: background-position;
     transform: translateZ(0);
 }
 
@@ -71,27 +71,10 @@ min-height:100%;
     opacity: 0.28;
 }
 
-@keyframes auraColorJump {
-    0% {
-        background-position: 0% 25%;
-        filter: hue-rotate(0deg) saturate(1.15);
-    }
-    25% {
-        background-position: 100% 45%;
-        filter: hue-rotate(85deg) saturate(1.35);
-    }
-    50% {
-        background-position: 65% 100%;
-        filter: hue-rotate(175deg) saturate(1.25);
-    }
-    75% {
-        background-position: 15% 65%;
-        filter: hue-rotate(270deg) saturate(1.35);
-    }
-    100% {
-        background-position: 0% 25%;
-        filter: hue-rotate(360deg) saturate(1.15);
-    }
+@keyframes aura3dField {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
 }
 
 /* Khung 3D Kỷ Nguyên Aura cho phần chữ tự ghi */
@@ -212,54 +195,15 @@ min-height:100%;
     cursor: pointer;
 }
 
-/* Chữ tự ghi: không phủ mảng nền, màu chữ aura nhảy màu + hạt li ti & 111.gif / 112.gif quanh chữ */
+/* Khung chữ tự ghi giữ màu gốc tự nhiên */
 .layermensaje.aura-typing {
     position: relative;
     margin: 0;
-    background: transparent !important;
     font-weight: 700;
-    line-height: 1.75;
+    line-height: 1.65;
     word-wrap: break-word;
     overflow-wrap: break-word;
     contain: layout style;
-    animation: textAuraCycle 5.5s linear infinite;
-}
-
-@keyframes textAuraCycle {
-    0% { filter: hue-rotate(0deg) brightness(1.08); }
-    25% { filter: hue-rotate(90deg) brightness(1.15); }
-    50% { filter: hue-rotate(180deg) brightness(1.08); }
-    75% { filter: hue-rotate(270deg) brightness(1.15); }
-    100% { filter: hue-rotate(360deg) brightness(1.08); }
-}
-
-.aura-char-dot {
-    position: relative;
-    display: inline;
-    text-shadow:
-        0 0 3px rgba(255, 255, 255, 0.9),
-        1px -2px 0 rgba(255, 255, 255, 0.85),
-        -2px 1px 0 rgba(255, 255, 255, 0.8);
-}
-
-.aura-char-dot::after {
-    content: "·";
-    position: relative;
-    top: -0.42em;
-    left: -0.08em;
-    font-size: 0.7em;
-    color: #ffffff;
-    opacity: 0.9;
-    pointer-events: none;
-}
-
-.gif-sparkle-inline {
-    display: inline-block;
-    vertical-align: middle;
-    height: 12px;
-    width: auto;
-    margin: 0 1px;
-    pointer-events: none;
 }
 
 /* Aura 3D button effect */
@@ -979,7 +923,7 @@ function dongy()
 			<div class="name-preview-box" id="generatedNamePreviewOut">▁▁⌇ Nội dung ⓋTên của bạn</div>
 		</div>
 
-		<div class="menu-hint-text" id="menuModeHint">Hạt li ti + 111.gif/112.gif quanh chữ • màu chữ aura nhảy màu. Bấm "Thu gọn" để thu nhỏ thẻ menu.</div>
+		<div class="menu-hint-text" id="menuModeHint">Đang dùng mẫu chữ có sẵn. Bấm "Thu gọn" để thu nhỏ thẻ menu.</div>
 	</div>
 </div>
 
@@ -1040,59 +984,6 @@ function countVisibleChars(htmlStr){
 	return (tmp.textContent || tmp.innerText || '').length;
 }
 
-function attachSparklesAroundText(htmlStr){
-	var container = document.createElement('div');
-	container.innerHTML = String(htmlStr || '');
-	var counter = 0;
-
-	function walkNode(node){
-		if (node.nodeType === 3) {
-			var txt = node.nodeValue || '';
-			if (!txt) return;
-			var frag = document.createDocumentFragment();
-			for (var i = 0; i < txt.length; i++) {
-				var ch = txt.charAt(i);
-				if (ch === ' ' || ch === '\u00a0') {
-					frag.appendChild(document.createTextNode(ch));
-				} else {
-					var sp = document.createElement('span');
-					sp.className = 'aura-char-dot';
-					sp.textContent = ch;
-					frag.appendChild(sp);
-					counter++;
-					if (counter % 28 === 0) {
-						var img111 = document.createElement('img');
-						img111.src = '111.gif';
-						img111.alt = '';
-						img111.className = 'gif-sparkle-inline';
-						frag.appendChild(img111);
-					} else if (counter % 28 === 14) {
-						var img112 = document.createElement('img');
-						img112.src = '112.gif';
-						img112.alt = '';
-						img112.className = 'gif-sparkle-inline';
-						frag.appendChild(img112);
-					}
-				}
-			}
-			node.parentNode.replaceChild(frag, node);
-			return;
-		}
-		if (node.nodeType === 1) {
-			var children = Array.prototype.slice.call(node.childNodes);
-			for (var j = 0; j < children.length; j++) {
-				walkNode(children[j]);
-			}
-		}
-	}
-
-	var rootChildren = Array.prototype.slice.call(container.childNodes);
-	for (var k = 0; k < rootChildren.length; k++) {
-		walkNode(rootChildren[k]);
-	}
-	return container.innerHTML;
-}
-
 function sliceHtmlByVisibleChars(htmlStr, maxVisible){
 	var container = document.createElement('div');
 	container.innerHTML = String(htmlStr || '');
@@ -1123,7 +1014,7 @@ function sliceHtmlByVisibleChars(htmlStr, maxVisible){
 	for (var i = 0; i < rootChildren.length; i++) {
 		walk(rootChildren[i]);
 	}
-	return attachSparklesAroundText(container.innerHTML);
+	return container.innerHTML;
 }
 
 function stripHtmlToPlain(htmlStr){
