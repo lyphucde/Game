@@ -195,56 +195,45 @@ min-height:100%;
     cursor: pointer;
 }
 
-/* Màu aura 3D hiện đại cho chữ tự ghi */
+/* Khung chữ tự ghi */
 .layermensaje.aura-typing {
     position: relative;
     margin: 0;
     font-weight: 700;
+    line-height: 1.65;
     word-wrap: break-word;
     overflow-wrap: break-word;
     contain: layout style;
 }
 
-.layermensaje.aura-typing,
-.layermensaje.aura-typing *:not(.gif-112-highlight) {
-    background-image: linear-gradient(90deg, #ff2a85, #ff8a00, #ffe600, #00f5d4, #00bbf9, #9b5de5, #ff2a85) !important;
-    background-size: 200% auto !important;
-    -webkit-background-clip: text !important;
-    background-clip: text !important;
-    color: transparent !important;
-    -webkit-text-fill-color: transparent !important;
-    animation: auraTextFlow 6s linear infinite !important;
-    will-change: background-position;
-}
-
-/* Chữ nổi có nền 112.gif */
+/* Chữ nổi có nền 112.gif hiện đủ trên mọi chữ tự ghi */
 .gif-112-highlight,
 .layermensaje.aura-typing .gif-112-highlight,
-.name-preview-box .gif-112-highlight {
+.layermensaje.aura-typing span[style*="112.gif"],
+.name-preview-box .gif-112-highlight,
+.name-preview-box span[style*="112.gif"] {
     display: inline-block !important;
+    min-width: 100%;
+    box-sizing: border-box !important;
     color: #FF0000 !important;
     -webkit-text-fill-color: #FF0000 !important;
     font-weight: bold !important;
     background-image: url("112.gif") !important;
-    background-color: rgba(255, 0, 0, 0.28) !important;
-    background-position: center !important;
+    background-color: rgba(255, 0, 0, 0.24) !important;
+    background-repeat: repeat !important;
+    background-position: center center !important;
     background-size: cover !important;
     -webkit-background-clip: initial !important;
     background-clip: initial !important;
     animation: none !important;
-    padding: 1px 6px !important;
-    border-radius: 6px !important;
-    border: 1px solid rgba(255, 230, 128, 0.75) !important;
+    padding: 8px 10px !important;
+    border-radius: 10px !important;
+    border: 1px solid rgba(255, 230, 128, 0.78) !important;
     text-shadow:
         0 1px 0 #ffffff,
-        0 2px 4px rgba(0, 0, 0, 0.95),
-        0 0 10px rgba(255, 50, 50, 0.9) !important;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.55) !important;
-}
-
-@keyframes auraTextFlow {
-    0% { background-position: 0% center; }
-    100% { background-position: 200% center; }
+        0 2px 5px rgba(0, 0, 0, 0.98),
+        0 0 12px rgba(255, 45, 45, 0.95) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55) !important;
 }
 
 /* Aura 3D button effect */
@@ -780,7 +769,7 @@ flash_title()
 
 	// 5 mẫu tên đầy đủ theo các định dạng đã gửi + chữ cái ô vuông 🇦 🇧 🇨...
 	var nameStyleIndex = 0;
-	var gifHighlightEnabled = false;
+	var gifHighlightEnabled = true;
 	var nameStyleLabels = [
 		'Mẫu 1: Viền ▁▁⌇ + Ⓥ',
 		'Mẫu 2: ✿ ♬ 亗 ★',
@@ -810,16 +799,16 @@ flash_title()
 		return '[b][c][ff9000]▁[ffffff]▁[808080]⌇ [FF6600]' + contentVal + ' [C][B][FFD319]Ⓥ[EE82EE]' + nameVal;
 	}
 
-	function escapeHtmlAttr(str){
-		return String(str || '')
-			.replace(/&/g, '&amp;')
-			.replace(/"/g, '&quot;')
-			.replace(/</g, '&lt;')
-			.replace(/>/g, '&gt;');
-	}
-
 	function wrapGif112Text(innerHtml){
 		return '<span class="gif-112-highlight" style="color: red; font-weight: bold; color:#FF0000;background: url(112.gif)">' + innerHtml + '</span>';
+	}
+
+	function apply112GifToTypedHtml(rawHtml){
+		var clean = String(rawHtml || '')
+			.replace(/<span[^>]*class=["']?gif-112-highlight["']?[^>]*>/gi, '')
+			.replace(/<\/span>/gi, '');
+		if (!gifHighlightEnabled) return clean;
+		return wrapGif112Text(clean);
 	}
 
 	function renderHexColorPreviewHtml(rawCode){
@@ -837,14 +826,10 @@ flash_title()
 			if (/^\[[0-9a-fA-F]{6}\]$/.test(seg)) {
 				curColor = '#' + seg.slice(1, 7);
 			} else {
-				var piece = '<span style="color:' + curColor + ';font-weight:700;">' + seg + '</span>';
-				if (gifHighlightEnabled) {
-					piece = wrapGif112Text(piece);
-				}
-				out += piece;
+				out += '<span style="color:' + curColor + ';font-weight:700;">' + seg + '</span>';
 			}
 		}
-		return out;
+		return gifHighlightEnabled ? wrapGif112Text(out) : out;
 	}
 
 	function toggleGif112Highlight(){
@@ -872,13 +857,10 @@ flash_title()
 		if (outEl) outEl.textContent = codeStr;
 		if (prevEl) prevEl.innerHTML = renderHexColorPreviewHtml(codeStr);
 
-		var gifStatus = gifHighlightEnabled ? ' • Đang bật nền 112.gif' : '';
+		var gifStatus = gifHighlightEnabled ? ' • Đang bật nền 112.gif' : ' • Đang tắt nền 112.gif';
 		if (hintEl) hintEl.textContent = nameStyleLabels[nameStyleIndex] + gifStatus;
 
-		var typedBody = gifHighlightEnabled
-			? wrapGif112Text(escapePlainText(codeStr))
-			: escapePlainText(codeStr);
-		var html = '<b>[ TẠO TÊN • ' + escapePlainText(nameStyleLabels[nameStyleIndex]) + ' ]</b><br><br>' + typedBody;
+		var html = '<b>[ TẠO TÊN • ' + escapePlainText(nameStyleLabels[nameStyleIndex]) + ' ]</b><br><br>' + escapePlainText(codeStr);
 		startCustomTypewriter(html, codeStr.replace(/\r?\n/g, ' / '));
 	}
 
@@ -1040,7 +1022,7 @@ presetMensaje=
 
 '<p align="left"> <font face="Courier New" color="#333333" size="3">Copyright 2010 by changtraicuibap™<br>Email:hoanghaivnn_hp@yahoo.com or Y!M: hoanghaivnn_hp</font></p>'
 
-mensaje = presetMensaje;
+mensaje = apply112GifToTypedHtml(presetMensaje);
 line = 0;
 cursor = '_';
 rafId = null;
@@ -1049,6 +1031,45 @@ accChars = 0;
 typeCharsPerSec = 55;
 userScrolledUp = false;
 typedHistory = [];
+
+function countVisibleChars(htmlStr){
+	var tmp = document.createElement('div');
+	tmp.innerHTML = String(htmlStr || '');
+	return (tmp.textContent || tmp.innerText || '').length;
+}
+
+function sliceHtmlByVisibleChars(htmlStr, maxVisible){
+	var container = document.createElement('div');
+	container.innerHTML = String(htmlStr || '');
+	var remaining = Math.max(0, Number(maxVisible) || 0);
+
+	function walk(node){
+		if (node.nodeType === 3) {
+			var txt = node.nodeValue || '';
+			if (remaining <= 0) {
+				node.nodeValue = '';
+			} else if (txt.length > remaining) {
+				node.nodeValue = txt.slice(0, remaining);
+				remaining = 0;
+			} else {
+				remaining -= txt.length;
+			}
+			return;
+		}
+		if (node.nodeType === 1) {
+			var children = Array.prototype.slice.call(node.childNodes);
+			for (var i = 0; i < children.length; i++) {
+				walk(children[i]);
+			}
+		}
+	}
+
+	var rootChildren = Array.prototype.slice.call(container.childNodes);
+	for (var i = 0; i < rootChildren.length; i++) {
+		walk(rootChildren[i]);
+	}
+	return container.innerHTML;
+}
 
 function stripHtmlToPlain(htmlStr){
 	var tmp = document.createElement('div');
@@ -1150,6 +1171,7 @@ function runTypeFrame(now){
 	var target = document.getElementById('ttecleado');
 	if (!target) return;
 
+	var totalVisible = countVisibleChars(mensaje);
 	if (!lastTick) lastTick = now;
 	var dt = Math.min(0.1, (now - lastTick) / 1000);
 	lastTick = now;
@@ -1158,12 +1180,19 @@ function runTypeFrame(now){
 	var stepCount = Math.floor(accChars);
 	if (stepCount > 0) {
 		accChars -= stepCount;
-		line = Math.min(mensaje.length, line + stepCount);
-		var activeCursor = (line >= mensaje.length) ? '' : cursor;
-		target.innerHTML = mensaje.substring(0, line) + activeCursor;
+		line = Math.min(totalVisible, line + stepCount);
+		var partialHtml = sliceHtmlByVisibleChars(mensaje, line);
+		var activeCursor = (line >= totalVisible) ? '' : cursor;
+		if (gifHighlightEnabled && partialHtml.indexOf('</span>') !== -1) {
+			var lastCloseIdx = partialHtml.lastIndexOf('</span>');
+			partialHtml = partialHtml.slice(0, lastCloseIdx) + activeCursor + partialHtml.slice(lastCloseIdx);
+		} else {
+			partialHtml += activeCursor;
+		}
+		target.innerHTML = partialHtml;
 	}
 
-	if (line < mensaje.length) {
+	if (line < totalVisible) {
 		rafId = window.requestAnimationFrame(runTypeFrame);
 	} else {
 		rafId = null;
@@ -1182,7 +1211,7 @@ function teclear(){
 }
 
 function startCustomTypewriter(newHtml, historyLabel){
-	mensaje = newHtml;
+	mensaje = apply112GifToTypedHtml(newHtml);
 	line = 0;
 	cursor = '_';
 	userScrolledUp = true;
@@ -1339,7 +1368,7 @@ var thinh100Bank = [
 	'Gió thổi mây trôi, còn anh thì trôi thẳng vào lòng em mất rồi.',
 	'Có những câu chuyện kể hoài không chán, nhất là chuyện về chúng mình.',
 	'Bí kíp tối thượng của anh là luôn nhường em và luôn thương em!',
-	'Em là dấu chấm hết cho những ngày cô đơn của anh.',
+	'Em là dấu chấm hết cho những ngày buồn tẻ của anh.',
 	'Chạm nhẹ vào tay em thôi, linh khí trong người đã cuộn sóng.',
 	'Anh không phải nhà thơ, nhưng trước mặt em tự nhiên biết làm thơ.',
 	'Thiên địa bao la, nhưng góc ấm áp nhất của anh là cạnh em.',
