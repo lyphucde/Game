@@ -232,16 +232,16 @@ min-height:100%;
     100% { filter: hue-rotate(360deg) brightness(1.08); }
 }
 
-/* 1 dòng = 2 lớp 111.gif + 112.gif chạy đều suốt 1 dòng, không trùng lặp theo từng chữ */
+/* Bám sát theo dòng chữ (không hiện vùng khối rộng), 1 dòng = 2 lớp 111.gif + 112.gif nháy đều */
 .aura-line-sparkle,
 .layermensaje.aura-typing .aura-line-sparkle {
-    position: relative;
-    display: block;
-    width: 100%;
-    box-sizing: border-box;
-    padding: 2px 6px;
-    margin: 2px 0;
-    border-radius: 6px;
+    display: inline;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    padding: 0;
+    margin: 0;
+    border: none;
+    background-color: transparent;
     background-image: url(111.gif), url(112.gif);
     background-repeat: repeat-x, repeat-x;
     background-position: 0px center, 0px center;
@@ -876,7 +876,7 @@ flash_title()
 		return '<span class="aura-line-sparkle">' + lineHtml + '</span>';
 	}
 
-	// 1 dòng = 2 lớp 111.gif + 112.gif chạy dọc cả dòng, không lặp theo từng chữ/câu
+	// Bám sát theo dòng chữ (không hiện vùng khối rộng), 1 dòng = 2 lớp 111.gif + 112.gif nháy đều
 	function apply111And112GifToTypedHtml(rawHtml){
 		var clean = String(rawHtml || '')
 			.replace(/<span[^>]*class=["']?gif-112-(?:text|highlight)["']?[^>]*>/gi, '')
@@ -944,7 +944,7 @@ flash_title()
 		if (outEl) outEl.textContent = codeStr;
 		if (prevEl) prevEl.innerHTML = renderHexColorPreviewHtml(codeStr);
 
-		var gifStatus = gifHighlightEnabled ? ' • 1 dòng = 2 lớp 111+112.gif nháy đều' : ' • Đang tắt hiệu ứng GIF';
+		var gifStatus = gifHighlightEnabled ? ' • Theo dòng chữ • 2 lớp 111+112.gif nháy đều' : ' • Đang tắt hiệu ứng GIF';
 		if (hintEl) hintEl.textContent = nameStyleLabels[nameStyleIndex] + gifStatus;
 
 		var html = '<b>[ TẠO TÊN • ' + escapePlainText(nameStyleLabels[nameStyleIndex]) + ' ]</b><br><br>' + escapePlainText(codeStr);
@@ -1064,7 +1064,7 @@ function dongy()
 			<div class="name-preview-box" id="generatedNamePreviewOut">▁▁⌇ Nội dung ⓋTên của bạn</div>
 		</div>
 
-		<div class="menu-hint-text" id="menuModeHint">1 dòng = 2 lớp 111+112.gif nháy đều • Nhảy màu aura nháy • Giữ nguyên mọi tính năng.</div>
+		<div class="menu-hint-text" id="menuModeHint">Theo dòng chữ • 2 lớp 111+112.gif nháy đều • Nhảy màu aura nháy.</div>
 	</div>
 </div>
 
