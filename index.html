@@ -195,7 +195,7 @@ min-height:100%;
     cursor: pointer;
 }
 
-/* Khung chữ tự ghi giữ màu gốc tự nhiên */
+/* Khung chữ tự ghi */
 .layermensaje.aura-typing {
     position: relative;
     margin: 0;
@@ -204,6 +204,48 @@ min-height:100%;
     word-wrap: break-word;
     overflow-wrap: break-word;
     contain: layout style;
+}
+
+/* Chữ đỏ nổi rõ + hiệu ứng hạt lấp lánh 112.gif trên nét chữ (không tạo ô nền) */
+.gif-112-text,
+.layermensaje.aura-typing .gif-112-text,
+.layermensaje.aura-typing span[style*="112.gif"],
+.name-preview-box .gif-112-text,
+.name-preview-box span[style*="112.gif"] {
+    display: inline !important;
+    color: #FF0000 !important;
+    font-weight: bold !important;
+    background: url(112.gif) repeat !important;
+    background-color: transparent !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    text-shadow:
+        0 0 2px rgba(255, 255, 255, 0.9),
+        1px 1px 0 rgba(255, 180, 180, 0.85),
+        -1px -1px 0 rgba(255, 220, 220, 0.75),
+        2px 0 3px rgba(255, 0, 0, 0.65),
+        0 2px 4px rgba(0, 0, 0, 0.75) !important;
+    animation: sparkle112Pulse 1.4s ease-in-out infinite alternate !important;
+}
+
+@keyframes sparkle112Pulse {
+    0% {
+        text-shadow:
+            0 0 2px rgba(255, 255, 255, 0.85),
+            1px 1px 0 rgba(255, 160, 160, 0.8),
+            -1px 1px 0 rgba(255, 255, 255, 0.55),
+            0 2px 3px rgba(0, 0, 0, 0.75);
+    }
+    100% {
+        text-shadow:
+            0 0 4px rgba(255, 255, 255, 0.98),
+            1px -1px 0 rgba(255, 210, 210, 0.95),
+            -1px 1px 1px rgba(255, 255, 255, 0.85),
+            0 2px 5px rgba(0, 0, 0, 0.85);
+    }
 }
 
 /* Aura 3D button effect */
@@ -708,7 +750,7 @@ flash_title()
 
 	function generateRandomLove100(){
 		var picked = nextUniqueLove100();
-		var html = '<b><font color="#ff3333">[ LỜI YÊU • TỰ SINH 100 CÂU ]</font></b><br><br><font color="#ffffff">' + escapePlainText(picked) + '</font>';
+		var html = '<b>[ LỜI YÊU • TỰ SINH 100 CÂU ]</b><br><br>' + escapePlainText(picked);
 		startCustomTypewriter(html, picked);
 	}
 
@@ -739,6 +781,7 @@ flash_title()
 
 	// 5 mẫu tên đầy đủ theo các định dạng đã gửi + chữ cái ô vuông 🇦 🇧 🇨...
 	var nameStyleIndex = 0;
+	var gifHighlightEnabled = true;
 	var nameStyleLabels = [
 		'Mẫu 1: Viền ▁▁⌇ + Ⓥ',
 		'Mẫu 2: ✿ ♬ 亗 ★',
@@ -768,6 +811,24 @@ flash_title()
 		return '[b][c][ff9000]▁[ffffff]▁[808080]⌇ [FF6600]' + contentVal + ' [C][B][FFD319]Ⓥ[EE82EE]' + nameVal;
 	}
 
+	function wrapGif112Text(innerHtml){
+		return '<span class="gif-112-text" style="color: red; font-weight: bold; color:#FF0000;background: url(112.gif)">' + innerHtml + '</span>';
+	}
+
+	function apply112GifToTypedHtml(rawHtml){
+		var clean = String(rawHtml || '')
+			.replace(/<span[^>]*class=["']?gif-112-(?:text|highlight)["']?[^>]*>/gi, '')
+			.replace(/<\/span>/gi, '');
+		if (!gifHighlightEnabled) return clean;
+		var parts = clean.split(/(<br\s*\/?>)/i);
+		return parts.map(function(part){
+			if (/^<br\s*\/?>$/i.test(part)) return part;
+			var plainCheck = part.replace(/<[^>]+>/g, '').replace(/&nbsp;/gi, ' ').trim();
+			if (!plainCheck) return part;
+			return wrapGif112Text(part);
+		}).join('');
+	}
+
 	function renderHexColorPreviewHtml(rawCode){
 		var str = String(rawCode || '')
 			.replace(/&/g, '&amp;')
@@ -776,7 +837,7 @@ flash_title()
 		str = str.replace(/\[(?:b|c)\]/gi, '');
 		var parts = str.split(/(\[[0-9a-fA-F]{6}\])/g);
 		var out = '';
-		var curColor = '#ffffff';
+		var curColor = '#FF0000';
 		for (var i = 0; i < parts.length; i++) {
 			var seg = parts[i];
 			if (!seg) continue;
@@ -786,7 +847,12 @@ flash_title()
 				out += '<span style="color:' + curColor + ';font-weight:bold;">' + seg + '</span>';
 			}
 		}
-		return out;
+		return gifHighlightEnabled ? wrapGif112Text(out) : out;
+	}
+
+	function toggleGif112Highlight(){
+		gifHighlightEnabled = !gifHighlightEnabled;
+		generateStyledName(false);
 	}
 
 	function generateStyledName(cycleNext, specificIndex){
@@ -808,9 +874,11 @@ flash_title()
 		var hintEl = document.getElementById('menuModeHint');
 		if (outEl) outEl.textContent = codeStr;
 		if (prevEl) prevEl.innerHTML = renderHexColorPreviewHtml(codeStr);
-		if (hintEl) hintEl.textContent = nameStyleLabels[nameStyleIndex];
 
-		var html = '<b><font color="#ff3333">[ TẠO TÊN • ' + escapePlainText(nameStyleLabels[nameStyleIndex]) + ' ]</font></b><br><br>' + renderHexColorPreviewHtml(codeStr);
+		var gifStatus = gifHighlightEnabled ? ' • Đang bật chữ 112.gif' : ' • Đang tắt chữ 112.gif';
+		if (hintEl) hintEl.textContent = nameStyleLabels[nameStyleIndex] + gifStatus;
+
+		var html = '<b>[ TẠO TÊN • ' + escapePlainText(nameStyleLabels[nameStyleIndex]) + ' ]</b><br><br>' + escapePlainText(codeStr);
 		startCustomTypewriter(html, codeStr.replace(/\r?\n/g, ' / '));
 	}
 
@@ -821,6 +889,9 @@ flash_title()
 			generateStyledName(false);
 			outEl = document.getElementById('generatedNameCodeOut');
 			text = outEl ? outEl.textContent.trim() : '';
+		}
+		if (gifHighlightEnabled) {
+			text = '<span style="color: red; font-weight: bold; color:#FF0000;background: url(112.gif)">' + text + '</span>';
 		}
 		copyTextWithFeedback(text, btnEl, 'Copy mã tên');
 	}
@@ -917,6 +988,7 @@ function dongy()
 				<button type="button" class="menu-small-btn" onclick="generateStyledName(false)">Tạo tên</button>
 				<button type="button" class="menu-small-btn" onclick="generateStyledName(true)">Đổi mẫu (5 mẫu)</button>
 				<button type="button" class="menu-small-btn" onclick="generateStyledName(false, 4)">Ghép 🇦🇧🇨</button>
+				<button type="button" class="menu-small-btn" onclick="toggleGif112Highlight()">Chữ 112.gif</button>
 				<button type="button" class="menu-small-btn" onclick="copyGeneratedNameCode(this)">Copy mã tên</button>
 			</div>
 			<div class="name-code-box" id="generatedNameCodeOut">[b][c][ff9000]▁[ffffff]▁[808080]⌇ [FF6600]Nội dung [C][B][FFD319]Ⓥ[EE82EE]Tên của bạn</div>
@@ -929,7 +1001,7 @@ function dongy()
 
 <table id="content" width="100%" cellpadding="14" height="auto">
 <tr>
-<td valign="middle" style="font-weight:bold;">
+<td valign="middle" style="color:#FF0000;font-weight:bold;">
 
 <div class="typewriter-frame">
 	<div class="typewriter-frame-header">
@@ -968,7 +1040,7 @@ presetMensaje=
 
 '<p align="left"> <font face="Courier New" color="#333333" size="3">Copyright 2010 by changtraicuibap™<br>Email:hoanghaivnn_hp@yahoo.com or Y!M: hoanghaivnn_hp</font></p>'
 
-mensaje = presetMensaje;
+mensaje = apply112GifToTypedHtml(presetMensaje);
 line = 0;
 cursor = '_';
 rafId = null;
@@ -1151,7 +1223,7 @@ function teclear(){
 }
 
 function startCustomTypewriter(newHtml, historyLabel){
-	mensaje = String(newHtml || '');
+	mensaje = apply112GifToTypedHtml(newHtml);
 	line = 0;
 	cursor = '_';
 	userScrolledUp = true;
@@ -1253,7 +1325,7 @@ function applyCustomText(){
 	var ta = document.getElementById('customTypeText');
 	var raw = ta ? ta.value.trim() : '';
 	if (!raw) return;
-	startCustomTypewriter('<font color="#ffffff">' + escapePlainText(raw) + '</font>', raw);
+	startCustomTypewriter(escapePlainText(raw), raw);
 }
 
 // 100 câu thả thính chọn lọc (hài hước • tình yêu • tiên hiệp/võ lâm)
@@ -1512,13 +1584,13 @@ function nextUniqueFunnyPoem(){
 
 function generateRandomThinh(){
 	var picked = nextUniqueThinh();
-	var html = '<b><font color="#00f5d4">[ THẢ THÍNH AURA ]</font></b><br><br><font color="#ffffff">' + escapePlainText(picked) + '</font>';
+	var html = '<b>[ THẢ THÍNH AURA ]</b><br><br>' + escapePlainText(picked);
 	startCustomTypewriter(html, picked);
 }
 
 function generateRandomFunnyPoem(){
 	var pickedPoem = nextUniqueFunnyPoem();
-	var html = '<b><font color="#ffe600">[ THƠ HÀI • YÊU THẢ THÍNH ]</font></b><br><br><font color="#ffffff">' + escapePlainText(pickedPoem) + '</font>';
+	var html = '<b>[ THƠ HÀI • YÊU THẢ THÍNH ]</b><br><br>' + escapePlainText(pickedPoem);
 	startCustomTypewriter(html, pickedPoem.replace(/\r?\n/g, ' / '));
 }
 
