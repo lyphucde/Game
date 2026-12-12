@@ -200,40 +200,37 @@ min-height:100%;
     position: relative;
     margin: 0;
     font-weight: 700;
-    line-height: 1.65;
+    line-height: 1.85;
     word-wrap: break-word;
     overflow-wrap: break-word;
     contain: layout style;
 }
 
-/* Chữ nổi có nền 112.gif hiện đủ trên mọi chữ tự ghi */
+/* Nền chữ 112.gif ôm gọn theo chữ, chữ đỏ nổi rõ */
 .gif-112-highlight,
 .layermensaje.aura-typing .gif-112-highlight,
 .layermensaje.aura-typing span[style*="112.gif"],
 .name-preview-box .gif-112-highlight,
 .name-preview-box span[style*="112.gif"] {
-    display: inline-block !important;
-    min-width: 100%;
-    box-sizing: border-box !important;
+    display: inline !important;
+    -webkit-box-decoration-break: clone !important;
+    box-decoration-break: clone !important;
     color: #FF0000 !important;
     -webkit-text-fill-color: #FF0000 !important;
     font-weight: bold !important;
     background-image: url("112.gif") !important;
-    background-color: rgba(255, 0, 0, 0.24) !important;
+    background-color: rgba(255, 0, 0, 0.18) !important;
     background-repeat: repeat !important;
     background-position: center center !important;
-    background-size: cover !important;
     -webkit-background-clip: initial !important;
     background-clip: initial !important;
     animation: none !important;
-    padding: 8px 10px !important;
-    border-radius: 10px !important;
-    border: 1px solid rgba(255, 230, 128, 0.78) !important;
+    padding: 2px 5px !important;
+    border-radius: 5px !important;
     text-shadow:
         0 1px 0 #ffffff,
-        0 2px 5px rgba(0, 0, 0, 0.98),
-        0 0 12px rgba(255, 45, 45, 0.95) !important;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55) !important;
+        0 2px 4px rgba(0, 0, 0, 0.98),
+        0 0 8px rgba(255, 40, 40, 0.95) !important;
 }
 
 /* Aura 3D button effect */
@@ -467,7 +464,7 @@ min-height:100%;
     background: rgba(255, 255, 255, 0.08);
     border: 1px dashed rgba(255, 255, 255, 0.25);
     font-size: 13px;
-    line-height: 1.45;
+    line-height: 1.85;
     color: #ffffff;
     word-break: break-word;
     white-space: pre-line;
@@ -808,7 +805,12 @@ flash_title()
 			.replace(/<span[^>]*class=["']?gif-112-highlight["']?[^>]*>/gi, '')
 			.replace(/<\/span>/gi, '');
 		if (!gifHighlightEnabled) return clean;
-		return wrapGif112Text(clean);
+		var lines = clean.split(/<br\s*\/?>/i);
+		return lines.map(function(linePart){
+			var plainCheck = linePart.replace(/<[^>]+>/g, '').replace(/&nbsp;/gi, ' ').trim();
+			if (!plainCheck) return linePart;
+			return wrapGif112Text(linePart);
+		}).join('<br>');
 	}
 
 	function renderHexColorPreviewHtml(rawCode){
