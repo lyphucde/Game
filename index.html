@@ -232,40 +232,39 @@ min-height:100%;
     100% { filter: hue-rotate(360deg) brightness(1.08); }
 }
 
-/* Hạt li ti + 111.gif phủ hết 1 dòng (không gắn từng chữ, không trùng lặp ở đầu/cuối câu) */
+/* 1 dòng = 2 lớp 111.gif + 112.gif chạy đều suốt 1 dòng, không trùng lặp theo từng chữ */
 .aura-line-sparkle,
 .layermensaje.aura-typing .aura-line-sparkle {
     position: relative;
     display: block;
     width: 100%;
     box-sizing: border-box;
-    padding: 1px 6px;
-    margin: 1px 0;
+    padding: 2px 6px;
+    margin: 2px 0;
     border-radius: 6px;
-    background-image:
-        radial-gradient(circle, rgba(255, 255, 255, 0.92) 1px, transparent 1.4px),
-        radial-gradient(circle, rgba(0, 245, 212, 0.85) 1px, transparent 1.5px),
-        radial-gradient(circle, rgba(255, 42, 133, 0.85) 1px, transparent 1.5px),
-        url(111.gif);
-    background-size: 28px 18px, 42px 22px, 36px 20px, auto;
-    background-position: 0 2px, 14px 9px, 24px 5px, 0 0;
-    background-repeat: repeat, repeat, repeat, repeat;
-    animation: lineSparkleSweep 2.4s linear infinite;
+    background-image: url(111.gif), url(112.gif);
+    background-repeat: repeat-x, repeat-x;
+    background-position: 0px center, 0px center;
+    background-size: auto 100%, auto 100%;
+    animation: lineDualGifBlink 1.35s steps(2, end) infinite;
 }
 
-@keyframes lineSparkleSweep {
+@keyframes lineDualGifBlink {
     0% {
-        background-position: 0px 2px, 14px 9px, 24px 5px, 0px 0px;
+        background-position: 0px center, 16px center;
+        filter: brightness(1.05);
     }
     50% {
-        background-position: 28px 2px, 42px 9px, 52px 5px, 18px 0px;
+        background-position: 32px center, 0px center;
+        filter: brightness(1.25);
     }
     100% {
-        background-position: 56px 2px, 70px 9px, 80px 5px, 36px 0px;
+        background-position: 0px center, 16px center;
+        filter: brightness(1.05);
     }
 }
 
-/* Chữ đỏ nổi rõ + hiệu ứng hạt lấp lánh 112.gif trên nét chữ (không tạo ô nền) */
+/* Chữ đỏ nổi rõ + hiệu ứng nháy sáng trên nét chữ (không tạo ô nền) */
 .gif-112-text,
 .layermensaje.aura-typing .gif-112-text,
 .layermensaje.aura-typing span[style*="112.gif"],
@@ -274,8 +273,7 @@ min-height:100%;
     display: inline !important;
     color: #FF0000 !important;
     font-weight: bold !important;
-    background: url(112.gif) repeat !important;
-    background-color: transparent !important;
+    background: transparent !important;
     padding: 0 !important;
     margin: 0 !important;
     border: none !important;
@@ -287,7 +285,7 @@ min-height:100%;
         -1px -1px 0 rgba(255, 220, 220, 0.75),
         2px 0 3px rgba(255, 0, 0, 0.65),
         0 2px 4px rgba(0, 0, 0, 0.75) !important;
-    animation: sparkle112Pulse 1.4s ease-in-out infinite alternate !important;
+    animation: sparkle112Pulse 1.35s ease-in-out infinite alternate !important;
 }
 
 @keyframes sparkle112Pulse {
@@ -871,14 +869,14 @@ flash_title()
 	}
 
 	function wrapGif112Text(innerHtml){
-		return '<span class="gif-112-text" style="color: red; font-weight: bold; color:#FF0000;background: url(112.gif)">' + innerHtml + '</span>';
+		return '<span class="gif-112-text" style="color: red; font-weight: bold; color:#FF0000;">' + innerHtml + '</span>';
 	}
 
 	function wrapLineFullSparkle(lineHtml){
 		return '<span class="aura-line-sparkle">' + lineHtml + '</span>';
 	}
 
-	// Phủ hạt li ti + 111.gif hết 1 dòng (không gắn từng chữ, không lặp ở đầu/cuối câu)
+	// 1 dòng = 2 lớp 111.gif + 112.gif chạy dọc cả dòng, không lặp theo từng chữ/câu
 	function apply111And112GifToTypedHtml(rawHtml){
 		var clean = String(rawHtml || '')
 			.replace(/<span[^>]*class=["']?gif-112-(?:text|highlight)["']?[^>]*>/gi, '')
@@ -946,7 +944,7 @@ flash_title()
 		if (outEl) outEl.textContent = codeStr;
 		if (prevEl) prevEl.innerHTML = renderHexColorPreviewHtml(codeStr);
 
-		var gifStatus = gifHighlightEnabled ? ' • Hạt li ti phủ hết 1 dòng + 111/112.gif' : ' • Đang tắt hiệu ứng GIF';
+		var gifStatus = gifHighlightEnabled ? ' • 1 dòng = 2 lớp 111+112.gif nháy đều' : ' • Đang tắt hiệu ứng GIF';
 		if (hintEl) hintEl.textContent = nameStyleLabels[nameStyleIndex] + gifStatus;
 
 		var html = '<b>[ TẠO TÊN • ' + escapePlainText(nameStyleLabels[nameStyleIndex]) + ' ]</b><br><br>' + escapePlainText(codeStr);
@@ -1066,7 +1064,7 @@ function dongy()
 			<div class="name-preview-box" id="generatedNamePreviewOut">▁▁⌇ Nội dung ⓋTên của bạn</div>
 		</div>
 
-		<div class="menu-hint-text" id="menuModeHint">Hạt li ti phủ hết 1 dòng • Nhảy màu aura nháy • Giữ nguyên mọi tính năng.</div>
+		<div class="menu-hint-text" id="menuModeHint">1 dòng = 2 lớp 111+112.gif nháy đều • Nhảy màu aura nháy • Giữ nguyên mọi tính năng.</div>
 	</div>
 </div>
 
