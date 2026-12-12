@@ -52,7 +52,7 @@ min-height:100%;
     background: linear-gradient(130deg, #ff0080, #5b21b6, #00d4ff, #ff7b00, #ff0080);
     background-size: 260% 260%;
     animation: aura3dField 16s linear infinite;
-    opacity: 0.72;
+    opacity: 0.78;
     will-change: background-position;
     transform: translateZ(0);
 }
@@ -108,15 +108,15 @@ min-height:100%;
     100% { background-position: 0% 50%; }
 }
 
-/* Khung 3D Kỷ Nguyên Aura cho phần chữ tự ghi */
+/* Khung 3D Kỷ Nguyên Aura cho phần chữ tự ghi (xuyên thấu để lộ nền aura & hạt li ti) */
 .typewriter-frame {
     position: relative;
     margin: 12px auto 28px;
     max-width: 680px;
     border-radius: 18px;
-    background: linear-gradient(160deg, rgba(20, 14, 42, 0.72), rgba(9, 7, 22, 0.78));
-    border: 1px solid rgba(255, 255, 255, 0.26);
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), 0 0 18px rgba(255, 42, 133, 0.25);
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 18px rgba(255, 42, 133, 0.25);
     overflow: hidden;
     transform: translateZ(0);
 }
@@ -127,8 +127,8 @@ min-height:100%;
     justify-content: space-between;
     gap: 8px;
     padding: 10px 14px;
-    background: linear-gradient(90deg, rgba(255, 42, 133, 0.16), rgba(0, 212, 255, 0.14), rgba(155, 93, 229, 0.16));
-    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    background: linear-gradient(90deg, rgba(255, 42, 133, 0.22), rgba(0, 212, 255, 0.2), rgba(155, 93, 229, 0.22));
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .typewriter-badge {
@@ -176,13 +176,14 @@ min-height:100%;
     max-height: 62vh;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
+    background: transparent;
 }
 
 /* Lịch sử nằm ngay trong khung ghi chữ */
 .typewriter-history-box {
     margin-top: 14px;
     padding-top: 12px;
-    border-top: 1px dashed rgba(255, 255, 255, 0.2);
+    border-top: 1px dashed rgba(255, 255, 255, 0.28);
 }
 
 .typewriter-history-title {
@@ -190,7 +191,7 @@ min-height:100%;
     font-weight: 800;
     letter-spacing: 0.4px;
     text-transform: uppercase;
-    color: #e2e8f0;
+    color: #ffffff;
     margin-bottom: 8px;
 }
 
@@ -202,15 +203,15 @@ min-height:100%;
     padding: 7px 9px;
     margin-bottom: 6px;
     border-radius: 8px;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
 }
 
 .history-item-text {
     flex: 1;
     font-size: 12px;
     line-height: 1.4;
-    color: #f1f5f9;
+    color: #ffffff;
     word-break: break-word;
 }
 
@@ -219,17 +220,18 @@ min-height:100%;
     padding: 3px 8px;
     border-radius: 6px;
     border: 1px solid rgba(255, 255, 255, 0.28);
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.12);
     color: #ffffff;
     font-size: 11px;
     font-weight: 700;
     cursor: pointer;
 }
 
-/* Khung chữ tự ghi giữ màu gốc tự nhiên */
+/* Khung chữ tự ghi giữ màu gốc tự nhiên, không lớp nền tô đè */
 .layermensaje.aura-typing {
     position: relative;
     margin: 0;
+    background: transparent !important;
     font-weight: 700;
     line-height: 1.65;
     word-wrap: break-word;
@@ -495,11 +497,11 @@ min-height:100%;
     margin: 14px 14px 8px;
     padding: 16px 14px 14px;
     border-radius: 16px;
-    background: rgba(14, 10, 30, 0.62);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    background: rgba(14, 10, 30, 0.42);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     border: 1px solid rgba(255, 255, 255, 0.24);
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
     text-align: center;
     transform: translateZ(0);
 }
@@ -621,7 +623,7 @@ flash_title()
 		var host = document.getElementById('aura-particles');
 		if (!host) return;
 		var colors = ['#ffffff', '#00f5d4', '#ff2a85', '#ffe600', '#00bbf9'];
-		for (var i = 0; i < 34; i++) {
+		for (var i = 0; i < 36; i++) {
 			var dot = document.createElement('span');
 			var sz = 2 + (i % 4);
 			var col = colors[i % colors.length];
@@ -637,6 +639,13 @@ flash_title()
 			host.appendChild(dot);
 		}
 	})();
+
+	var sharedGifToggle = 0;
+	function nextSharedGifHtml(){
+		var gifFile = (sharedGifToggle % 2 === 0) ? '111.gif' : '112.gif';
+		sharedGifToggle++;
+		return '<img src="' + gifFile + '" alt="' + gifFile.replace('.gif', '') + '" class="sparkle-gif-icon" />';
+	}
 
 	function scrollTypewriterAndMenuToTop(){
 		var box = document.getElementById('typewriterScrollBox');
@@ -769,7 +778,7 @@ flash_title()
 
 	function generateRandomLove100(){
 		var picked = nextUniqueLove100();
-		var html = '<b><font color="#ff3333">[ LỜI YÊU • TỰ SINH 100 CÂU ]</font></b> <img src="111.gif" alt="111" class="sparkle-gif-icon" /><br><br><font color="#ffffff">' + escapePlainText(picked) + '</font>';
+		var html = '<b><font color="#ff3333">[ LỜI YÊU • TỰ SINH 100 CÂU ]</font></b> ' + nextSharedGifHtml() + '<br><br><font color="#ffffff">' + escapePlainText(picked) + '</font> ' + nextSharedGifHtml();
 		startCustomTypewriter(html, picked);
 	}
 
@@ -847,7 +856,7 @@ flash_title()
 				out += '<span style="color:' + curColor + ';font-weight:bold;">' + seg + '</span>';
 			}
 		}
-		return out + ' <img src="111.gif" alt="111" class="sparkle-gif-icon" />';
+		return out + ' ' + nextSharedGifHtml();
 	}
 
 	function generateStyledName(cycleNext, specificIndex){
@@ -869,9 +878,9 @@ flash_title()
 		var hintEl = document.getElementById('menuModeHint');
 		if (outEl) outEl.textContent = codeStr;
 		if (prevEl) prevEl.innerHTML = renderHexColorPreviewHtml(codeStr);
-		if (hintEl) hintEl.textContent = nameStyleLabels[nameStyleIndex] + ' • kèm 111.gif';
+		if (hintEl) hintEl.textContent = nameStyleLabels[nameStyleIndex] + ' • dùng chung 111.gif & 112.gif';
 
-		var html = '<b><font color="#ff3333">[ TẠO TÊN • ' + escapePlainText(nameStyleLabels[nameStyleIndex]) + ' ]</font></b> <img src="111.gif" alt="111" class="sparkle-gif-icon" /><br><br>' + renderHexColorPreviewHtml(codeStr);
+		var html = '<b><font color="#ff3333">[ TẠO TÊN • ' + escapePlainText(nameStyleLabels[nameStyleIndex]) + ' ]</font></b> ' + nextSharedGifHtml() + '<br><br>' + renderHexColorPreviewHtml(codeStr);
 		startCustomTypewriter(html, codeStr.replace(/\r?\n/g, ' / '));
 	}
 
@@ -982,10 +991,10 @@ function dongy()
 				<button type="button" class="menu-small-btn" onclick="copyGeneratedNameCode(this)">Copy mã tên</button>
 			</div>
 			<div class="name-code-box" id="generatedNameCodeOut">[b][c][ff9000]▁[ffffff]▁[808080]⌇ [FF6600]Nội dung [C][B][FFD319]Ⓥ[EE82EE]Tên của bạn</div>
-			<div class="name-preview-box" id="generatedNamePreviewOut">▁▁⌇ Nội dung ⓋTên của bạn <img src="111.gif" alt="111" class="sparkle-gif-icon" /></div>
+			<div class="name-preview-box" id="generatedNamePreviewOut">▁▁⌇ Nội dung ⓋTên của bạn <img src="111.gif" alt="111" class="sparkle-gif-icon" /> <img src="112.gif" alt="112" class="sparkle-gif-icon" /></div>
 		</div>
 
-		<div class="menu-hint-text" id="menuModeHint">Đang dùng mẫu chữ có sẵn + 111.gif + hạt li ti. Bấm "Thu gọn" để thu nhỏ thẻ menu.</div>
+		<div class="menu-hint-text" id="menuModeHint">Dùng chung 111.gif &amp; 112.gif + màu aura &amp; hạt li ti. Bấm "Thu gọn" để thu nhỏ thẻ menu.</div>
 	</div>
 </div>
 
@@ -1012,7 +1021,7 @@ function dongy()
 presetMensaje= 
 
 
-'<font size="3" face="Courier New" color="#2B65EC">&nbsp;&nbsp;&nbsp;  Anh yêu  em... nhiều lắm ... <img src="111.gif" alt="111" class="sparkle-gif-icon" /><br></font>'+' <br>'+ 
+'<font size="3" face="Courier New" color="#2B65EC">&nbsp;&nbsp;&nbsp;  Anh yêu  em... nhiều lắm ... <img src="111.gif" alt="111" class="sparkle-gif-icon" /> <img src="112.gif" alt="112" class="sparkle-gif-icon" /><br></font>'+' <br>'+ 
 
 '<font color="#009933" size="3">Có những điều thật giản dị và dễ hiểu nhưng đôi khi trong cuộc sống, chúng ta lại phải mất cả một cuộc đời trải nghiệm mới nhận ra nó. Anh cứ  ngỡ mình đã yêu em vì  mái tóc dài, ánh mắt dịu hiền, hay nụ cười hồn nhiên.</font>                <br>           '+
 
@@ -1026,7 +1035,7 @@ presetMensaje=
 
 '  <font size="3" color="#669933">  Vì trái tim anh đã thuộc về em... dẫu không thể nói hết được, nhưng<br> anh vẫn muốn làm tặng em trang web này!</font>'+
 '                    <br>'+
-'<br>&nbsp;&nbsp;&nbsp;&nbsp;<font color="#669933">( °·.¸ °-:-</font> <font color="#ff3333">ßë¢äüşė</font> <font color="#333399">I</font> <font color="#ff00ff">£øvë</font> <font color="#333333">¥øů</font> <font color="#669933"> -:-° ¸.·° )</font> <img src="111.gif" alt="111" class="sparkle-gif-icon" /><br>'+
+'<br>&nbsp;&nbsp;&nbsp;&nbsp;<font color="#669933">( °·.¸ °-:-</font> <font color="#ff3333">ßë¢äüşė</font> <font color="#333399">I</font> <font color="#ff00ff">£øvë</font> <font color="#333333">¥øů</font> <font color="#669933"> -:-° ¸.·° )</font> <img src="111.gif" alt="111" class="sparkle-gif-icon" /> <img src="112.gif" alt="112" class="sparkle-gif-icon" /><br>'+
 
 '<p align="left"> <font face="Courier New" color="#333333" size="3">Copyright 2010 by changtraicuibap™<br>Email:hoanghaivnn_hp@yahoo.com or Y!M: hoanghaivnn_hp</font></p>'
 
@@ -1100,7 +1109,7 @@ function renderTypedHistory(){
 	var box = document.getElementById('typedHistoryList');
 	if (!box) return;
 	if (typedHistory.length === 0) {
-		box.innerHTML = '<div class="history-item-text" style="color:#cbd5e1;">Chưa có mục mới nào được ghi.</div>';
+		box.innerHTML = '<div class="history-item-text" style="color:#ffffff;">Chưa có mục mới nào được ghi.</div>';
 		return;
 	}
 	var html = '';
@@ -1292,7 +1301,7 @@ function selectTextMode(mode){
 	var hint = document.getElementById('menuModeHint');
 
 	if (mode === 'preset') {
-		if (hint) hint.textContent = 'Đang chạy mẫu chữ có sẵn + 111.gif + hạt li ti.';
+		if (hint) hint.textContent = 'Đang chạy mẫu chữ có sẵn + 111.gif & 112.gif + màu aura & hạt li ti.';
 		startCustomTypewriter(presetMensaje, 'Mẫu có sẵn: Anh yêu em... nhiều lắm...');
 	} else if (mode === 'custom') {
 		if (hint) hint.textContent = 'Nhập câu chữ theo ý bạn rồi bấm "Áp dụng & ghi".';
@@ -1315,7 +1324,7 @@ function applyCustomText(){
 	var ta = document.getElementById('customTypeText');
 	var raw = ta ? ta.value.trim() : '';
 	if (!raw) return;
-	startCustomTypewriter('<font color="#ffffff">' + escapePlainText(raw) + '</font> <img src="111.gif" alt="111" class="sparkle-gif-icon" />', raw);
+	startCustomTypewriter('<font color="#ffffff">' + escapePlainText(raw) + '</font> ' + nextSharedGifHtml(), raw);
 }
 
 // 100 câu thả thính chọn lọc (hài hước • tình yêu • tiên hiệp/võ lâm)
@@ -1574,13 +1583,13 @@ function nextUniqueFunnyPoem(){
 
 function generateRandomThinh(){
 	var picked = nextUniqueThinh();
-	var html = '<b><font color="#00f5d4">[ THẢ THÍNH AURA ]</font></b> <img src="111.gif" alt="111" class="sparkle-gif-icon" /><br><br><font color="#ffffff">' + escapePlainText(picked) + '</font>';
+	var html = '<b><font color="#00f5d4">[ THẢ THÍNH AURA ]</font></b> ' + nextSharedGifHtml() + '<br><br><font color="#ffffff">' + escapePlainText(picked) + '</font> ' + nextSharedGifHtml();
 	startCustomTypewriter(html, picked);
 }
 
 function generateRandomFunnyPoem(){
 	var pickedPoem = nextUniqueFunnyPoem();
-	var html = '<b><font color="#ffe600">[ THƠ HÀI • YÊU THẢ THÍNH ]</font></b> <img src="111.gif" alt="111" class="sparkle-gif-icon" /><br><br><font color="#ffffff">' + escapePlainText(pickedPoem) + '</font>';
+	var html = '<b><font color="#ffe600">[ THƠ HÀI • YÊU THẢ THÍNH ]</font></b> ' + nextSharedGifHtml() + '<br><br><font color="#ffffff">' + escapePlainText(pickedPoem) + '</font> ' + nextSharedGifHtml();
 	startCustomTypewriter(html, pickedPoem.replace(/\r?\n/g, ' / '));
 }
 
