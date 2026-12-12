@@ -200,37 +200,52 @@ min-height:100%;
     position: relative;
     margin: 0;
     font-weight: 700;
-    line-height: 1.85;
+    line-height: 1.65;
     word-wrap: break-word;
     overflow-wrap: break-word;
     contain: layout style;
 }
 
-/* Nền chữ 112.gif ôm gọn theo chữ, chữ đỏ nổi rõ */
-.gif-112-highlight,
-.layermensaje.aura-typing .gif-112-highlight,
+/* Chữ đỏ nổi rõ + hiệu ứng hạt lấp lánh 112.gif trên nét chữ (không tạo ô nền) */
+.gif-112-text,
+.layermensaje.aura-typing .gif-112-text,
 .layermensaje.aura-typing span[style*="112.gif"],
-.name-preview-box .gif-112-highlight,
+.name-preview-box .gif-112-text,
 .name-preview-box span[style*="112.gif"] {
     display: inline !important;
-    -webkit-box-decoration-break: clone !important;
-    box-decoration-break: clone !important;
     color: #FF0000 !important;
-    -webkit-text-fill-color: #FF0000 !important;
     font-weight: bold !important;
-    background-image: url("112.gif") !important;
-    background-color: rgba(255, 0, 0, 0.18) !important;
-    background-repeat: repeat !important;
-    background-position: center center !important;
-    -webkit-background-clip: initial !important;
-    background-clip: initial !important;
-    animation: none !important;
-    padding: 2px 5px !important;
-    border-radius: 5px !important;
+    background: url(112.gif) repeat !important;
+    background-color: transparent !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
     text-shadow:
-        0 1px 0 #ffffff,
-        0 2px 4px rgba(0, 0, 0, 0.98),
-        0 0 8px rgba(255, 40, 40, 0.95) !important;
+        0 0 2px rgba(255, 255, 255, 0.9),
+        1px 1px 0 rgba(255, 180, 180, 0.85),
+        -1px -1px 0 rgba(255, 220, 220, 0.75),
+        2px 0 3px rgba(255, 0, 0, 0.65),
+        0 2px 4px rgba(0, 0, 0, 0.75) !important;
+    animation: sparkle112Pulse 1.4s ease-in-out infinite alternate !important;
+}
+
+@keyframes sparkle112Pulse {
+    0% {
+        text-shadow:
+            0 0 2px rgba(255, 255, 255, 0.85),
+            1px 1px 0 rgba(255, 160, 160, 0.8),
+            -1px 1px 0 rgba(255, 255, 255, 0.55),
+            0 2px 3px rgba(0, 0, 0, 0.75);
+    }
+    100% {
+        text-shadow:
+            0 0 4px rgba(255, 255, 255, 0.98),
+            1px -1px 0 rgba(255, 210, 210, 0.95),
+            -1px 1px 1px rgba(255, 255, 255, 0.85),
+            0 2px 5px rgba(0, 0, 0, 0.85);
+    }
 }
 
 /* Aura 3D button effect */
@@ -464,7 +479,7 @@ min-height:100%;
     background: rgba(255, 255, 255, 0.08);
     border: 1px dashed rgba(255, 255, 255, 0.25);
     font-size: 13px;
-    line-height: 1.85;
+    line-height: 1.65;
     color: #ffffff;
     word-break: break-word;
     white-space: pre-line;
@@ -797,20 +812,21 @@ flash_title()
 	}
 
 	function wrapGif112Text(innerHtml){
-		return '<span class="gif-112-highlight" style="color: red; font-weight: bold; color:#FF0000;background: url(112.gif)">' + innerHtml + '</span>';
+		return '<span class="gif-112-text" style="color: red; font-weight: bold; color:#FF0000;background: url(112.gif)">' + innerHtml + '</span>';
 	}
 
 	function apply112GifToTypedHtml(rawHtml){
 		var clean = String(rawHtml || '')
-			.replace(/<span[^>]*class=["']?gif-112-highlight["']?[^>]*>/gi, '')
+			.replace(/<span[^>]*class=["']?gif-112-(?:text|highlight)["']?[^>]*>/gi, '')
 			.replace(/<\/span>/gi, '');
 		if (!gifHighlightEnabled) return clean;
-		var lines = clean.split(/<br\s*\/?>/i);
-		return lines.map(function(linePart){
-			var plainCheck = linePart.replace(/<[^>]+>/g, '').replace(/&nbsp;/gi, ' ').trim();
-			if (!plainCheck) return linePart;
-			return wrapGif112Text(linePart);
-		}).join('<br>');
+		var parts = clean.split(/(<br\s*\/?>)/i);
+		return parts.map(function(part){
+			if (/^<br\s*\/?>$/i.test(part)) return part;
+			var plainCheck = part.replace(/<[^>]+>/g, '').replace(/&nbsp;/gi, ' ').trim();
+			if (!plainCheck) return part;
+			return wrapGif112Text(part);
+		}).join('');
 	}
 
 	function renderHexColorPreviewHtml(rawCode){
@@ -821,14 +837,14 @@ flash_title()
 		str = str.replace(/\[(?:b|c)\]/gi, '');
 		var parts = str.split(/(\[[0-9a-fA-F]{6}\])/g);
 		var out = '';
-		var curColor = '#ffffff';
+		var curColor = '#FF0000';
 		for (var i = 0; i < parts.length; i++) {
 			var seg = parts[i];
 			if (!seg) continue;
 			if (/^\[[0-9a-fA-F]{6}\]$/.test(seg)) {
 				curColor = '#' + seg.slice(1, 7);
 			} else {
-				out += '<span style="color:' + curColor + ';font-weight:700;">' + seg + '</span>';
+				out += '<span style="color:' + curColor + ';font-weight:bold;">' + seg + '</span>';
 			}
 		}
 		return gifHighlightEnabled ? wrapGif112Text(out) : out;
@@ -859,7 +875,7 @@ flash_title()
 		if (outEl) outEl.textContent = codeStr;
 		if (prevEl) prevEl.innerHTML = renderHexColorPreviewHtml(codeStr);
 
-		var gifStatus = gifHighlightEnabled ? ' • Đang bật nền 112.gif' : ' • Đang tắt nền 112.gif';
+		var gifStatus = gifHighlightEnabled ? ' • Đang bật chữ 112.gif' : ' • Đang tắt chữ 112.gif';
 		if (hintEl) hintEl.textContent = nameStyleLabels[nameStyleIndex] + gifStatus;
 
 		var html = '<b>[ TẠO TÊN • ' + escapePlainText(nameStyleLabels[nameStyleIndex]) + ' ]</b><br><br>' + escapePlainText(codeStr);
@@ -972,7 +988,7 @@ function dongy()
 				<button type="button" class="menu-small-btn" onclick="generateStyledName(false)">Tạo tên</button>
 				<button type="button" class="menu-small-btn" onclick="generateStyledName(true)">Đổi mẫu (5 mẫu)</button>
 				<button type="button" class="menu-small-btn" onclick="generateStyledName(false, 4)">Ghép 🇦🇧🇨</button>
-				<button type="button" class="menu-small-btn" onclick="toggleGif112Highlight()">Nền 112.gif</button>
+				<button type="button" class="menu-small-btn" onclick="toggleGif112Highlight()">Chữ 112.gif</button>
 				<button type="button" class="menu-small-btn" onclick="copyGeneratedNameCode(this)">Copy mã tên</button>
 			</div>
 			<div class="name-code-box" id="generatedNameCodeOut">[b][c][ff9000]▁[ffffff]▁[808080]⌇ [FF6600]Nội dung [C][B][FFD319]Ⓥ[EE82EE]Tên của bạn</div>
@@ -1185,13 +1201,7 @@ function runTypeFrame(now){
 		line = Math.min(totalVisible, line + stepCount);
 		var partialHtml = sliceHtmlByVisibleChars(mensaje, line);
 		var activeCursor = (line >= totalVisible) ? '' : cursor;
-		if (gifHighlightEnabled && partialHtml.indexOf('</span>') !== -1) {
-			var lastCloseIdx = partialHtml.lastIndexOf('</span>');
-			partialHtml = partialHtml.slice(0, lastCloseIdx) + activeCursor + partialHtml.slice(lastCloseIdx);
-		} else {
-			partialHtml += activeCursor;
-		}
-		target.innerHTML = partialHtml;
+		target.innerHTML = partialHtml + activeCursor;
 	}
 
 	if (line < totalVisible) {
