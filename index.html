@@ -43,7 +43,7 @@ min-height:100%;
     height:100%;
 }
 
-/* Aura 3D Era Background - Bản nháy màu */
+/* Aura 3D Era Background - Nhảy màu aura nháy */
 #aura-bg {
     position: fixed;
     inset: -6%;
@@ -51,8 +51,8 @@ min-height:100%;
     pointer-events: none;
     background: linear-gradient(130deg, #ff0080, #5b21b6, #00d4ff, #ff7b00, #10b981, #ff0080);
     background-size: 320% 320%;
-    animation: auraColorJump 7s ease-in-out infinite;
-    opacity: 0.78;
+    animation: auraColorJump 5.5s ease-in-out infinite;
+    opacity: 0.8;
     will-change: background-position, filter;
     transform: translateZ(0);
 }
@@ -74,23 +74,23 @@ min-height:100%;
 @keyframes auraColorJump {
     0% {
         background-position: 0% 25%;
-        filter: hue-rotate(0deg) saturate(1.15);
+        filter: hue-rotate(0deg) saturate(1.2);
     }
     25% {
         background-position: 100% 45%;
-        filter: hue-rotate(85deg) saturate(1.35);
+        filter: hue-rotate(90deg) saturate(1.4);
     }
     50% {
         background-position: 65% 100%;
-        filter: hue-rotate(175deg) saturate(1.25);
+        filter: hue-rotate(180deg) saturate(1.3);
     }
     75% {
         background-position: 15% 65%;
-        filter: hue-rotate(270deg) saturate(1.35);
+        filter: hue-rotate(270deg) saturate(1.4);
     }
     100% {
         background-position: 0% 25%;
-        filter: hue-rotate(360deg) saturate(1.15);
+        filter: hue-rotate(360deg) saturate(1.2);
     }
 }
 
@@ -212,36 +212,57 @@ min-height:100%;
     cursor: pointer;
 }
 
-/* Khung chữ tự ghi + màu chữ aura nháy */
+/* Khung chữ tự ghi + nhảy màu aura nháy */
 .layermensaje.aura-typing {
     position: relative;
     margin: 0;
     font-weight: 700;
-    line-height: 1.65;
+    line-height: 1.75;
     word-wrap: break-word;
     overflow-wrap: break-word;
     contain: layout style;
-    animation: textAuraCycle 5.5s linear infinite;
+    animation: textAuraCycle 4.2s linear infinite;
 }
 
 @keyframes textAuraCycle {
-    0% { filter: hue-rotate(0deg) brightness(1.06); }
-    25% { filter: hue-rotate(90deg) brightness(1.14); }
-    50% { filter: hue-rotate(180deg) brightness(1.06); }
-    75% { filter: hue-rotate(270deg) brightness(1.14); }
-    100% { filter: hue-rotate(360deg) brightness(1.06); }
+    0% { filter: hue-rotate(0deg) brightness(1.08); }
+    25% { filter: hue-rotate(90deg) brightness(1.18); }
+    50% { filter: hue-rotate(180deg) brightness(1.08); }
+    75% { filter: hue-rotate(270deg) brightness(1.18); }
+    100% { filter: hue-rotate(360deg) brightness(1.08); }
 }
 
-/* 111.gif gắn theo từng câu (không gắn từng chữ) */
-.gif-111-sentence,
-.layermensaje.aura-typing .gif-111-sentence {
-    display: inline;
-    background: url(111.gif) repeat;
-    background-color: transparent;
-    padding: 1px 3px;
-    border-radius: 4px;
-    box-decoration-break: clone;
-    -webkit-box-decoration-break: clone;
+/* Hạt li ti + 111.gif phủ hết 1 dòng (không gắn từng chữ, không trùng lặp ở đầu/cuối câu) */
+.aura-line-sparkle,
+.layermensaje.aura-typing .aura-line-sparkle {
+    position: relative;
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 1px 6px;
+    margin: 1px 0;
+    border-radius: 6px;
+    background-image:
+        radial-gradient(circle, rgba(255, 255, 255, 0.92) 1px, transparent 1.4px),
+        radial-gradient(circle, rgba(0, 245, 212, 0.85) 1px, transparent 1.5px),
+        radial-gradient(circle, rgba(255, 42, 133, 0.85) 1px, transparent 1.5px),
+        url(111.gif);
+    background-size: 28px 18px, 42px 22px, 36px 20px, auto;
+    background-position: 0 2px, 14px 9px, 24px 5px, 0 0;
+    background-repeat: repeat, repeat, repeat, repeat;
+    animation: lineSparkleSweep 2.4s linear infinite;
+}
+
+@keyframes lineSparkleSweep {
+    0% {
+        background-position: 0px 2px, 14px 9px, 24px 5px, 0px 0px;
+    }
+    50% {
+        background-position: 28px 2px, 42px 9px, 52px 5px, 18px 0px;
+    }
+    100% {
+        background-position: 56px 2px, 70px 9px, 80px 5px, 36px 0px;
+    }
 }
 
 /* Chữ đỏ nổi rõ + hiệu ứng hạt lấp lánh 112.gif trên nét chữ (không tạo ô nền) */
@@ -299,7 +320,7 @@ min-height:100%;
     cursor: pointer !important;
     box-shadow: 0 4px 0 rgba(35, 10, 65, 0.85), 0 8px 16px rgba(0, 0, 0, 0.45) !important;
     text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8) !important;
-    animation: auraBtnFlow 5s linear infinite !important;
+    animation: auraBtnFlow 4.2s linear infinite !important;
     transform: translateZ(0);
 }
 
@@ -335,7 +356,7 @@ min-height:100%;
     -webkit-user-select: none;
     touch-action: none;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
-    animation: auraBtnFlow 5s linear infinite;
+    animation: auraBtnFlow 4.2s linear infinite;
     transform: translateZ(0);
 }
 
@@ -853,15 +874,15 @@ flash_title()
 		return '<span class="gif-112-text" style="color: red; font-weight: bold; color:#FF0000;background: url(112.gif)">' + innerHtml + '</span>';
 	}
 
-	function wrapGif111Sentence(sentenceHtml){
-		return '<span class="gif-111-sentence" style="background: url(111.gif) repeat;">' + sentenceHtml + '</span>';
+	function wrapLineFullSparkle(lineHtml){
+		return '<span class="aura-line-sparkle">' + lineHtml + '</span>';
 	}
 
-	// Gắn 111.gif theo từng câu (không gắn vào từng chữ) + giữ 112.gif cho chữ đỏ nổi bật
+	// Phủ hạt li ti + 111.gif hết 1 dòng (không gắn từng chữ, không lặp ở đầu/cuối câu)
 	function apply111And112GifToTypedHtml(rawHtml){
 		var clean = String(rawHtml || '')
 			.replace(/<span[^>]*class=["']?gif-112-(?:text|highlight)["']?[^>]*>/gi, '')
-			.replace(/<span[^>]*class=["']?gif-111-sentence["']?[^>]*>/gi, '')
+			.replace(/<span[^>]*class=["']?aura-line-sparkle["']?[^>]*>/gi, '')
 			.replace(/<\/span>/gi, '');
 		if (!gifHighlightEnabled) return clean;
 
@@ -872,18 +893,10 @@ flash_title()
 			var plainCheck = part.replace(/<[^>]+>/g, '').replace(/&nbsp;/gi, ' ').trim();
 			if (!plainCheck) return part;
 
-			// Tách theo từng câu (dấu chấm câu kết thúc câu), giữ nguyên dấu câu ở cuối câu
-			var sentences = part.split(/([^.!?…]+(?:[.!?…]+|$))/g);
-			return sentences.map(function(s){
-				if (!s) return '';
-				var sPlain = s.replace(/<[^>]+>/g, '').replace(/&nbsp;/gi, ' ').trim();
-				if (!sPlain) return s;
-				var wrappedSentence = wrapGif111Sentence(s);
-				if (/color\s*:\s*(?:red|#ff0000|#ff3333)/i.test(s)) {
-					return wrapGif112Text(wrappedSentence);
-				}
-				return wrappedSentence;
-			}).join('');
+			if (/color\s*:\s*(?:red|#ff0000|#ff3333)/i.test(part)) {
+				return wrapLineFullSparkle(wrapGif112Text(part));
+			}
+			return wrapLineFullSparkle(part);
 		}).join('');
 	}
 
@@ -933,7 +946,7 @@ flash_title()
 		if (outEl) outEl.textContent = codeStr;
 		if (prevEl) prevEl.innerHTML = renderHexColorPreviewHtml(codeStr);
 
-		var gifStatus = gifHighlightEnabled ? ' • Đang bật 111.gif (từng câu) & 112.gif' : ' • Đang tắt 111.gif & 112.gif';
+		var gifStatus = gifHighlightEnabled ? ' • Hạt li ti phủ hết 1 dòng + 111/112.gif' : ' • Đang tắt hiệu ứng GIF';
 		if (hintEl) hintEl.textContent = nameStyleLabels[nameStyleIndex] + gifStatus;
 
 		var html = '<b>[ TẠO TÊN • ' + escapePlainText(nameStyleLabels[nameStyleIndex]) + ' ]</b><br><br>' + escapePlainText(codeStr);
@@ -1053,7 +1066,7 @@ function dongy()
 			<div class="name-preview-box" id="generatedNamePreviewOut">▁▁⌇ Nội dung ⓋTên của bạn</div>
 		</div>
 
-		<div class="menu-hint-text" id="menuModeHint">Đang dùng mẫu chữ có sẵn • 111.gif theo từng câu • Aura nháy màu.</div>
+		<div class="menu-hint-text" id="menuModeHint">Hạt li ti phủ hết 1 dòng • Nhảy màu aura nháy • Giữ nguyên mọi tính năng.</div>
 	</div>
 </div>
 
