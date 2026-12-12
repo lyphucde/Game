@@ -108,7 +108,7 @@ min-height:100%;
     100% { background-position: 0% 50%; }
 }
 
-/* Khung 3D Kỷ Nguyên Aura cho phần chữ tự ghi (xuyên thấu để lộ nền aura & hạt li ti) */
+/* Khung 3D Kỷ Nguyên Aura cho phần chữ tự ghi */
 .typewriter-frame {
     position: relative;
     margin: 12px auto 28px;
@@ -171,12 +171,15 @@ min-height:100%;
     border-color: rgba(110, 231, 183, 0.9);
 }
 
+/* Nền chữ dùng chung 111.gif & 112.gif */
 .typewriter-frame-body {
     padding: 16px;
     max-height: 62vh;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
-    background: transparent;
+    background-image: url('111.gif'), url('112.gif');
+    background-repeat: repeat, repeat;
+    background-position: 0 0, 48px 48px;
 }
 
 /* Lịch sử nằm ngay trong khung ghi chữ */
@@ -227,24 +230,20 @@ min-height:100%;
     cursor: pointer;
 }
 
-/* Khung chữ tự ghi giữ màu gốc tự nhiên, không lớp nền tô đè */
+/* Khung chữ tự ghi dùng chung nền 111.gif & 112.gif và giữ màu chữ gốc */
 .layermensaje.aura-typing {
     position: relative;
     margin: 0;
-    background: transparent !important;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background-image: url('111.gif'), url('112.gif');
+    background-repeat: repeat, repeat;
+    background-position: 0 0, 60px 36px;
     font-weight: 700;
     line-height: 1.65;
     word-wrap: break-word;
     overflow-wrap: break-word;
     contain: layout style;
-}
-
-.sparkle-gif-icon {
-    display: inline-block;
-    vertical-align: middle;
-    height: 16px;
-    width: auto;
-    margin: 0 2px;
 }
 
 /* Aura 3D button effect */
@@ -475,7 +474,8 @@ min-height:100%;
     margin-top: 6px;
     padding: 8px;
     border-radius: 8px;
-    background: rgba(255, 255, 255, 0.08);
+    background-image: url('111.gif'), url('112.gif');
+    background-repeat: repeat, repeat;
     border: 1px dashed rgba(255, 255, 255, 0.25);
     font-size: 13px;
     line-height: 1.65;
@@ -640,13 +640,6 @@ flash_title()
 		}
 	})();
 
-	var sharedGifToggle = 0;
-	function nextSharedGifHtml(){
-		var gifFile = (sharedGifToggle % 2 === 0) ? '111.gif' : '112.gif';
-		sharedGifToggle++;
-		return '<img src="' + gifFile + '" alt="' + gifFile.replace('.gif', '') + '" class="sparkle-gif-icon" />';
-	}
-
 	function scrollTypewriterAndMenuToTop(){
 		var box = document.getElementById('typewriterScrollBox');
 		if (box) box.scrollTop = 0;
@@ -778,7 +771,7 @@ flash_title()
 
 	function generateRandomLove100(){
 		var picked = nextUniqueLove100();
-		var html = '<b><font color="#ff3333">[ LỜI YÊU • TỰ SINH 100 CÂU ]</font></b> ' + nextSharedGifHtml() + '<br><br><font color="#ffffff">' + escapePlainText(picked) + '</font> ' + nextSharedGifHtml();
+		var html = '<b><font color="#ff3333">[ LỜI YÊU • TỰ SINH 100 CÂU ]</font></b><br><br><font color="#ffffff">' + escapePlainText(picked) + '</font>';
 		startCustomTypewriter(html, picked);
 	}
 
@@ -856,7 +849,7 @@ flash_title()
 				out += '<span style="color:' + curColor + ';font-weight:bold;">' + seg + '</span>';
 			}
 		}
-		return out + ' ' + nextSharedGifHtml();
+		return out;
 	}
 
 	function generateStyledName(cycleNext, specificIndex){
@@ -878,9 +871,9 @@ flash_title()
 		var hintEl = document.getElementById('menuModeHint');
 		if (outEl) outEl.textContent = codeStr;
 		if (prevEl) prevEl.innerHTML = renderHexColorPreviewHtml(codeStr);
-		if (hintEl) hintEl.textContent = nameStyleLabels[nameStyleIndex] + ' • dùng chung 111.gif & 112.gif';
+		if (hintEl) hintEl.textContent = nameStyleLabels[nameStyleIndex] + ' • nền chữ 111.gif & 112.gif';
 
-		var html = '<b><font color="#ff3333">[ TẠO TÊN • ' + escapePlainText(nameStyleLabels[nameStyleIndex]) + ' ]</font></b> ' + nextSharedGifHtml() + '<br><br>' + renderHexColorPreviewHtml(codeStr);
+		var html = '<b><font color="#ff3333">[ TẠO TÊN • ' + escapePlainText(nameStyleLabels[nameStyleIndex]) + ' ]</font></b><br><br>' + renderHexColorPreviewHtml(codeStr);
 		startCustomTypewriter(html, codeStr.replace(/\r?\n/g, ' / '));
 	}
 
@@ -991,10 +984,10 @@ function dongy()
 				<button type="button" class="menu-small-btn" onclick="copyGeneratedNameCode(this)">Copy mã tên</button>
 			</div>
 			<div class="name-code-box" id="generatedNameCodeOut">[b][c][ff9000]▁[ffffff]▁[808080]⌇ [FF6600]Nội dung [C][B][FFD319]Ⓥ[EE82EE]Tên của bạn</div>
-			<div class="name-preview-box" id="generatedNamePreviewOut">▁▁⌇ Nội dung ⓋTên của bạn <img src="111.gif" alt="111" class="sparkle-gif-icon" /> <img src="112.gif" alt="112" class="sparkle-gif-icon" /></div>
+			<div class="name-preview-box" id="generatedNamePreviewOut">▁▁⌇ Nội dung ⓋTên của bạn</div>
 		</div>
 
-		<div class="menu-hint-text" id="menuModeHint">Dùng chung 111.gif &amp; 112.gif + màu aura &amp; hạt li ti. Bấm "Thu gọn" để thu nhỏ thẻ menu.</div>
+		<div class="menu-hint-text" id="menuModeHint">Nền chữ dùng chung 111.gif &amp; 112.gif + màu aura &amp; hạt li ti. Bấm "Thu gọn" để thu nhỏ thẻ menu.</div>
 	</div>
 </div>
 
@@ -1021,7 +1014,7 @@ function dongy()
 presetMensaje= 
 
 
-'<font size="3" face="Courier New" color="#2B65EC">&nbsp;&nbsp;&nbsp;  Anh yêu  em... nhiều lắm ... <img src="111.gif" alt="111" class="sparkle-gif-icon" /> <img src="112.gif" alt="112" class="sparkle-gif-icon" /><br></font>'+' <br>'+ 
+'<font size="3" face="Courier New" color="#2B65EC">&nbsp;&nbsp;&nbsp;  Anh yêu  em... nhiều lắm ...<br></font>'+' <br>'+ 
 
 '<font color="#009933" size="3">Có những điều thật giản dị và dễ hiểu nhưng đôi khi trong cuộc sống, chúng ta lại phải mất cả một cuộc đời trải nghiệm mới nhận ra nó. Anh cứ  ngỡ mình đã yêu em vì  mái tóc dài, ánh mắt dịu hiền, hay nụ cười hồn nhiên.</font>                <br>           '+
 
@@ -1035,7 +1028,7 @@ presetMensaje=
 
 '  <font size="3" color="#669933">  Vì trái tim anh đã thuộc về em... dẫu không thể nói hết được, nhưng<br> anh vẫn muốn làm tặng em trang web này!</font>'+
 '                    <br>'+
-'<br>&nbsp;&nbsp;&nbsp;&nbsp;<font color="#669933">( °·.¸ °-:-</font> <font color="#ff3333">ßë¢äüşė</font> <font color="#333399">I</font> <font color="#ff00ff">£øvë</font> <font color="#333333">¥øů</font> <font color="#669933"> -:-° ¸.·° )</font> <img src="111.gif" alt="111" class="sparkle-gif-icon" /> <img src="112.gif" alt="112" class="sparkle-gif-icon" /><br>'+
+'<br>&nbsp;&nbsp;&nbsp;&nbsp;<font color="#669933">( °·.¸ °-:-</font> <font color="#ff3333">ßë¢äüşė</font> <font color="#333399">I</font> <font color="#ff00ff">£øvë</font> <font color="#333333">¥øů</font> <font color="#669933"> -:-° ¸.·° )</font><br>'+
 
 '<p align="left"> <font face="Courier New" color="#333333" size="3">Copyright 2010 by changtraicuibap™<br>Email:hoanghaivnn_hp@yahoo.com or Y!M: hoanghaivnn_hp</font></p>'
 
@@ -1301,7 +1294,7 @@ function selectTextMode(mode){
 	var hint = document.getElementById('menuModeHint');
 
 	if (mode === 'preset') {
-		if (hint) hint.textContent = 'Đang chạy mẫu chữ có sẵn + 111.gif & 112.gif + màu aura & hạt li ti.';
+		if (hint) hint.textContent = 'Đang chạy mẫu chữ có sẵn • nền chữ 111.gif & 112.gif.';
 		startCustomTypewriter(presetMensaje, 'Mẫu có sẵn: Anh yêu em... nhiều lắm...');
 	} else if (mode === 'custom') {
 		if (hint) hint.textContent = 'Nhập câu chữ theo ý bạn rồi bấm "Áp dụng & ghi".';
@@ -1324,7 +1317,7 @@ function applyCustomText(){
 	var ta = document.getElementById('customTypeText');
 	var raw = ta ? ta.value.trim() : '';
 	if (!raw) return;
-	startCustomTypewriter('<font color="#ffffff">' + escapePlainText(raw) + '</font> ' + nextSharedGifHtml(), raw);
+	startCustomTypewriter('<font color="#ffffff">' + escapePlainText(raw) + '</font>', raw);
 }
 
 // 100 câu thả thính chọn lọc (hài hước • tình yêu • tiên hiệp/võ lâm)
@@ -1583,13 +1576,13 @@ function nextUniqueFunnyPoem(){
 
 function generateRandomThinh(){
 	var picked = nextUniqueThinh();
-	var html = '<b><font color="#00f5d4">[ THẢ THÍNH AURA ]</font></b> ' + nextSharedGifHtml() + '<br><br><font color="#ffffff">' + escapePlainText(picked) + '</font> ' + nextSharedGifHtml();
+	var html = '<b><font color="#00f5d4">[ THẢ THÍNH AURA ]</font></b><br><br><font color="#ffffff">' + escapePlainText(picked) + '</font>';
 	startCustomTypewriter(html, picked);
 }
 
 function generateRandomFunnyPoem(){
 	var pickedPoem = nextUniqueFunnyPoem();
-	var html = '<b><font color="#ffe600">[ THƠ HÀI • YÊU THẢ THÍNH ]</font></b> ' + nextSharedGifHtml() + '<br><br><font color="#ffffff">' + escapePlainText(pickedPoem) + '</font> ' + nextSharedGifHtml();
+	var html = '<b><font color="#ffe600">[ THƠ HÀI • YÊU THẢ THÍNH ]</font></b><br><br><font color="#ffffff">' + escapePlainText(pickedPoem) + '</font>';
 	startCustomTypewriter(html, pickedPoem.replace(/\r?\n/g, ' / '));
 }
 
