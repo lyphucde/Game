@@ -137,6 +137,11 @@ table-layout: fixed;
     letter-spacing: 0.3px;
 }
 
+.profile-card-header .menu-fold-btn {
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
 .profile-card-body {
     padding: 13px 12px 14px;
 }
@@ -186,7 +191,7 @@ table-layout: fixed;
     display: block;
 }
 
-/* Lớp ảnh khung .webp phủ trùm lên khung avatar */
+/* Lớp ảnh khung .webp phủ trùm lên khung avatar - ẩn hẳn nếu chưa có hoặc ảnh lỗi */
 .avatar-webp-overlay {
     position: absolute;
     inset: 0;
@@ -195,11 +200,11 @@ table-layout: fixed;
     object-fit: contain;
     pointer-events: none;
     z-index: 4;
-    display: none;
+    display: none !important;
 }
 
-.avatar-webp-overlay.has-frame {
-    display: block;
+.avatar-webp-overlay.has-frame.loaded {
+    display: block !important;
 }
 
 .avatar-stage.frame-ring3d .avatar-ring {
@@ -337,12 +342,12 @@ table-layout: fixed;
     max-width: 165px;
     width: auto;
     object-fit: contain;
-    display: none;
+    display: none !important;
     filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.8));
 }
 
-.danh-hieu-webp-img.visible {
-    display: inline-block;
+.danh-hieu-webp-img.visible.loaded {
+    display: inline-block !important;
 }
 
 .profile-title-badge {
@@ -881,7 +886,7 @@ table-layout: fixed;
 }
 
 .menu-fold-btn {
-    padding: 2px 8px;
+    padding: 3px 9px;
     border-radius: 6px;
     border: 1px solid rgba(255, 255, 255, 0.3);
     background: rgba(255, 255, 255, 0.12);
@@ -889,6 +894,7 @@ table-layout: fixed;
     font-size: 11px;
     font-weight: 700;
     cursor: pointer;
+    white-space: nowrap;
 }
 
 .drag-menu-body {
@@ -1165,95 +1171,6 @@ flash_title()
 
 	// ========== DANH SÁCH TÊN ĐẦY ĐỦ .WEBP KHUNG AVATAR ==========
 	var WEBP_AVATAR_FRAMES = [
-		'khung-vip-dc-286.webp',
-		'khung-vip-dc-287.webp',
-		'khung-vip-dc-288.webp',
-		'khung-vip-dc-289.webp',
-		'khung-vip-dc-290.webp',
-		'khung-vip-dc-291.webp',
-		'khung-vip-dc-292.webp',
-		'khung-vip-dc-293.webp',
-		'khung-vip-dc-297.webp',
-		'khung-vip-dc-298.webp',
-		'khung-vip-dc-299.webp',
-		'khung-vip-dc-300.webp',
-		'khung-vip-dc-301.webp',
-		'khung-vip-dc-366.webp',
-		'khung-vip-dc-367.webp',
-		'khung-vip-id-5842-v2.webp',
-		'khung-vip-id-17427.webp',
-		'khung-vip-id-26889.webp',
-		'khung-vip-id-40832.webp',
-		'khung-vip-id-40832-v2.webp',
-		'khung-vip-id-41738.webp',
-		'khung-vip-moc-2.webp',
-		'khung-vip-moc-3.webp',
-		'khung-vip-moc-4.webp',
-		'khung-vip-dc-264.webp',
-		'khung-vip-dc-265.webp',
-		'khung-vip-dc-266.webp',
-		'khung-vip-dc-267.webp',
-		'khung-vip-dc-268.webp',
-		'khung-vip-dc-269.webp',
-		'khung-vip-dc-270.webp',
-		'khung-vip-dc-271.webp',
-		'khung-vip-dc-272.webp',
-		'khung-vip-dc-276.webp',
-		'khung-vip-dc-277.webp',
-		'khung-vip-dc-278.webp',
-		'khung-vip-dc-279.webp',
-		'khung-vip-dc-247.webp',
-		'khung-vip-dc-248.webp',
-		'khung-vip-dc-253.webp',
-		'khung-vip-dc-254.webp',
-		'khung-vip-dc-255.webp',
-		'khung-vip-dc-256.webp',
-		'khung-vip-dc-257.webp',
-		'khung-vip-dc-258.webp',
-		'khung-vip-dc-259.webp',
-		'khung-vip-dc-260.webp',
-		'khung-vip-dc-261.webp',
-		'khung-vip-dc-262.webp',
-		'khung-vip-dc-263.webp',
-		'khung-vip-429.webp',
-		'khung-vip-430.webp',
-		'khung-vip-431.webp',
-		'khung-vip-432.webp',
-		'khung-vip-dac-quyen-1.webp',
-		'khung-vip-dac-quyen-2.webp',
-		'khung-vip-dac-quyen-3.webp',
-		'khung-vip-dc-240.webp',
-		'khung-vip-dc-241.webp',
-		'khung-vip-dc-242.webp',
-		'khung-vip-dc-243.webp',
-		'khung-vip-dc-244.webp',
-		'khung-vip-dc-245.webp',
-		'khung-vip-342-v2.webp',
-		'khung-vip-343.webp',
-		'khung-vip-344.webp',
-		'khung-vip-369.webp',
-		'khung-vip-370-v2.webp',
-		'khung-vip-371.webp',
-		'khung-vip-372.webp',
-		'khung-vip-373.webp',
-		'khung-vip-374.webp',
-		'khung-vip-375.webp',
-		'khung-vip-376.webp',
-		'khung-vip-377.webp',
-		'khung-vip-378.webp',
-		'khung-vip-303.webp',
-		'khung-vip-313-v2.webp',
-		'khung-vip-314-v2.webp',
-		'khung-vip-326.webp',
-		'khung-vip-327.webp',
-		'khung-vip-334.webp',
-		'khung-vip-335.webp',
-		'khung-vip-336.webp',
-		'khung-vip-337.webp',
-		'khung-vip-338.webp',
-		'khung-vip-339-ss.webp',
-		'khung-vip-340.webp',
-		'khung-vip-341.webp',
 		'khung-phuc-loi-mua-19.webp',
 		'khung-phuc-loi-mua-20.webp',
 		'khung-phuc-loi-mua-21.webp',
@@ -1268,65 +1185,82 @@ flash_title()
 		'khung-svip-397.webp',
 		'khung-svip-398.webp',
 		'khung-svip-399.webp',
-		'khung-svip-433.webp',
-		'khung-svip-434.webp',
 		'khung-svip-435.webp',
 		'khung-svip-436.webp',
 		'khung-svip-437.webp',
 		'khung-svip-438.webp',
 		'khung-top-1-truyen-thua-2026-v2.webp',
-		'khung-top-bxh-tien-duyen-1-v9.webp',
-		'khung-top-bxh-tien-duyen-2-v9.webp',
-		'khung-vip-13.webp',
-		'khung-vip-15.webp',
-		'khung-vip-17.webp',
-		'khung-vip-18.webp',
-		'khung-vip-21.webp',
-		'khung-vip-192-fix.webp',
-		'khung-vip-193.webp'
+		'khung-vip-252.webp',
+		'khung-vip-274-1.webp',
+		'khung-vip-294.webp',
+		'khung-vip-296.webp',
+		'khung-vip-303.webp',
+		'khung-vip-313-v2.webp',
+		'khung-vip-314-v2.webp',
+		'khung-vip-326.webp',
+		'khung-vip-334.webp',
+		'khung-vip-341.webp',
+		'khung-vip-343.webp',
+		'khung-vip-369.webp',
+		'khung-vip-370-v2.webp',
+		'khung-vip-373.webp',
+		'khung-vip-387.webp',
+		'khung-vip-388.webp'
 	];
 
 	// ========== DANH SÁCH TÊN ĐẦY ĐỦ BACKGROUND TÊN CHỌN (.gif & .webp) ==========
 	var NAME_BG_ASSETS = [
-		{ file: 'bat_hu.gif', dir: 'assets/image/gif/' },
-		{ file: 'chan-than.gif', dir: 'assets/image/gif/' },
-		{ file: 'chan-tien-pntt.gif', dir: 'assets/image/gif/' },
-		{ file: 'chan_nhat-fl.gif', dir: 'assets/image/gif/' },
-		{ file: 'dai_thua.gif', dir: 'assets/image/gif/' },
-		{ file: 'dau-de-sp.gif', dir: 'assets/image/gif/' },
-		{ file: 'dau_thanh_2024.gif', dir: 'assets/image/gif/' },
-		{ file: 'dau_ton-fl.gif', dir: 'assets/image/gif/' },
-		{ file: 'dau_tong.gif', dir: 'assets/image/gif/' },
-		{ file: 'do_kiep_ky_2024.gif', dir: 'assets/image/gif/' },
-		{ file: 'hon_dau_la_052024.gif', dir: 'assets/image/gif/' },
-		{ file: 'hon_de_v2.gif', dir: 'assets/image/gif/' },
-		{ file: 'hon_thanh_v2.gif', dir: 'assets/image/gif/' },
-		{ file: 'ban-bo-chua-te-final.webp', dir: 'assets/image/httl/' },
-		{ file: 'chan-than-final.webp', dir: 'assets/image/httl/' },
-		{ file: 'kim-dan.webp', dir: 'assets/image/httl/' },
-		{ file: 'long-mon.webp', dir: 'assets/image/httl/' },
-		{ file: 'ngoc-phac.webp', dir: 'assets/image/httl/' },
-		{ file: 'nguyen-anh-v2.webp', dir: 'assets/image/httl/' },
-		{ file: 'quan-hai.webp', dir: 'assets/image/httl/' },
-		{ file: 'thai-at-final.webp', dir: 'assets/image/httl/' },
-		{ file: 'thien-nhan-ngu-suy-final.webp', dir: 'assets/image/httl/' },
-		{ file: 'tien-nhan-v2.webp', dir: 'assets/image/httl/' },
-		{ file: 'tram-nga-final.webp', dir: 'assets/image/httl/' },
-		{ file: 'vinh-hang-chan-than-final.webp', dir: 'assets/image/httl/' }
+		{ file: '111.gif', dir: '' },
+		{ file: '112.gif', dir: '' },
+		{ file: 'chan-than.gif', dir: '' },
+		{ file: 'chan-tien-pntt.gif', dir: '' },
+		{ file: 'chan_nhat-fl.gif', dir: '' },
+		{ file: 'dai_thua.gif', dir: '' },
+		{ file: 'dau-de-sp.gif', dir: '' },
+		{ file: 'dau_thanh_2024.gif', dir: '' },
+		{ file: 'dau_ton-fl.gif', dir: '' },
+		{ file: 'dau_tong.gif', dir: '' },
+		{ file: 'do_kiep_ky_2024.gif', dir: '' },
+		{ file: 'hon_dau_la_052024.gif', dir: '' },
+		{ file: 'hon_de_v2.gif', dir: '' },
+		{ file: 'hon_thanh_v2.gif', dir: '' },
+		{ file: 'hop_the.gif', dir: '' },
+		{ file: 'phong-hao-dau-la.gif', dir: '' },
+		{ file: 'than_hoa.gif', dir: '' },
+		{ file: 'thanh_te_27.gif', dir: '' },
+		{ file: 'thien-than.gif', dir: '' },
+		{ file: 'tinh-niet-fx.gif', dir: '' },
+		{ file: 'vu_tru_chi_chu_2024.gif', dir: '' },
+		{ file: 'vu_tru_ton_gia.gif', dir: '' },
+		{ file: '1.webp', dir: '' }
 	];
 
-	// ========== DANH SÁCH TÊN ĐẦY ĐỦ DANH HIỆU .WEBP ==========
+	// ========== DANH SÁCH TÊN ĐẦY ĐỦ DANH HIỆU .WEBP (THEO ĐƯỜNG DẪN REPO) ==========
 	var DANH_HIEU_WEBP_LIST = [
-		'that-tinh-bac-dau.webp',
+		'ba-ba-cau.webp',
 		'bach-chien-vo-song.webp',
-		'nha-co-mo.webp',
+		'bach-trach-1.webp',
 		'can-khon-kim-chu.webp',
-		'dap-thien-van-dao-30268.webp',
 		'co-chut-danh-tieng.webp',
+		'dap-thien-van-dao-30268.webp',
 		'dinh-cap-dai-tong.webp',
-		'mi-nguyet-yeu-ho.webp',
 		'giau-nut-vach.webp',
-		'thich-thi-nap.webp'
+		'hu-dao.webp',
+		'hu-khong-chan-than.webp',
+		'khuy-niet-1.webp',
+		'kim-tien-fix.webp',
+		'kim-van-toa-dinh.webp',
+		'mau-tong-top-1.webp',
+		'mi-nguyet-yeu-ho.webp',
+		'nha-co-mo.webp',
+		'than-quan.webp',
+		'that-tinh-bac-dau.webp',
+		'thich-thi-nap.webp',
+		'thien-chi-ton.webp',
+		'thien-menh-ky-tai.webp',
+		'toai-niet.webp',
+		'van_dinh.webp',
+		'vip-60th.webp'
 	];
 
 	// ========== QUẢN LÝ AVATAR, VIP/SVIP/URSVIP/ULTRAVIP & BẢNG TÊN DANH HIỆU ==========
@@ -1381,9 +1315,9 @@ flash_title()
 		title: 'Đạo Lữ Chí Tôn',
 		tier: 'ULTRAVIP',
 		frame: 'frame-royal',
-		webpFile: 'khung-vip-dc-288.webp',
-		webpBaseDir: 'sets/image/khung/',
-		nameBgFile: 'ban-bo-chua-te-final.webp',
+		webpFile: 'khung-vip-388.webp',
+		webpBaseDir: '',
+		nameBgFile: '112.gif',
 		nameBgDir: '',
 		danhHieuWebpFile: 'that-tinh-bac-dau.webp',
 		danhHieuWebpDir: '',
@@ -1392,10 +1326,10 @@ flash_title()
 	};
 
 	var titleBoardEntries = [
-		{ id: 't1', name: 'Ngọc Ly', title: 'Đạo Lữ Chí Tôn', tier: 'ULTRAVIP', webpFile: 'khung-vip-dc-288.webp', nameBgFile: 'ban-bo-chua-te-final.webp', danhHieuWebpFile: 'that-tinh-bac-dau.webp' },
+		{ id: 't1', name: 'Ngọc Ly', title: 'Đạo Lữ Chí Tôn', tier: 'ULTRAVIP', webpFile: 'khung-vip-388.webp', nameBgFile: '112.gif', danhHieuWebpFile: 'that-tinh-bac-dau.webp' },
 		{ id: 't2', name: 'Hoàng Hải', title: 'Kiếm Khách Cùi Bắp', tier: 'URSVIP', webpFile: 'khung-top-1-truyen-thua-2026-v2.webp', nameBgFile: 'chan-than.gif', danhHieuWebpFile: 'bach-chien-vo-song.webp' },
-		{ id: 't3', name: 'Mèo Lười', title: 'Boss Đòi Pate', tier: 'SVIP', webpFile: 'khung-svip-397.webp', nameBgFile: 'kim-dan.webp', danhHieuWebpFile: 'giau-nut-vach.webp' },
-		{ id: 't4', name: 'Khách Quý', title: 'Lữ Khách Giang Hồ', tier: 'VIP', webpFile: 'khung-vip-dc-291.webp', nameBgFile: 'long-mon.webp', danhHieuWebpFile: 'co-chut-danh-tieng.webp' }
+		{ id: 't3', name: 'Mèo Lười', title: 'Boss Đòi Pate', tier: 'SVIP', webpFile: 'khung-svip-397.webp', nameBgFile: 'thien-than.gif', danhHieuWebpFile: 'giau-nut-vach.webp' },
+		{ id: 't4', name: 'Khách Quý', title: 'Lữ Khách Giang Hồ', tier: 'VIP', webpFile: 'khung-vip-303.webp', nameBgFile: 'dai_thua.gif', danhHieuWebpFile: 'co-chut-danh-tieng.webp' }
 	];
 
 	function findNameBgAsset(fileName){
@@ -1407,14 +1341,14 @@ flash_title()
 
 	function saveProfileToStorage(){
 		try {
-			localStorage.setItem('aura_profile_state_v4', JSON.stringify(profileState));
-			localStorage.setItem('aura_title_board_v4', JSON.stringify(titleBoardEntries));
+			localStorage.setItem('aura_profile_state_v5', JSON.stringify(profileState));
+			localStorage.setItem('aura_title_board_v5', JSON.stringify(titleBoardEntries));
 		} catch (e) {}
 	}
 
 	function loadProfileFromStorage(){
 		try {
-			var rawP = localStorage.getItem('aura_profile_state_v4');
+			var rawP = localStorage.getItem('aura_profile_state_v5');
 			if (rawP) {
 				var parsedP = JSON.parse(rawP);
 				if (parsedP && typeof parsedP === 'object') {
@@ -1432,7 +1366,7 @@ flash_title()
 					profileState.collapsed = Boolean(parsedP.collapsed);
 				}
 			}
-			var rawB = localStorage.getItem('aura_title_board_v4');
+			var rawB = localStorage.getItem('aura_title_board_v5');
 			if (rawB) {
 				var parsedB = JSON.parse(rawB);
 				if (Array.isArray(parsedB) && parsedB.length > 0) {
@@ -1732,9 +1666,19 @@ flash_title()
 			: '';
 
 		if (webpImgEl) {
+			webpImgEl.classList.remove('loaded');
 			if (fullWebpSrc) {
-				webpImgEl.src = fullWebpSrc;
 				webpImgEl.className = 'avatar-webp-overlay has-frame';
+				webpImgEl.onload = function(){
+					webpImgEl.classList.add('loaded');
+				};
+				webpImgEl.onerror = function(){
+					webpImgEl.classList.remove('loaded');
+				};
+				webpImgEl.src = fullWebpSrc;
+				if (webpImgEl.complete && webpImgEl.naturalWidth > 0) {
+					webpImgEl.classList.add('loaded');
+				}
 			} else {
 				webpImgEl.removeAttribute('src');
 				webpImgEl.className = 'avatar-webp-overlay';
@@ -1764,10 +1708,20 @@ flash_title()
 			: '';
 
 		if (dhImgEl) {
+			dhImgEl.classList.remove('loaded');
 			if (fullDhSrc) {
-				dhImgEl.src = fullDhSrc;
-				dhImgEl.alt = profileState.danhHieuWebpFile;
 				dhImgEl.className = 'danh-hieu-webp-img visible';
+				dhImgEl.alt = profileState.danhHieuWebpFile;
+				dhImgEl.onload = function(){
+					dhImgEl.classList.add('loaded');
+				};
+				dhImgEl.onerror = function(){
+					dhImgEl.classList.remove('loaded');
+				};
+				dhImgEl.src = fullDhSrc;
+				if (dhImgEl.complete && dhImgEl.naturalWidth > 0) {
+					dhImgEl.classList.add('loaded');
+				}
 			} else {
 				dhImgEl.removeAttribute('src');
 				dhImgEl.className = 'danh-hieu-webp-img';
@@ -1788,7 +1742,7 @@ flash_title()
 
 		if (dhBannerEl) {
 			dhBannerEl.textContent = profileState.danhHieuWebpFile
-				? ('Danh hiệu .webp: ' + profileState.danhHieuWebpFile)
+				? ('Danh hiệu .webp: ' + (fullDhSrc || profileState.danhHieuWebpFile))
 				: 'Danh hiệu .webp: Chưa chọn';
 		}
 
@@ -1797,7 +1751,7 @@ flash_title()
 		if (tierSel) tierSel.value = profileState.tier;
 		if (frameSel) frameSel.value = profileState.frame || 'frame-default';
 		if (webpSel) webpSel.value = profileState.webpFile || '';
-		if (dirInp && document.activeElement !== dirInp) dirInp.value = profileState.webpBaseDir || 'sets/image/khung/';
+		if (dirInp && document.activeElement !== dirInp) dirInp.value = profileState.webpBaseDir || '';
 		if (bgSel) bgSel.value = profileState.nameBgFile || '';
 		if (bgDirInp && document.activeElement !== bgDirInp) bgDirInp.value = profileState.nameBgDir || '';
 		if (dhSel) dhSel.value = profileState.danhHieuWebpFile || '';
@@ -2142,7 +2096,7 @@ function dongy()
 				<div class="avatar-ring">
 					<img id="avatarPreviewImg" src="" alt="Avatar" />
 				</div>
-				<img id="avatarWebpOverlay" class="avatar-webp-overlay" alt="Khung WebP" />
+				<img id="avatarWebpOverlay" class="avatar-webp-overlay" alt="" />
 			</div>
 			<div class="profile-identity">
 				<div id="nameBgStageBox" class="name-bg-stage">
@@ -2151,12 +2105,12 @@ function dongy()
 						<span id="profileTierPill" class="profile-tier-pill">ULTRAVIP</span>
 					</div>
 					<div class="danh-hieu-display-row">
-						<img id="danhHieuWebpImg" class="danh-hieu-webp-img" alt="Danh hiệu WebP" />
+						<img id="danhHieuWebpImg" class="danh-hieu-webp-img" alt="" />
 						<span id="profileTitleBadge" class="profile-title-badge">✦ Đạo Lữ Chí Tôn</span>
 					</div>
 				</div>
-				<span id="selectedWebpBanner" class="selected-asset-banner">Khung .webp: khung-vip-dc-288.webp</span>
-				<span id="selectedNameBgBanner" class="selected-bg-banner">Background tên: ban-bo-chua-te-final.webp</span>
+				<span id="selectedWebpBanner" class="selected-asset-banner">Khung .webp: khung-vip-388.webp</span>
+				<span id="selectedNameBgBanner" class="selected-bg-banner">Background tên: 112.gif</span>
 				<span id="selectedDanhHieuBanner" class="selected-title-banner">Danh hiệu .webp: that-tinh-bac-dau.webp</span>
 			</div>
 		</div>
@@ -2178,16 +2132,16 @@ function dongy()
 			</div>
 
 			<div class="ctrl-box">
-				<label class="ctrl-label" for="profileDanhHieuWebpSelect">Danh hiệu chọn (.webp đầy đủ)</label>
+				<label class="ctrl-label" for="profileDanhHieuWebpSelect">Danh hiệu chọn (.webp repo)</label>
 				<select id="profileDanhHieuWebpSelect" class="ctrl-select" onchange="setDanhHieuWebpAsset(this.value)"></select>
-				<input type="text" id="profileDanhHieuDirInput" class="ctrl-input" placeholder="Thư mục danh hiệu (tùy chọn)..." onchange="applyProfileInputs()" />
+				<input type="text" id="profileDanhHieuDirInput" class="ctrl-input" placeholder="Thư mục danh hiệu (để trống = gốc repo)..." onchange="applyProfileInputs()" />
 				<button type="button" class="ctrl-mini-btn" onclick="setDanhHieuWebpAsset('')">Tắt DH .webp</button>
 			</div>
 
 			<div class="ctrl-box">
-				<label class="ctrl-label" for="profileWebpSelect">Khung Avatar (.webp đầy đủ)</label>
+				<label class="ctrl-label" for="profileWebpSelect">Khung Avatar (.webp repo)</label>
 				<select id="profileWebpSelect" class="ctrl-select" onchange="setWebpFrame(this.value)"></select>
-				<input type="text" id="profileWebpDirInput" class="ctrl-input" placeholder="Thư mục khung (vd: sets/image/khung/)" onchange="applyProfileInputs()" />
+				<input type="text" id="profileWebpDirInput" class="ctrl-input" placeholder="Thư mục khung (để trống = gốc repo)..." onchange="applyProfileInputs()" />
 				<select id="profileFrameSelect" class="ctrl-select" onchange="setAvatarFrame(this.value)">
 					<option value="frame-default">Viền Aura Tròn</option>
 					<option value="frame-ring3d">Viền Nhẫn 3D</option>
@@ -2199,7 +2153,7 @@ function dongy()
 			<div class="ctrl-box">
 				<label class="ctrl-label" for="profileNameBgSelect">Background tên chọn (.gif / .webp)</label>
 				<select id="profileNameBgSelect" class="ctrl-select" onchange="setNameBgAsset(this.value)"></select>
-				<input type="text" id="profileNameBgDirInput" class="ctrl-input" placeholder="Thư mục BG tên (tùy chọn)..." onchange="applyProfileInputs()" />
+				<input type="text" id="profileNameBgDirInput" class="ctrl-input" placeholder="Thư mục BG tên (để trống = gốc repo)..." onchange="applyProfileInputs()" />
 				<button type="button" class="ctrl-mini-btn" onclick="setNameBgAsset('')">Tắt BG tên</button>
 			</div>
 
