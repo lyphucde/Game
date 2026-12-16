@@ -109,20 +109,40 @@ table-layout: fixed;
     }
 }
 
-/* ========== KHUNG AVATAR + VIP/SVIP/URSVIP/ULTRAVIP + BẢNG TÊN & DANH HIỆU ========== */
+/* ========== KHUNG AVATAR + VIP/SVIP/URSVIP/ULTRAVIP + WEBP + BG TÊN + DANH HIỆU WEBP ========== */
 .profile-vip-card {
     position: relative;
     z-index: 2;
     margin: 12px 12px 10px;
-    padding: 14px 12px;
     border-radius: 18px;
-    background: linear-gradient(160deg, rgba(20, 14, 44, 0.76), rgba(9, 7, 22, 0.84));
+    background: linear-gradient(160deg, rgba(20, 14, 44, 0.78), rgba(9, 7, 22, 0.86));
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.26);
+    border: 1px solid rgba(255, 255, 255, 0.28);
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
     color: #ffffff;
     overflow: hidden;
+}
+
+.profile-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 12px;
+    background: linear-gradient(90deg, rgba(255, 42, 133, 0.24), rgba(0, 187, 249, 0.22));
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+}
+
+.profile-card-body {
+    padding: 13px 12px 14px;
+}
+
+.profile-card-body.collapsed {
+    display: none;
 }
 
 .profile-top-row {
@@ -134,8 +154,8 @@ table-layout: fixed;
 
 .avatar-stage {
     position: relative;
-    width: 96px;
-    height: 96px;
+    width: 108px;
+    height: 108px;
     flex-shrink: 0;
     display: flex;
     align-items: center;
@@ -154,6 +174,7 @@ table-layout: fixed;
     justify-content: center;
     box-shadow: 0 0 16px rgba(0, 245, 212, 0.45);
     transition: all 0.25s ease;
+    z-index: 2;
 }
 
 .avatar-ring img {
@@ -165,7 +186,22 @@ table-layout: fixed;
     display: block;
 }
 
-/* Kiểu khung có thể đổi */
+/* Lớp ảnh khung .webp phủ trùm lên khung avatar */
+.avatar-webp-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+    z-index: 4;
+    display: none;
+}
+
+.avatar-webp-overlay.has-frame {
+    display: block;
+}
+
 .avatar-stage.frame-ring3d .avatar-ring {
     border-radius: 50%;
     padding: 4px;
@@ -187,7 +223,6 @@ table-layout: fixed;
     box-shadow: 0 0 24px rgba(255, 215, 0, 0.7);
 }
 
-/* Màu & hiệu ứng theo từng hạng VIP / SVIP / URSVIP / ULTRAVIP */
 .profile-vip-card.tier-vip .avatar-ring {
     background: linear-gradient(135deg, #38bdf8, #818cf8);
     box-shadow: 0 0 16px rgba(56, 189, 248, 0.65);
@@ -209,7 +244,7 @@ table-layout: fixed;
 
 .vip-crown-tag {
     position: absolute;
-    top: -4px;
+    top: -3px;
     left: 50%;
     transform: translateX(-50%);
     padding: 2px 7px;
@@ -220,8 +255,8 @@ table-layout: fixed;
     white-space: nowrap;
     color: #090716;
     background: #ffe66d;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
-    z-index: 3;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+    z-index: 5;
 }
 .profile-vip-card.tier-vip .vip-crown-tag { background: #7dd3fc; color: #082f49; }
 .profile-vip-card.tier-svip .vip-crown-tag { background: #f5d0fe; color: #4a044e; }
@@ -230,7 +265,34 @@ table-layout: fixed;
 
 .profile-identity {
     flex: 1;
-    min-width: 190px;
+    min-width: 205px;
+}
+
+/* Khung Background Tên chọn - hiện rõ ràng trên nền tên */
+.name-bg-stage {
+    position: relative;
+    padding: 8px 11px;
+    border-radius: 11px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background-color: rgba(12, 9, 28, 0.85);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+    margin-bottom: 6px;
+}
+
+.name-bg-stage.has-name-bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(7, 5, 18, 0.36);
+    z-index: 0;
+}
+
+.name-bg-stage > * {
+    position: relative;
+    z-index: 1;
 }
 
 .profile-name-line {
@@ -238,13 +300,14 @@ table-layout: fixed;
     align-items: center;
     gap: 8px;
     flex-wrap: wrap;
-    margin-bottom: 4px;
+    margin-bottom: 5px;
 }
 
 .profile-display-name {
     font-size: 18px;
     font-weight: 800;
     color: #ffffff;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.92);
     overflow-wrap: anywhere;
 }
 
@@ -257,20 +320,81 @@ table-layout: fixed;
     border: 1px solid rgba(255, 255, 255, 0.4);
     background: rgba(255, 255, 255, 0.14);
 }
-.profile-vip-card.tier-vip .profile-tier-pill { background: rgba(56, 189, 248, 0.28); border-color: #7dd3fc; color: #e0f2fe; }
-.profile-vip-card.tier-svip .profile-tier-pill { background: rgba(192, 132, 252, 0.32); border-color: #f0abfc; color: #fae8ff; }
-.profile-vip-card.tier-ursvip .profile-tier-pill { background: rgba(0, 245, 212, 0.28); border-color: #5eead4; color: #ccfbf1; }
-.profile-vip-card.tier-ultravip .profile-tier-pill { background: linear-gradient(90deg, rgba(255, 42, 133, 0.5), rgba(255, 230, 0, 0.45)); border-color: #fef08a; color: #ffffff; }
+.profile-vip-card.tier-vip .profile-tier-pill { background: rgba(56, 189, 248, 0.35); border-color: #7dd3fc; color: #e0f2fe; }
+.profile-vip-card.tier-svip .profile-tier-pill { background: rgba(192, 132, 252, 0.38); border-color: #f0abfc; color: #fae8ff; }
+.profile-vip-card.tier-ursvip .profile-tier-pill { background: rgba(0, 245, 212, 0.35); border-color: #5eead4; color: #ccfbf1; }
+.profile-vip-card.tier-ultravip .profile-tier-pill { background: linear-gradient(90deg, rgba(255, 42, 133, 0.6), rgba(255, 230, 0, 0.5)); border-color: #fef08a; color: #ffffff; }
+
+.danh-hieu-display-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.danh-hieu-webp-img {
+    height: 40px;
+    max-width: 165px;
+    width: auto;
+    object-fit: contain;
+    display: none;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.8));
+}
+
+.danh-hieu-webp-img.visible {
+    display: inline-block;
+}
 
 .profile-title-badge {
     display: inline-block;
-    padding: 3px 10px;
+    padding: 2px 9px;
     border-radius: 8px;
     font-size: 12px;
     font-weight: 700;
     color: #fde68a;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(253, 230, 138, 0.35);
+    background: rgba(7, 5, 18, 0.58);
+    border: 1px solid rgba(253, 230, 138, 0.45);
+    overflow-wrap: anywhere;
+}
+
+.selected-asset-banner {
+    display: block;
+    padding: 5px 9px;
+    margin-bottom: 5px;
+    border-radius: 8px;
+    background: rgba(0, 245, 212, 0.12);
+    border: 1px solid rgba(0, 245, 212, 0.45);
+    color: #99f6e4;
+    font-size: 11.5px;
+    font-weight: 800;
+    font-family: Consolas, Monaco, monospace;
+    overflow-wrap: anywhere;
+}
+
+.selected-bg-banner {
+    display: block;
+    padding: 5px 9px;
+    margin-bottom: 5px;
+    border-radius: 8px;
+    background: rgba(255, 121, 198, 0.14);
+    border: 1px solid rgba(255, 121, 198, 0.48);
+    color: #fbcfe8;
+    font-size: 11.5px;
+    font-weight: 800;
+    font-family: Consolas, Monaco, monospace;
+    overflow-wrap: anywhere;
+}
+
+.selected-title-banner {
+    display: block;
+    padding: 5px 9px;
+    border-radius: 8px;
+    background: rgba(253, 224, 71, 0.14);
+    border: 1px solid rgba(253, 224, 71, 0.48);
+    color: #fef08a;
+    font-size: 11.5px;
+    font-weight: 800;
+    font-family: Consolas, Monaco, monospace;
     overflow-wrap: anywhere;
 }
 
@@ -302,10 +426,10 @@ table-layout: fixed;
     box-shadow: 0 0 12px rgba(0, 245, 212, 0.4);
 }
 
-/* Khu điều khiển đổi tên, đổi ảnh, đổi khung */
+/* Khu điều khiển đổi tên, đổi ảnh, đổi khung .webp, background tên & danh hiệu .webp */
 .avatar-controls-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
     gap: 8px;
     margin-top: 12px;
 }
@@ -330,7 +454,7 @@ table-layout: fixed;
     padding: 6px 8px;
     border-radius: 7px;
     border: 1px solid rgba(255, 255, 255, 0.25);
-    background: rgba(7, 5, 18, 0.72);
+    background: rgba(7, 5, 18, 0.78);
     color: #ffffff;
     font-size: 12px;
     margin-bottom: 6px;
@@ -1039,6 +1163,172 @@ flash_title()
 		if (menuBody) menuBody.scrollTop = 0;
 	}
 
+	// ========== DANH SÁCH TÊN ĐẦY ĐỦ .WEBP KHUNG AVATAR ==========
+	var WEBP_AVATAR_FRAMES = [
+		'khung-vip-dc-286.webp',
+		'khung-vip-dc-287.webp',
+		'khung-vip-dc-288.webp',
+		'khung-vip-dc-289.webp',
+		'khung-vip-dc-290.webp',
+		'khung-vip-dc-291.webp',
+		'khung-vip-dc-292.webp',
+		'khung-vip-dc-293.webp',
+		'khung-vip-dc-297.webp',
+		'khung-vip-dc-298.webp',
+		'khung-vip-dc-299.webp',
+		'khung-vip-dc-300.webp',
+		'khung-vip-dc-301.webp',
+		'khung-vip-dc-366.webp',
+		'khung-vip-dc-367.webp',
+		'khung-vip-id-5842-v2.webp',
+		'khung-vip-id-17427.webp',
+		'khung-vip-id-26889.webp',
+		'khung-vip-id-40832.webp',
+		'khung-vip-id-40832-v2.webp',
+		'khung-vip-id-41738.webp',
+		'khung-vip-moc-2.webp',
+		'khung-vip-moc-3.webp',
+		'khung-vip-moc-4.webp',
+		'khung-vip-dc-264.webp',
+		'khung-vip-dc-265.webp',
+		'khung-vip-dc-266.webp',
+		'khung-vip-dc-267.webp',
+		'khung-vip-dc-268.webp',
+		'khung-vip-dc-269.webp',
+		'khung-vip-dc-270.webp',
+		'khung-vip-dc-271.webp',
+		'khung-vip-dc-272.webp',
+		'khung-vip-dc-276.webp',
+		'khung-vip-dc-277.webp',
+		'khung-vip-dc-278.webp',
+		'khung-vip-dc-279.webp',
+		'khung-vip-dc-247.webp',
+		'khung-vip-dc-248.webp',
+		'khung-vip-dc-253.webp',
+		'khung-vip-dc-254.webp',
+		'khung-vip-dc-255.webp',
+		'khung-vip-dc-256.webp',
+		'khung-vip-dc-257.webp',
+		'khung-vip-dc-258.webp',
+		'khung-vip-dc-259.webp',
+		'khung-vip-dc-260.webp',
+		'khung-vip-dc-261.webp',
+		'khung-vip-dc-262.webp',
+		'khung-vip-dc-263.webp',
+		'khung-vip-429.webp',
+		'khung-vip-430.webp',
+		'khung-vip-431.webp',
+		'khung-vip-432.webp',
+		'khung-vip-dac-quyen-1.webp',
+		'khung-vip-dac-quyen-2.webp',
+		'khung-vip-dac-quyen-3.webp',
+		'khung-vip-dc-240.webp',
+		'khung-vip-dc-241.webp',
+		'khung-vip-dc-242.webp',
+		'khung-vip-dc-243.webp',
+		'khung-vip-dc-244.webp',
+		'khung-vip-dc-245.webp',
+		'khung-vip-342-v2.webp',
+		'khung-vip-343.webp',
+		'khung-vip-344.webp',
+		'khung-vip-369.webp',
+		'khung-vip-370-v2.webp',
+		'khung-vip-371.webp',
+		'khung-vip-372.webp',
+		'khung-vip-373.webp',
+		'khung-vip-374.webp',
+		'khung-vip-375.webp',
+		'khung-vip-376.webp',
+		'khung-vip-377.webp',
+		'khung-vip-378.webp',
+		'khung-vip-303.webp',
+		'khung-vip-313-v2.webp',
+		'khung-vip-314-v2.webp',
+		'khung-vip-326.webp',
+		'khung-vip-327.webp',
+		'khung-vip-334.webp',
+		'khung-vip-335.webp',
+		'khung-vip-336.webp',
+		'khung-vip-337.webp',
+		'khung-vip-338.webp',
+		'khung-vip-339-ss.webp',
+		'khung-vip-340.webp',
+		'khung-vip-341.webp',
+		'khung-phuc-loi-mua-19.webp',
+		'khung-phuc-loi-mua-20.webp',
+		'khung-phuc-loi-mua-21.webp',
+		'khung-svip-389.webp',
+		'khung-svip-390.webp',
+		'khung-svip-391.webp',
+		'khung-svip-392.webp',
+		'khung-svip-393.webp',
+		'khung-svip-394.webp',
+		'khung-svip-395.webp',
+		'khung-svip-396.webp',
+		'khung-svip-397.webp',
+		'khung-svip-398.webp',
+		'khung-svip-399.webp',
+		'khung-svip-433.webp',
+		'khung-svip-434.webp',
+		'khung-svip-435.webp',
+		'khung-svip-436.webp',
+		'khung-svip-437.webp',
+		'khung-svip-438.webp',
+		'khung-top-1-truyen-thua-2026-v2.webp',
+		'khung-top-bxh-tien-duyen-1-v9.webp',
+		'khung-top-bxh-tien-duyen-2-v9.webp',
+		'khung-vip-13.webp',
+		'khung-vip-15.webp',
+		'khung-vip-17.webp',
+		'khung-vip-18.webp',
+		'khung-vip-21.webp',
+		'khung-vip-192-fix.webp',
+		'khung-vip-193.webp'
+	];
+
+	// ========== DANH SÁCH TÊN ĐẦY ĐỦ BACKGROUND TÊN CHỌN (.gif & .webp) ==========
+	var NAME_BG_ASSETS = [
+		{ file: 'bat_hu.gif', dir: 'assets/image/gif/' },
+		{ file: 'chan-than.gif', dir: 'assets/image/gif/' },
+		{ file: 'chan-tien-pntt.gif', dir: 'assets/image/gif/' },
+		{ file: 'chan_nhat-fl.gif', dir: 'assets/image/gif/' },
+		{ file: 'dai_thua.gif', dir: 'assets/image/gif/' },
+		{ file: 'dau-de-sp.gif', dir: 'assets/image/gif/' },
+		{ file: 'dau_thanh_2024.gif', dir: 'assets/image/gif/' },
+		{ file: 'dau_ton-fl.gif', dir: 'assets/image/gif/' },
+		{ file: 'dau_tong.gif', dir: 'assets/image/gif/' },
+		{ file: 'do_kiep_ky_2024.gif', dir: 'assets/image/gif/' },
+		{ file: 'hon_dau_la_052024.gif', dir: 'assets/image/gif/' },
+		{ file: 'hon_de_v2.gif', dir: 'assets/image/gif/' },
+		{ file: 'hon_thanh_v2.gif', dir: 'assets/image/gif/' },
+		{ file: 'ban-bo-chua-te-final.webp', dir: 'assets/image/httl/' },
+		{ file: 'chan-than-final.webp', dir: 'assets/image/httl/' },
+		{ file: 'kim-dan.webp', dir: 'assets/image/httl/' },
+		{ file: 'long-mon.webp', dir: 'assets/image/httl/' },
+		{ file: 'ngoc-phac.webp', dir: 'assets/image/httl/' },
+		{ file: 'nguyen-anh-v2.webp', dir: 'assets/image/httl/' },
+		{ file: 'quan-hai.webp', dir: 'assets/image/httl/' },
+		{ file: 'thai-at-final.webp', dir: 'assets/image/httl/' },
+		{ file: 'thien-nhan-ngu-suy-final.webp', dir: 'assets/image/httl/' },
+		{ file: 'tien-nhan-v2.webp', dir: 'assets/image/httl/' },
+		{ file: 'tram-nga-final.webp', dir: 'assets/image/httl/' },
+		{ file: 'vinh-hang-chan-than-final.webp', dir: 'assets/image/httl/' }
+	];
+
+	// ========== DANH SÁCH TÊN ĐẦY ĐỦ DANH HIỆU .WEBP ==========
+	var DANH_HIEU_WEBP_LIST = [
+		'that-tinh-bac-dau.webp',
+		'bach-chien-vo-song.webp',
+		'nha-co-mo.webp',
+		'can-khon-kim-chu.webp',
+		'dap-thien-van-dao-30268.webp',
+		'co-chut-danh-tieng.webp',
+		'dinh-cap-dai-tong.webp',
+		'mi-nguyet-yeu-ho.webp',
+		'giau-nut-vach.webp',
+		'thich-thi-nap.webp'
+	];
+
 	// ========== QUẢN LÝ AVATAR, VIP/SVIP/URSVIP/ULTRAVIP & BẢNG TÊN DANH HIỆU ==========
 	var DEFAULT_AVATAR_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
 		'<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">' +
@@ -1091,26 +1381,40 @@ flash_title()
 		title: 'Đạo Lữ Chí Tôn',
 		tier: 'ULTRAVIP',
 		frame: 'frame-royal',
-		avatar: DEFAULT_AVATAR_SVG
+		webpFile: 'khung-vip-dc-288.webp',
+		webpBaseDir: 'sets/image/khung/',
+		nameBgFile: 'ban-bo-chua-te-final.webp',
+		nameBgDir: '',
+		danhHieuWebpFile: 'that-tinh-bac-dau.webp',
+		danhHieuWebpDir: '',
+		avatar: DEFAULT_AVATAR_SVG,
+		collapsed: false
 	};
 
 	var titleBoardEntries = [
-		{ id: 't1', name: 'Ngọc Ly', title: 'Đạo Lữ Chí Tôn', tier: 'ULTRAVIP' },
-		{ id: 't2', name: 'Hoàng Hải', title: 'Kiếm Khách Cùi Bắp', tier: 'URSVIP' },
-		{ id: 't3', name: 'Mèo Lười', title: 'Boss Đòi Pate', tier: 'SVIP' },
-		{ id: 't4', name: 'Khách Quý', title: 'Lữ Khách Giang Hồ', tier: 'VIP' }
+		{ id: 't1', name: 'Ngọc Ly', title: 'Đạo Lữ Chí Tôn', tier: 'ULTRAVIP', webpFile: 'khung-vip-dc-288.webp', nameBgFile: 'ban-bo-chua-te-final.webp', danhHieuWebpFile: 'that-tinh-bac-dau.webp' },
+		{ id: 't2', name: 'Hoàng Hải', title: 'Kiếm Khách Cùi Bắp', tier: 'URSVIP', webpFile: 'khung-top-1-truyen-thua-2026-v2.webp', nameBgFile: 'chan-than.gif', danhHieuWebpFile: 'bach-chien-vo-song.webp' },
+		{ id: 't3', name: 'Mèo Lười', title: 'Boss Đòi Pate', tier: 'SVIP', webpFile: 'khung-svip-397.webp', nameBgFile: 'kim-dan.webp', danhHieuWebpFile: 'giau-nut-vach.webp' },
+		{ id: 't4', name: 'Khách Quý', title: 'Lữ Khách Giang Hồ', tier: 'VIP', webpFile: 'khung-vip-dc-291.webp', nameBgFile: 'long-mon.webp', danhHieuWebpFile: 'co-chut-danh-tieng.webp' }
 	];
+
+	function findNameBgAsset(fileName){
+		for (var i = 0; i < NAME_BG_ASSETS.length; i++) {
+			if (NAME_BG_ASSETS[i].file === fileName) return NAME_BG_ASSETS[i];
+		}
+		return null;
+	}
 
 	function saveProfileToStorage(){
 		try {
-			localStorage.setItem('aura_profile_state_v1', JSON.stringify(profileState));
-			localStorage.setItem('aura_title_board_v1', JSON.stringify(titleBoardEntries));
+			localStorage.setItem('aura_profile_state_v4', JSON.stringify(profileState));
+			localStorage.setItem('aura_title_board_v4', JSON.stringify(titleBoardEntries));
 		} catch (e) {}
 	}
 
 	function loadProfileFromStorage(){
 		try {
-			var rawP = localStorage.getItem('aura_profile_state_v1');
+			var rawP = localStorage.getItem('aura_profile_state_v4');
 			if (rawP) {
 				var parsedP = JSON.parse(rawP);
 				if (parsedP && typeof parsedP === 'object') {
@@ -1118,10 +1422,17 @@ flash_title()
 					profileState.title = parsedP.title || profileState.title;
 					profileState.tier = TIER_META[parsedP.tier] ? parsedP.tier : profileState.tier;
 					profileState.frame = parsedP.frame || profileState.frame;
+					profileState.webpFile = (typeof parsedP.webpFile === 'string') ? parsedP.webpFile : profileState.webpFile;
+					profileState.webpBaseDir = (typeof parsedP.webpBaseDir === 'string') ? parsedP.webpBaseDir : profileState.webpBaseDir;
+					profileState.nameBgFile = (typeof parsedP.nameBgFile === 'string') ? parsedP.nameBgFile : profileState.nameBgFile;
+					profileState.nameBgDir = (typeof parsedP.nameBgDir === 'string') ? parsedP.nameBgDir : profileState.nameBgDir;
+					profileState.danhHieuWebpFile = (typeof parsedP.danhHieuWebpFile === 'string') ? parsedP.danhHieuWebpFile : profileState.danhHieuWebpFile;
+					profileState.danhHieuWebpDir = (typeof parsedP.danhHieuWebpDir === 'string') ? parsedP.danhHieuWebpDir : profileState.danhHieuWebpDir;
 					profileState.avatar = parsedP.avatar || profileState.avatar;
+					profileState.collapsed = Boolean(parsedP.collapsed);
 				}
 			}
-			var rawB = localStorage.getItem('aura_title_board_v1');
+			var rawB = localStorage.getItem('aura_title_board_v4');
 			if (rawB) {
 				var parsedB = JSON.parse(rawB);
 				if (Array.isArray(parsedB) && parsedB.length > 0) {
@@ -1129,6 +1440,59 @@ flash_title()
 				}
 			}
 		} catch (e) {}
+	}
+
+	function populateWebpSelect(){
+		var sel = document.getElementById('profileWebpSelect');
+		if (!sel) return;
+		var html = '<option value="">-- Không dùng khung .webp --</option>';
+		for (var i = 0; i < WEBP_AVATAR_FRAMES.length; i++) {
+			var fname = WEBP_AVATAR_FRAMES[i];
+			html += '<option value="' + fname + '">' + fname + '</option>';
+		}
+		sel.innerHTML = html;
+		sel.value = profileState.webpFile || '';
+	}
+
+	function populateNameBgSelect(){
+		var sel = document.getElementById('profileNameBgSelect');
+		if (!sel) return;
+		var html = '<option value="">-- Không dùng background tên --</option>';
+		for (var i = 0; i < NAME_BG_ASSETS.length; i++) {
+			var item = NAME_BG_ASSETS[i];
+			html += '<option value="' + item.file + '">' + item.file + '</option>';
+		}
+		sel.innerHTML = html;
+		sel.value = profileState.nameBgFile || '';
+	}
+
+	function populateDanhHieuWebpSelect(){
+		var sel = document.getElementById('profileDanhHieuWebpSelect');
+		if (!sel) return;
+		var html = '<option value="">-- Không dùng danh hiệu .webp --</option>';
+		for (var i = 0; i < DANH_HIEU_WEBP_LIST.length; i++) {
+			var dname = DANH_HIEU_WEBP_LIST[i];
+			html += '<option value="' + dname + '">' + dname + '</option>';
+		}
+		sel.innerHTML = html;
+		sel.value = profileState.danhHieuWebpFile || '';
+	}
+
+	function setProfileCardCollapsed(collapsed){
+		profileState.collapsed = Boolean(collapsed);
+		var bodyEl = document.getElementById('profileCardBody');
+		var btnEl = document.getElementById('profileFoldBtn');
+		if (bodyEl) {
+			bodyEl.className = profileState.collapsed ? 'profile-card-body collapsed' : 'profile-card-body';
+		}
+		if (btnEl) {
+			btnEl.textContent = profileState.collapsed ? 'Mở rộng' : 'Thu gọn';
+		}
+		saveProfileToStorage();
+	}
+
+	function toggleProfileCardCollapse(){
+		setProfileCardCollapsed(!profileState.collapsed);
 	}
 
 	function setVipTier(tierKey){
@@ -1144,11 +1508,35 @@ flash_title()
 		saveProfileToStorage();
 	}
 
+	function setWebpFrame(fileName){
+		profileState.webpFile = fileName || '';
+		renderProfileUI();
+		saveProfileToStorage();
+	}
+
+	function setNameBgAsset(fileName){
+		profileState.nameBgFile = fileName || '';
+		renderProfileUI();
+		saveProfileToStorage();
+	}
+
+	function setDanhHieuWebpAsset(fileName){
+		profileState.danhHieuWebpFile = fileName || '';
+		renderProfileUI();
+		saveProfileToStorage();
+	}
+
 	function applyProfileInputs(){
 		var nameEl = document.getElementById('profileNameInput');
 		var titleEl = document.getElementById('profileTitleInput');
 		var tierEl = document.getElementById('profileTierSelect');
 		var frameEl = document.getElementById('profileFrameSelect');
+		var webpEl = document.getElementById('profileWebpSelect');
+		var dirEl = document.getElementById('profileWebpDirInput');
+		var bgSelEl = document.getElementById('profileNameBgSelect');
+		var bgDirEl = document.getElementById('profileNameBgDirInput');
+		var dhSelEl = document.getElementById('profileDanhHieuWebpSelect');
+		var dhDirEl = document.getElementById('profileDanhHieuDirInput');
 		var urlEl = document.getElementById('profileAvatarUrlInput');
 
 		if (nameEl && nameEl.value.trim()) {
@@ -1162,6 +1550,24 @@ flash_title()
 		}
 		if (frameEl && frameEl.value) {
 			profileState.frame = frameEl.value;
+		}
+		if (webpEl) {
+			profileState.webpFile = webpEl.value || '';
+		}
+		if (dirEl && document.activeElement === dirEl) {
+			profileState.webpBaseDir = dirEl.value.trim();
+		}
+		if (bgSelEl) {
+			profileState.nameBgFile = bgSelEl.value || '';
+		}
+		if (bgDirEl && document.activeElement === bgDirEl) {
+			profileState.nameBgDir = bgDirEl.value.trim();
+		}
+		if (dhSelEl) {
+			profileState.danhHieuWebpFile = dhSelEl.value || '';
+		}
+		if (dhDirEl && document.activeElement === dhDirEl) {
+			profileState.danhHieuWebpDir = dhDirEl.value.trim();
 		}
 		if (urlEl && urlEl.value.trim()) {
 			profileState.avatar = urlEl.value.trim();
@@ -1207,7 +1613,10 @@ flash_title()
 			id: 't_' + Date.now(),
 			name: profileState.name,
 			title: profileState.title,
-			tier: profileState.tier
+			tier: profileState.tier,
+			webpFile: profileState.webpFile,
+			nameBgFile: profileState.nameBgFile,
+			danhHieuWebpFile: profileState.danhHieuWebpFile
 		};
 		titleBoardEntries.unshift(newItem);
 		if (titleBoardEntries.length > 20) titleBoardEntries.pop();
@@ -1221,6 +1630,15 @@ flash_title()
 		profileState.name = item.name;
 		profileState.title = item.title;
 		profileState.tier = TIER_META[item.tier] ? item.tier : 'VIP';
+		if (typeof item.webpFile === 'string') {
+			profileState.webpFile = item.webpFile;
+		}
+		if (typeof item.nameBgFile === 'string') {
+			profileState.nameBgFile = item.nameBgFile;
+		}
+		if (typeof item.danhHieuWebpFile === 'string') {
+			profileState.danhHieuWebpFile = item.danhHieuWebpFile;
+		}
 		renderProfileUI();
 		saveProfileToStorage();
 	}
@@ -1239,12 +1657,18 @@ flash_title()
 		for (var i = 0; i < titleBoardEntries.length; i++) {
 			var it = titleBoardEntries[i];
 			var isSel = (it.name === profileState.name && it.title === profileState.title && it.tier === profileState.tier);
+			var frameLabel = it.webpFile ? it.webpFile : 'Mặc định';
+			var bgLabel = it.nameBgFile ? it.nameBgFile : 'Không có';
+			var dhLabel = it.danhHieuWebpFile ? it.danhHieuWebpFile : 'Chữ thường';
 			html +=
 				'<div class="title-board-item' + (isSel ? ' selected' : '') + '">' +
 					'<div class="title-board-meta">' +
 						'<b>' + escapePlainText(it.name) + '</b> ' +
 						'<span style="color:#fde68a;">[' + escapePlainText(it.tier) + ']</span><br>' +
-						'<span style="color:#cbd5e1;">Danh hiệu: ' + escapePlainText(it.title) + '</span>' +
+						'<span style="color:#cbd5e1;">Danh hiệu: ' + escapePlainText(it.title) + '</span><br>' +
+						'<span style="color:#fef08a;font-family:Consolas,monospace;font-size:11px;">DH .webp: ' + escapePlainText(dhLabel) + '</span><br>' +
+						'<span style="color:#5eead4;font-family:Consolas,monospace;font-size:11px;">Khung: ' + escapePlainText(frameLabel) + '</span><br>' +
+						'<span style="color:#f9a8d4;font-family:Consolas,monospace;font-size:11px;">BG tên: ' + escapePlainText(bgLabel) + '</span>' +
 					'</div>' +
 					'<div class="title-board-actions">' +
 						'<button type="button" class="ctrl-mini-btn" onclick="applyBoardEntry(' + i + ')">Dùng</button>' +
@@ -1256,9 +1680,21 @@ flash_title()
 	}
 
 	function renderProfileUI(){
+		populateWebpSelect();
+		populateNameBgSelect();
+		populateDanhHieuWebpSelect();
+
 		var cardEl = document.getElementById('profileVipCard');
+		var bodyEl = document.getElementById('profileCardBody');
+		var foldBtn = document.getElementById('profileFoldBtn');
 		var stageEl = document.getElementById('avatarStageBox');
 		var imgEl = document.getElementById('avatarPreviewImg');
+		var webpImgEl = document.getElementById('avatarWebpOverlay');
+		var nameStageEl = document.getElementById('nameBgStageBox');
+		var dhImgEl = document.getElementById('danhHieuWebpImg');
+		var webpBannerEl = document.getElementById('selectedWebpBanner');
+		var bgBannerEl = document.getElementById('selectedNameBgBanner');
+		var dhBannerEl = document.getElementById('selectedDanhHieuBanner');
 		var crownEl = document.getElementById('vipCrownTag');
 		var nameDispEl = document.getElementById('profileDisplayName');
 		var tierPillEl = document.getElementById('profileTierPill');
@@ -1268,6 +1704,12 @@ flash_title()
 		var titleInp = document.getElementById('profileTitleInput');
 		var tierSel = document.getElementById('profileTierSelect');
 		var frameSel = document.getElementById('profileFrameSelect');
+		var webpSel = document.getElementById('profileWebpSelect');
+		var dirInp = document.getElementById('profileWebpDirInput');
+		var bgSel = document.getElementById('profileNameBgSelect');
+		var bgDirInp = document.getElementById('profileNameBgDirInput');
+		var dhSel = document.getElementById('profileDanhHieuWebpSelect');
+		var dhDirInp = document.getElementById('profileDanhHieuDirInput');
 		var genNameInp = document.getElementById('genNameInput');
 		var genTitleInp = document.getElementById('genContentInput');
 
@@ -1275,6 +1717,8 @@ flash_title()
 		var tierLower = profileState.tier.toLowerCase();
 
 		if (cardEl) cardEl.className = 'profile-vip-card tier-' + tierLower;
+		if (bodyEl) bodyEl.className = profileState.collapsed ? 'profile-card-body collapsed' : 'profile-card-body';
+		if (foldBtn) foldBtn.textContent = profileState.collapsed ? 'Mở rộng' : 'Thu gọn';
 		if (stageEl) stageEl.className = 'avatar-stage ' + (profileState.frame || 'frame-default');
 		if (imgEl) imgEl.src = profileState.avatar || DEFAULT_AVATAR_SVG;
 		if (crownEl) crownEl.textContent = tMeta.crown;
@@ -1282,10 +1726,82 @@ flash_title()
 		if (tierPillEl) tierPillEl.textContent = tMeta.label;
 		if (titleBadgeEl) titleBadgeEl.textContent = '✦ ' + profileState.title;
 
+		var cleanWebpDir = String(profileState.webpBaseDir || '').replace(/\/+$/, '');
+		var fullWebpSrc = profileState.webpFile
+			? (cleanWebpDir ? (cleanWebpDir + '/' + profileState.webpFile) : profileState.webpFile)
+			: '';
+
+		if (webpImgEl) {
+			if (fullWebpSrc) {
+				webpImgEl.src = fullWebpSrc;
+				webpImgEl.className = 'avatar-webp-overlay has-frame';
+			} else {
+				webpImgEl.removeAttribute('src');
+				webpImgEl.className = 'avatar-webp-overlay';
+			}
+		}
+
+		var foundBg = findNameBgAsset(profileState.nameBgFile);
+		var customBgDir = String(profileState.nameBgDir || '').replace(/\/+$/, '');
+		var effectiveBgDir = customBgDir || (foundBg ? foundBg.dir.replace(/\/+$/, '') : '');
+		var fullBgSrc = profileState.nameBgFile
+			? (effectiveBgDir ? (effectiveBgDir + '/' + profileState.nameBgFile) : profileState.nameBgFile)
+			: '';
+
+		if (nameStageEl) {
+			if (fullBgSrc) {
+				nameStageEl.style.backgroundImage = 'url("' + fullBgSrc + '")';
+				nameStageEl.className = 'name-bg-stage has-name-bg';
+			} else {
+				nameStageEl.style.backgroundImage = '';
+				nameStageEl.className = 'name-bg-stage';
+			}
+		}
+
+		var cleanDhDir = String(profileState.danhHieuWebpDir || '').replace(/\/+$/, '');
+		var fullDhSrc = profileState.danhHieuWebpFile
+			? (cleanDhDir ? (cleanDhDir + '/' + profileState.danhHieuWebpFile) : profileState.danhHieuWebpFile)
+			: '';
+
+		if (dhImgEl) {
+			if (fullDhSrc) {
+				dhImgEl.src = fullDhSrc;
+				dhImgEl.alt = profileState.danhHieuWebpFile;
+				dhImgEl.className = 'danh-hieu-webp-img visible';
+			} else {
+				dhImgEl.removeAttribute('src');
+				dhImgEl.className = 'danh-hieu-webp-img';
+			}
+		}
+
+		if (webpBannerEl) {
+			webpBannerEl.textContent = profileState.webpFile
+				? ('Khung .webp: ' + profileState.webpFile)
+				: 'Khung .webp: Chưa chọn';
+		}
+
+		if (bgBannerEl) {
+			bgBannerEl.textContent = profileState.nameBgFile
+				? ('Background tên: ' + profileState.nameBgFile)
+				: 'Background tên: Chưa chọn';
+		}
+
+		if (dhBannerEl) {
+			dhBannerEl.textContent = profileState.danhHieuWebpFile
+				? ('Danh hiệu .webp: ' + profileState.danhHieuWebpFile)
+				: 'Danh hiệu .webp: Chưa chọn';
+		}
+
 		if (nameInp && document.activeElement !== nameInp) nameInp.value = profileState.name;
 		if (titleInp && document.activeElement !== titleInp) titleInp.value = profileState.title;
 		if (tierSel) tierSel.value = profileState.tier;
 		if (frameSel) frameSel.value = profileState.frame || 'frame-default';
+		if (webpSel) webpSel.value = profileState.webpFile || '';
+		if (dirInp && document.activeElement !== dirInp) dirInp.value = profileState.webpBaseDir || 'sets/image/khung/';
+		if (bgSel) bgSel.value = profileState.nameBgFile || '';
+		if (bgDirInp && document.activeElement !== bgDirInp) bgDirInp.value = profileState.nameBgDir || '';
+		if (dhSel) dhSel.value = profileState.danhHieuWebpFile || '';
+		if (dhDirInp && document.activeElement !== dhDirInp) dhDirInp.value = profileState.danhHieuWebpDir || '';
 		if (genNameInp && !genNameInp.value) genNameInp.placeholder = 'Nhập tên (vd: ' + profileState.name + ')...';
 		if (genTitleInp && !genTitleInp.value) genTitleInp.placeholder = 'Danh hiệu (vd: ' + profileState.title + ')...';
 
@@ -1392,7 +1908,7 @@ flash_title()
 		'Từng giây trôi qua có em đều là kỷ niệm khó quên.',
 		'Thương em chẳng cần điều kiện, tự nhiên như nhịp thở.',
 		'Em là ánh sáng ấm áp sưởi ấm những ngày se lạnh.',
-		'Mỗi ngày đều mong thấy em cười thật tươi và rạng rỡ.',
+		'Mỗi ngày đều mong thấy em cười thật tươi và rạng rỡ nhé!',
 		'Em là bến đỗ bình yên nhất sau bao hành trình dài.',
 		'Thương em sâu sắc, giản dị và không bao giờ đổi thay.',
 		'Em là điều tuyệt vời nhất mà anh luôn muốn giữ gìn.',
@@ -1426,7 +1942,6 @@ flash_title()
 		startCustomTypewriter(html, picked);
 	}
 
-	// Bộ ký tự chữ cái ô vuông A-Z (đủ 26 chữ, ưu tiên dùng 24-26 chữ để ghép tên)
 	var boxedLetterMap = {
 		'A': '🇦', 'B': '🇧', 'C': '🇨', 'D': '🇩', 'E': '🇪', 'F': '🇫',
 		'G': '🇬', 'H': '🇭', 'I': '🇮', 'J': '🇯', 'K': '🇰', 'L': '🇱',
@@ -1451,7 +1966,6 @@ flash_title()
 		return out.join(' ').replace(/\s{2,}/g, '  ').trim();
 	}
 
-	// 5 mẫu tên đầy đủ theo các định dạng đã gửi + chữ cái ô vuông 🇦 🇧 🇨...
 	var nameStyleIndex = 0;
 	var gifHighlightEnabled = true;
 	var nameStyleLabels = [
@@ -1491,7 +2005,6 @@ flash_title()
 		return '<span class="aura-line-sparkle">' + lineHtml + '</span>';
 	}
 
-	// Đồng nhất màu aura cho chữ có sẵn + theo dòng chữ với 2 lớp 111.gif + 112.gif (zoom hạt to hơn tí)
 	function apply111And112GifToTypedHtml(rawHtml){
 		var clean = String(rawHtml || '')
 			.replace(/<span[^>]*class=["']?gif-112-(?:text|highlight)["']?[^>]*>/gi, '')
@@ -1615,70 +2128,102 @@ function dongy()
 <div id="aura-bg"></div>
 <div id="aura-grid-3d"></div>
 
-<!-- Khung Avatar + Hạng VIP/SVIP/URSVIP/ULTRAVIP + Đổi ảnh/khung + Bảng tên & danh hiệu -->
+<!-- Khung Avatar + Hạng VIP/SVIP/URSVIP/ULTRAVIP + Khung .webp + BG tên + Danh hiệu .webp -->
 <div id="profileVipCard" class="profile-vip-card tier-ultravip">
-	<div class="profile-top-row">
-		<div id="avatarStageBox" class="avatar-stage frame-royal">
-			<span id="vipCrownTag" class="vip-crown-tag">♛ ULTRAVIP</span>
-			<div class="avatar-ring">
-				<img id="avatarPreviewImg" src="" alt="Avatar" />
+	<div class="profile-card-header">
+		<span>✦ HỒ SƠ VIP • KHUNG .WEBP, BG &amp; DANH HIỆU</span>
+		<button type="button" class="menu-fold-btn" id="profileFoldBtn" onclick="toggleProfileCardCollapse()">Thu gọn</button>
+	</div>
+
+	<div id="profileCardBody" class="profile-card-body">
+		<div class="profile-top-row">
+			<div id="avatarStageBox" class="avatar-stage frame-royal">
+				<span id="vipCrownTag" class="vip-crown-tag">♛ ULTRAVIP</span>
+				<div class="avatar-ring">
+					<img id="avatarPreviewImg" src="" alt="Avatar" />
+				</div>
+				<img id="avatarWebpOverlay" class="avatar-webp-overlay" alt="Khung WebP" />
+			</div>
+			<div class="profile-identity">
+				<div id="nameBgStageBox" class="name-bg-stage">
+					<div class="profile-name-line">
+						<span id="profileDisplayName" class="profile-display-name">Ngọc Ly</span>
+						<span id="profileTierPill" class="profile-tier-pill">ULTRAVIP</span>
+					</div>
+					<div class="danh-hieu-display-row">
+						<img id="danhHieuWebpImg" class="danh-hieu-webp-img" alt="Danh hiệu WebP" />
+						<span id="profileTitleBadge" class="profile-title-badge">✦ Đạo Lữ Chí Tôn</span>
+					</div>
+				</div>
+				<span id="selectedWebpBanner" class="selected-asset-banner">Khung .webp: khung-vip-dc-288.webp</span>
+				<span id="selectedNameBgBanner" class="selected-bg-banner">Background tên: ban-bo-chua-te-final.webp</span>
+				<span id="selectedDanhHieuBanner" class="selected-title-banner">Danh hiệu .webp: that-tinh-bac-dau.webp</span>
 			</div>
 		</div>
-		<div class="profile-identity">
-			<div class="profile-name-line">
-				<span id="profileDisplayName" class="profile-display-name">Ngọc Ly</span>
-				<span id="profileTierPill" class="profile-tier-pill">ULTRAVIP</span>
+
+		<div class="tier-switcher-row">
+			<button type="button" id="tierBtn_VIP" class="tier-btn" onclick="setVipTier('VIP')">VIP</button>
+			<button type="button" id="tierBtn_SVIP" class="tier-btn" onclick="setVipTier('SVIP')">SVIP</button>
+			<button type="button" id="tierBtn_URSVIP" class="tier-btn" onclick="setVipTier('URSVIP')">URSVIP</button>
+			<button type="button" id="tierBtn_ULTRAVIP" class="tier-btn active" onclick="setVipTier('ULTRAVIP')">ULTRAVIP</button>
+		</div>
+
+		<div class="avatar-controls-grid">
+			<div class="ctrl-box">
+				<label class="ctrl-label" for="profileNameInput">Tên &amp; Chữ danh hiệu</label>
+				<input type="text" id="profileNameInput" class="ctrl-input" placeholder="Nhập tên mới..." onchange="applyProfileInputs()" />
+				<input type="text" id="profileTitleInput" class="ctrl-input" placeholder="Nhập chữ danh hiệu..." onchange="applyProfileInputs()" />
+				<button type="button" class="ctrl-mini-btn" onclick="applyProfileInputs()">Cập nhật</button>
+				<button type="button" class="ctrl-mini-btn" onclick="addCurrentToTitleBoard()">Lưu vào bảng</button>
 			</div>
-			<div id="profileTitleBadge" class="profile-title-badge">✦ Đạo Lữ Chí Tôn</div>
-		</div>
-	</div>
 
-	<div class="tier-switcher-row">
-		<button type="button" id="tierBtn_VIP" class="tier-btn" onclick="setVipTier('VIP')">VIP</button>
-		<button type="button" id="tierBtn_SVIP" class="tier-btn" onclick="setVipTier('SVIP')">SVIP</button>
-		<button type="button" id="tierBtn_URSVIP" class="tier-btn" onclick="setVipTier('URSVIP')">URSVIP</button>
-		<button type="button" id="tierBtn_ULTRAVIP" class="tier-btn active" onclick="setVipTier('ULTRAVIP')">ULTRAVIP</button>
-	</div>
+			<div class="ctrl-box">
+				<label class="ctrl-label" for="profileDanhHieuWebpSelect">Danh hiệu chọn (.webp đầy đủ)</label>
+				<select id="profileDanhHieuWebpSelect" class="ctrl-select" onchange="setDanhHieuWebpAsset(this.value)"></select>
+				<input type="text" id="profileDanhHieuDirInput" class="ctrl-input" placeholder="Thư mục danh hiệu (tùy chọn)..." onchange="applyProfileInputs()" />
+				<button type="button" class="ctrl-mini-btn" onclick="setDanhHieuWebpAsset('')">Tắt DH .webp</button>
+			</div>
 
-	<div class="avatar-controls-grid">
-		<div class="ctrl-box">
-			<label class="ctrl-label" for="profileNameInput">Tên &amp; Danh hiệu</label>
-			<input type="text" id="profileNameInput" class="ctrl-input" placeholder="Nhập tên mới..." onchange="applyProfileInputs()" />
-			<input type="text" id="profileTitleInput" class="ctrl-input" placeholder="Nhập danh hiệu..." onchange="applyProfileInputs()" />
-			<button type="button" class="ctrl-mini-btn" onclick="applyProfileInputs()">Cập nhật</button>
-			<button type="button" class="ctrl-mini-btn" onclick="addCurrentToTitleBoard()">Lưu vào bảng</button>
+			<div class="ctrl-box">
+				<label class="ctrl-label" for="profileWebpSelect">Khung Avatar (.webp đầy đủ)</label>
+				<select id="profileWebpSelect" class="ctrl-select" onchange="setWebpFrame(this.value)"></select>
+				<input type="text" id="profileWebpDirInput" class="ctrl-input" placeholder="Thư mục khung (vd: sets/image/khung/)" onchange="applyProfileInputs()" />
+				<select id="profileFrameSelect" class="ctrl-select" onchange="setAvatarFrame(this.value)">
+					<option value="frame-default">Viền Aura Tròn</option>
+					<option value="frame-ring3d">Viền Nhẫn 3D</option>
+					<option value="frame-square">Viền Bo Góc 3D</option>
+					<option value="frame-royal" selected>Viền Hoàng Kim</option>
+				</select>
+			</div>
+
+			<div class="ctrl-box">
+				<label class="ctrl-label" for="profileNameBgSelect">Background tên chọn (.gif / .webp)</label>
+				<select id="profileNameBgSelect" class="ctrl-select" onchange="setNameBgAsset(this.value)"></select>
+				<input type="text" id="profileNameBgDirInput" class="ctrl-input" placeholder="Thư mục BG tên (tùy chọn)..." onchange="applyProfileInputs()" />
+				<button type="button" class="ctrl-mini-btn" onclick="setNameBgAsset('')">Tắt BG tên</button>
+			</div>
+
+			<div class="ctrl-box">
+				<label class="ctrl-label" for="profileAvatarFile">Đổi ảnh &amp; Hạng</label>
+				<input type="file" id="profileAvatarFile" accept="image/*" class="ctrl-input" onchange="handleAvatarFileUpload(this)" />
+				<input type="text" id="profileAvatarUrlInput" class="ctrl-input" placeholder="Hoặc dán link ảnh..." onchange="applyProfileInputs()" />
+				<select id="profileTierSelect" class="ctrl-select" onchange="setVipTier(this.value)">
+					<option value="VIP">Hạng VIP</option>
+					<option value="SVIP">Hạng SVIP</option>
+					<option value="URSVIP">Hạng URSVIP</option>
+					<option value="ULTRAVIP" selected>Hạng ULTRAVIP</option>
+				</select>
+				<button type="button" class="ctrl-mini-btn" onclick="cyclePresetAvatar()">Ảnh mẫu</button>
+			</div>
 		</div>
 
-		<div class="ctrl-box">
-			<label class="ctrl-label" for="profileAvatarFile">Đổi ảnh Avatar</label>
-			<input type="file" id="profileAvatarFile" accept="image/*" class="ctrl-input" onchange="handleAvatarFileUpload(this)" />
-			<input type="text" id="profileAvatarUrlInput" class="ctrl-input" placeholder="Hoặc dán link ảnh..." onchange="applyProfileInputs()" />
-			<button type="button" class="ctrl-mini-btn" onclick="cyclePresetAvatar()">Ảnh mẫu</button>
+		<div class="title-board-box">
+			<div class="title-board-header">
+				<span>Bảng tên và danh hiệu</span>
+				<button type="button" class="ctrl-mini-btn" onclick="addCurrentToTitleBoard()">+ Thêm mục</button>
+			</div>
+			<div id="titleBoardList" class="title-board-list"></div>
 		</div>
-
-		<div class="ctrl-box">
-			<label class="ctrl-label" for="profileFrameSelect">Đổi khung &amp; Hạng</label>
-			<select id="profileFrameSelect" class="ctrl-select" onchange="setAvatarFrame(this.value)">
-				<option value="frame-default">Khung Aura Tròn</option>
-				<option value="frame-ring3d">Khung Nhẫn 3D</option>
-				<option value="frame-square">Khung Bo Góc 3D</option>
-				<option value="frame-royal" selected>Khung Hoàng Kim</option>
-			</select>
-			<select id="profileTierSelect" class="ctrl-select" onchange="setVipTier(this.value)">
-				<option value="VIP">Hạng VIP</option>
-				<option value="SVIP">Hạng SVIP</option>
-				<option value="URSVIP">Hạng URSVIP</option>
-				<option value="ULTRAVIP" selected>Hạng ULTRAVIP</option>
-			</select>
-		</div>
-	</div>
-
-	<div class="title-board-box">
-		<div class="title-board-header">
-			<span>Bảng tên và danh hiệu</span>
-			<button type="button" class="ctrl-mini-btn" onclick="addCurrentToTitleBoard()">+ Thêm mục</button>
-		</div>
-		<div id="titleBoardList" class="title-board-list"></div>
 	</div>
 </div>
 
@@ -1752,7 +2297,7 @@ function dongy()
 			<div class="name-preview-box" id="generatedNamePreviewOut">▁▁⌇ Nội dung ⓋTên của bạn</div>
 		</div>
 
-		<div class="menu-hint-text" id="menuModeHint">Khung avatar VIP/SVIP/URSVIP/ULTRAVIP + Bảng tên &amp; danh hiệu đã sẵn sàng.</div>
+		<div class="menu-hint-text" id="menuModeHint">Khung avatar VIP/SVIP/URSVIP/ULTRAVIP + Danh sách .webp + BG tên + Danh hiệu .webp đã sẵn sàng.</div>
 	</div>
 </div>
 
@@ -2087,7 +2632,6 @@ function applyCustomText(){
 	startCustomTypewriter(escapePlainText(raw), raw);
 }
 
-// 100 câu thả thính chọn lọc (hài hước • tình yêu • tiên hiệp/võ lâm)
 var thinh100Bank = [
 	'Gặp em xong, linh lực của anh dâng trào như vừa nuốt viên đan dược tăng 99% độ mê.',
 	'Trái đất tròn vo, nhưng điểm dừng của anh chỉ có mình em.',
@@ -2191,7 +2735,6 @@ var thinh100Bank = [
 	'Trăm câu thả thính cũng chỉ quy về một điều: Anh thương em rất nhiều!'
 ];
 
-// 100 câu thơ hài hước yêu thả thính (tự sinh không trùng lặp)
 var funnyPoem100Bank = [
 	'Trăm năm bia đá cũng mòn,\nGặp em một cái linh hồn bay luôn!',
 	'Trà sữa thì ngọt trân châu,\nCòn anh thì chỉ mongầu có em.',
