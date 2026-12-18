@@ -9,30 +9,44 @@
 *, *::before, *::after {
 	box-sizing: border-box;
 }
-html, body {
-	height: 100%;
-	margin: 0;
-	padding: 0;
-	background-color: #070512;
+body{
+	padding:0px;
+	margin:0px;
 	touch-action: manipulation;
 	-webkit-text-size-adjust: 100%;
 	overflow-x: hidden;
 	width: 100%;
 	max-width: 100vw;
-	font-family: Arial, sans-serif;
+}
+html, body {
+height: 100%;
+margin: 0;
+padding: 0;
+background-color: #070512;
+touch-action: manipulation;
+overflow-x: hidden;
+width: 100%;
+max-width: 100vw;
 }
 button, input, textarea, select, a, div, span, td, p, h1, h2, h3 {
 	touch-action: manipulation;
 	max-width: 100%;
 }
-#content {
-	position: relative;
-	z-index: 1;
-	width: 100%;
-	max-width: 100vw;
-	height: auto;
-	min-height: 100%;
-	table-layout: fixed;
+img#bg {
+position:fixed;
+top:0;
+left:0;
+height:100%;
+z-index:-1;
+}
+#content{
+position:relative;
+z-index:1;
+width:100%;
+max-width: 100vw;
+height:auto;
+min-height:100%;
+table-layout: fixed;
 }
 #content td {
 	width: 100%;
@@ -40,434 +54,1609 @@ button, input, textarea, select, a, div, span, td, p, h1, h2, h3 {
 	overflow: hidden;
 }
 
-/* Aura 3D Era Background */
+.stretch {
+    height:100%;
+}
+
+/* Aura 3D Era Background - Nhảy màu aura nháy */
 #aura-bg {
-	position: fixed;
-	inset: -6%;
-	z-index: 0;
-	pointer-events: none;
-	background: linear-gradient(130deg, #ff0080, #5b21b6, #00d4ff, #ff7b00, #10b981, #ff0080);
-	background-size: 320% 320%;
-	animation: auraColorJump 5.5s ease-in-out infinite;
-	opacity: 0.8;
-	transform: translateZ(0);
+    position: fixed;
+    inset: -6%;
+    z-index: 0;
+    pointer-events: none;
+    background: linear-gradient(130deg, #ff0080, #5b21b6, #00d4ff, #ff7b00, #10b981, #ff0080);
+    background-size: 320% 320%;
+    animation: auraColorJump 5.5s ease-in-out infinite;
+    opacity: 0.8;
+    will-change: background-position, filter;
+    transform: translateZ(0);
 }
+
 #aura-grid-3d {
-	position: fixed;
-	inset: -20%;
-	z-index: 0;
-	pointer-events: none;
-	background-image:
-		linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-		linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-	background-size: 52px 52px;
-	transform: perspective(650px) rotateX(58deg) translateY(12%) translateZ(0);
-	opacity: 0.28;
+    position: fixed;
+    inset: -20%;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 52px 52px;
+    transform: perspective(650px) rotateX(58deg) translateY(12%) translateZ(0);
+    transform-origin: center center;
+    opacity: 0.28;
 }
+
 @keyframes auraColorJump {
-	0% { background-position: 0% 25%; filter: hue-rotate(0deg) saturate(1.2); }
-	25% { background-position: 100% 45%; filter: hue-rotate(90deg) saturate(1.4); }
-	50% { background-position: 65% 100%; filter: hue-rotate(180deg) saturate(1.3); }
-	75% { background-position: 15% 65%; filter: hue-rotate(270deg) saturate(1.4); }
-	100% { background-position: 0% 25%; filter: hue-rotate(360deg) saturate(1.2); }
+    0% { background-position: 0% 25%; filter: hue-rotate(0deg) saturate(1.2); }
+    25% { background-position: 100% 45%; filter: hue-rotate(90deg) saturate(1.4); }
+    50% { background-position: 65% 100%; filter: hue-rotate(180deg) saturate(1.3); }
+    75% { background-position: 15% 65%; filter: hue-rotate(270deg) saturate(1.4); }
+    100% { background-position: 0% 25%; filter: hue-rotate(360deg) saturate(1.2); }
 }
 
-/* ========== KHUNG HỒ SƠ VIP + KHÁCH ========== */
+/* ========== KHUNG AVATAR + VIP/SVIP/URSVIP/ULTRAVIP + WEBP + BG TÊN + DANH HIỆU WEBP ========== */
 .profile-vip-card {
-	position: relative;
-	z-index: 2;
-	margin: 12px 12px 10px;
-	border-radius: 18px;
-	background: linear-gradient(160deg, rgba(20, 14, 44, 0.82), rgba(9, 7, 22, 0.9));
-	backdrop-filter: blur(12px);
-	-webkit-backdrop-filter: blur(12px);
-	border: 1px solid rgba(255, 255, 255, 0.28);
-	box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
-	color: #ffffff;
-	overflow: hidden;
+    position: relative;
+    z-index: 2;
+    margin: 12px 12px 10px;
+    border-radius: 18px;
+    background: linear-gradient(160deg, rgba(20, 14, 44, 0.78), rgba(9, 7, 22, 0.86));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+    color: #ffffff;
+    overflow: hidden;
 }
+
 .profile-card-header {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 8px;
-	padding: 10px 12px;
-	background: linear-gradient(90deg, rgba(255, 42, 133, 0.26), rgba(0, 187, 249, 0.24));
-	border-bottom: 1px solid rgba(255, 255, 255, 0.16);
-	font-size: 12.5px;
-	font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 12px;
+    background: linear-gradient(90deg, rgba(255, 42, 133, 0.24), rgba(0, 187, 249, 0.22));
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
 }
-.profile-header-actions {
-	display: inline-flex;
-	align-items: center;
-	gap: 6px;
-	flex-shrink: 0;
+
+.profile-card-header .menu-fold-btn {
+    white-space: nowrap;
+    flex-shrink: 0;
 }
+
 .profile-card-body {
-	padding: 13px 12px 14px;
+    padding: 13px 12px 14px;
 }
+
 .profile-card-body.collapsed {
-	display: none;
+    display: none;
 }
 
-/* Thanh chuyển User (VIP chính / Khách / Tạo user khách) */
-.user-switch-bar {
-	display: flex;
-	align-items: center;
-	gap: 6px;
-	flex-wrap: wrap;
-	margin-bottom: 10px;
-	padding: 7px 9px;
-	border-radius: 11px;
-	background: rgba(255, 255, 255, 0.06);
-	border: 1px solid rgba(255, 255, 255, 0.15);
-}
-.user-chip-btn {
-	padding: 5px 10px;
-	border-radius: 999px;
-	border: 1px solid rgba(255, 255, 255, 0.25);
-	background: rgba(255, 255, 255, 0.08);
-	color: #e2e8f0;
-	font-size: 11.5px;
-	font-weight: 700;
-	cursor: pointer;
-}
-.user-chip-btn.active {
-	background: linear-gradient(120deg, #ff2a85, #00bbf9);
-	border-color: #ffffff;
-	color: #ffffff;
-}
-
-/* Dải 4 hạng VIP luôn hiện đủ */
-.vip-all-four-bar {
-	display: grid;
-	grid-template-columns: repeat(4, minmax(0, 1fr));
-	gap: 6px;
-	margin-bottom: 10px;
-}
-.vip-four-badge {
-	padding: 6px 6px;
-	border-radius: 9px;
-	text-align: center;
-	font-size: 11px;
-	font-weight: 900;
-	letter-spacing: 0.3px;
-	border: 1px solid rgba(255, 255, 255, 0.22);
-	background: rgba(255, 255, 255, 0.07);
-	color: #cbd5e1;
-	cursor: pointer;
-	transition: all 0.2s ease;
-}
-.vip-four-badge.tier-vip.active { background: rgba(56, 189, 248, 0.38); border-color: #7dd3fc; color: #e0f2fe; box-shadow: 0 0 10px rgba(56, 189, 248, 0.45); }
-.vip-four-badge.tier-svip.active { background: rgba(192, 132, 252, 0.4); border-color: #f0abfc; color: #fae8ff; box-shadow: 0 0 10px rgba(192, 132, 252, 0.45); }
-.vip-four-badge.tier-ursvip.active { background: rgba(0, 245, 212, 0.36); border-color: #5eead4; color: #ccfbf1; box-shadow: 0 0 10px rgba(0, 245, 212, 0.45); }
-.vip-four-badge.tier-ultravip.active { background: linear-gradient(90deg, rgba(255, 42, 133, 0.72), rgba(255, 230, 0, 0.62)); border-color: #fef08a; color: #ffffff; box-shadow: 0 0 12px rgba(255, 230, 0, 0.55); }
-
-/* 4 danh hiệu .webp hiện ngay trên VIP */
+/* Danh hiệu hiện ngay trên VIP */
 .vip-top-titles-strip {
-	display: flex;
-	align-items: center;
-	gap: 6px;
-	flex-wrap: wrap;
-	margin-bottom: 10px;
-	padding: 8px;
-	border-radius: 12px;
-	background: rgba(7, 5, 18, 0.72);
-	border: 1px solid rgba(253, 224, 71, 0.32);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 10px;
+    padding: 8px;
+    border-radius: 12px;
+    background: rgba(7, 5, 18, 0.72);
+    border: 1px solid rgba(253, 224, 71, 0.38);
 }
+
 .vip-top-title-slot {
-	flex: 1 1 calc(50% - 6px);
-	min-width: 125px;
-	min-height: 36px;
-	padding: 4px 7px;
-	border-radius: 8px;
-	background: rgba(255, 255, 255, 0.05);
-	border: 1px dashed rgba(255, 255, 255, 0.22);
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	gap: 6px;
+    min-height: 40px;
+    padding: 4px 8px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(253, 224, 71, 0.24);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    overflow: hidden;
 }
+
 .vip-top-title-slot img {
-	height: 28px;
-	max-width: 100%;
-	object-fit: contain;
-	display: none;
+    height: 30px;
+    max-width: 100%;
+    object-fit: contain;
+    display: none;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.85));
 }
+
 .vip-top-title-slot img.loaded {
-	display: block;
+    display: block;
 }
+
 .vip-top-title-label {
-	font-size: 10.5px;
-	color: #fde68a;
-	font-weight: 700;
-	white-space: nowrap;
-	overflow: hidden;
-	text-overflow: ellipsis;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #fde68a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .profile-top-row {
-	display: flex;
-	align-items: center;
-	gap: 14px;
-	flex-wrap: wrap;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
 }
+
 .avatar-stage {
-	position: relative;
-	width: 108px;
-	height: 108px;
-	flex-shrink: 0;
-	display: flex;
-	align-items: center;
-	justify-content: center;
+    position: relative;
+    width: 108px;
+    height: 108px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
+
 .avatar-ring {
-	position: relative;
-	width: 82px;
-	height: 82px;
-	border-radius: 50%;
-	padding: 3px;
-	background: linear-gradient(135deg, #ff2a85, #00f5d4, #ffe66d);
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	z-index: 2;
+    position: relative;
+    width: 82px;
+    height: 82px;
+    border-radius: 50%;
+    padding: 3px;
+    background: linear-gradient(135deg, #ff2a85, #00f5d4, #ffe66d);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 16px rgba(0, 245, 212, 0.45);
+    transition: all 0.25s ease;
+    z-index: 2;
 }
+
 .avatar-ring img {
-	width: 100%;
-	height: 100%;
-	border-radius: 50%;
-	object-fit: cover;
-	background: #140e2c;
-	display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #140e2c;
+    display: block;
 }
+
+/* Lớp ảnh khung .webp phủ trùm lên khung avatar - ẩn hẳn nếu chưa có hoặc ảnh lỗi */
 .avatar-webp-overlay {
-	position: absolute;
-	inset: 0;
-	width: 100%;
-	height: 100%;
-	object-fit: contain;
-	pointer-events: none;
-	z-index: 4;
-	display: none !important;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+    z-index: 4;
+    display: none !important;
 }
+
 .avatar-webp-overlay.has-frame.loaded {
-	display: block !important;
+    display: block !important;
 }
-.avatar-stage.frame-ring3d .avatar-ring { box-shadow: 0 0 0 2px rgba(255,255,255,0.35), 0 0 20px rgba(155,93,229,0.75); }
-.avatar-stage.frame-square .avatar-ring { border-radius: 20px; }
-.avatar-stage.frame-square .avatar-ring img { border-radius: 17px; }
-.avatar-stage.frame-royal .avatar-ring { background: linear-gradient(45deg, #ffd700, #ff2a85, #00bbf9, #ffd700); box-shadow: 0 0 24px rgba(255,215,0,0.7); }
+
+.avatar-stage.frame-ring3d .avatar-ring {
+    border-radius: 50%;
+    padding: 4px;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35), 0 0 20px rgba(155, 93, 229, 0.75);
+}
+
+.avatar-stage.frame-square .avatar-ring {
+    border-radius: 20px;
+    padding: 3px;
+}
+.avatar-stage.frame-square .avatar-ring img {
+    border-radius: 17px;
+}
+
+.avatar-stage.frame-royal .avatar-ring {
+    border-radius: 50%;
+    padding: 4px;
+    background: linear-gradient(45deg, #ffd700, #ff2a85, #00bbf9, #ffd700);
+    box-shadow: 0 0 24px rgba(255, 215, 0, 0.7);
+}
+
+.profile-vip-card.tier-vip .avatar-ring {
+    background: linear-gradient(135deg, #38bdf8, #818cf8);
+    box-shadow: 0 0 16px rgba(56, 189, 248, 0.65);
+}
+.profile-vip-card.tier-svip .avatar-ring {
+    background: linear-gradient(135deg, #f472b6, #c084fc, #38bdf8);
+    box-shadow: 0 0 20px rgba(244, 114, 182, 0.75);
+}
+.profile-vip-card.tier-ursvip .avatar-ring {
+    background: linear-gradient(135deg, #00f5d4, #ffbe0b, #ff006e);
+    box-shadow: 0 0 24px rgba(0, 245, 212, 0.85);
+}
+.profile-vip-card.tier-ultravip .avatar-ring {
+    background: linear-gradient(135deg, #ff2a85, #ffe600, #00f5d4, #9b5de5, #ff2a85);
+    background-size: 240% 240%;
+    animation: auraBtnFlow 3s linear infinite;
+    box-shadow: 0 0 28px rgba(255, 230, 0, 0.85), 0 0 16px rgba(255, 42, 133, 0.75);
+}
 
 .vip-crown-tag {
-	position: absolute;
-	top: -3px;
-	left: 50%;
-	transform: translateX(-50%);
-	padding: 2px 7px;
-	border-radius: 999px;
-	font-size: 10px;
-	font-weight: 900;
-	white-space: nowrap;
-	color: #140524;
-	background: linear-gradient(90deg, #fde047, #ff79c6, #67e8f9);
-	z-index: 5;
+    position: absolute;
+    top: -3px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    color: #090716;
+    background: #ffe66d;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+    z-index: 5;
 }
+.profile-vip-card.tier-vip .vip-crown-tag { background: #7dd3fc; color: #082f49; }
+.profile-vip-card.tier-svip .vip-crown-tag { background: #f5d0fe; color: #4a044e; }
+.profile-vip-card.tier-ursvip .vip-crown-tag { background: #99f6e4; color: #042f2e; }
+.profile-vip-card.tier-ultravip .vip-crown-tag { background: linear-gradient(90deg, #fde047, #ff79c6, #67e8f9); color: #140524; }
+
 .profile-identity {
-	flex: 1;
-	min-width: 205px;
+    flex: 1;
+    min-width: 205px;
 }
+
+/* Khung Background Tên chọn - hiện rõ ràng trên nền tên */
 .name-bg-stage {
-	position: relative;
-	padding: 8px 11px;
-	border-radius: 11px;
-	border: 1px solid rgba(255, 255, 255, 0.28);
-	background-color: rgba(12, 9, 28, 0.85);
-	background-size: cover;
-	background-position: center;
-	overflow: hidden;
-	margin-bottom: 6px;
+    position: relative;
+    padding: 8px 11px;
+    border-radius: 11px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background-color: rgba(12, 9, 28, 0.85);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+    margin-bottom: 6px;
 }
+
+.name-bg-stage.has-name-bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(7, 5, 18, 0.36);
+    z-index: 0;
+}
+
+.name-bg-stage > * {
+    position: relative;
+    z-index: 1;
+}
+
 .profile-name-line {
-	display: flex;
-	align-items: center;
-	gap: 8px;
-	flex-wrap: wrap;
-	margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 5px;
 }
+
 .profile-display-name {
-	font-size: 18px;
-	font-weight: 800;
-	color: #ffffff;
-	text-shadow: 0 1px 4px rgba(0, 0, 0, 0.92);
+    font-size: 18px;
+    font-weight: 800;
+    color: #ffffff;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.92);
+    overflow-wrap: anywhere;
 }
+
 .profile-tier-pill {
-	padding: 2px 9px;
-	border-radius: 999px;
-	font-size: 11px;
-	font-weight: 800;
-	border: 1px solid rgba(254, 240, 138, 0.8);
-	background: rgba(255, 42, 133, 0.45);
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.14);
 }
+.profile-vip-card.tier-vip .profile-tier-pill { background: rgba(56, 189, 248, 0.35); border-color: #7dd3fc; color: #e0f2fe; }
+.profile-vip-card.tier-svip .profile-tier-pill { background: rgba(192, 132, 252, 0.38); border-color: #f0abfc; color: #fae8ff; }
+.profile-vip-card.tier-ursvip .profile-tier-pill { background: rgba(0, 245, 212, 0.35); border-color: #5eead4; color: #ccfbf1; }
+.profile-vip-card.tier-ultravip .profile-tier-pill { background: linear-gradient(90deg, rgba(255, 42, 133, 0.6), rgba(255, 230, 0, 0.5)); border-color: #fef08a; color: #ffffff; }
+
+.danh-hieu-display-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.danh-hieu-webp-img {
+    height: 40px;
+    max-width: 165px;
+    width: auto;
+    object-fit: contain;
+    display: none !important;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.8));
+}
+
+.danh-hieu-webp-img.visible.loaded {
+    display: inline-block !important;
+}
+
 .profile-title-badge {
-	display: inline-block;
-	padding: 2px 9px;
-	border-radius: 8px;
-	font-size: 12px;
-	font-weight: 700;
-	color: #fde68a;
-	background: rgba(7, 5, 18, 0.65);
-	border: 1px solid rgba(253, 230, 138, 0.45);
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #fde68a;
+    background: rgba(7, 5, 18, 0.58);
+    border: 1px solid rgba(253, 230, 138, 0.45);
+    overflow-wrap: anywhere;
 }
 
-/* Tab điều khiển bên trong hồ sơ (mở như menu) */
+.selected-asset-banner {
+    display: block;
+    padding: 5px 9px;
+    margin-bottom: 5px;
+    border-radius: 8px;
+    background: rgba(0, 245, 212, 0.12);
+    border: 1px solid rgba(0, 245, 212, 0.45);
+    color: #99f6e4;
+    font-size: 11.5px;
+    font-weight: 800;
+    font-family: Consolas, Monaco, monospace;
+    overflow-wrap: anywhere;
+}
+
+.selected-bg-banner {
+    display: block;
+    padding: 5px 9px;
+    margin-bottom: 5px;
+    border-radius: 8px;
+    background: rgba(255, 121, 198, 0.14);
+    border: 1px solid rgba(255, 121, 198, 0.48);
+    color: #fbcfe8;
+    font-size: 11.5px;
+    font-weight: 800;
+    font-family: Consolas, Monaco, monospace;
+    overflow-wrap: anywhere;
+}
+
+.selected-title-banner {
+    display: block;
+    padding: 5px 9px;
+    border-radius: 8px;
+    background: rgba(253, 224, 71, 0.14);
+    border: 1px solid rgba(253, 224, 71, 0.48);
+    color: #fef08a;
+    font-size: 11.5px;
+    font-weight: 800;
+    font-family: Consolas, Monaco, monospace;
+    overflow-wrap: anywhere;
+}
+
+/* Chọn nhanh VIP / SVIP / URSVIP / ULTRAVIP */
+.tier-switcher-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+
+.tier-btn {
+    flex: 1 1 70px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.08);
+    color: #e2e8f0;
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
+    text-align: center;
+}
+
+.tier-btn.active {
+    color: #ffffff;
+    border-color: #ffffff;
+    background: linear-gradient(120deg, rgba(255, 42, 133, 0.75), rgba(0, 187, 249, 0.75));
+    box-shadow: 0 0 12px rgba(0, 245, 212, 0.4);
+}
+
+/* Tab điều khiển đưa vào trong hồ sơ VIP */
 .profile-tabs-row {
-	display: flex;
-	gap: 5px;
-	flex-wrap: wrap;
-	margin-top: 12px;
-	margin-bottom: 8px;
-}
-.profile-tab-btn {
-	flex: 1 1 auto;
-	padding: 7px 8px;
-	border-radius: 8px;
-	border: 1px solid rgba(255, 255, 255, 0.24);
-	background: rgba(255, 255, 255, 0.08);
-	color: #e2e8f0;
-	font-size: 11.5px;
-	font-weight: 800;
-	cursor: pointer;
-}
-.profile-tab-btn.active {
-	background: linear-gradient(120deg, rgba(255, 42, 133, 0.82), rgba(0, 187, 249, 0.82));
-	border-color: #ffffff;
-	color: #ffffff;
-}
-.profile-tab-panel {
-	display: none;
-	padding: 9px;
-	border-radius: 11px;
-	background: rgba(255, 255, 255, 0.05);
-	border: 1px solid rgba(255, 255, 255, 0.14);
-}
-.profile-tab-panel.active {
-	display: block;
-}
-.ctrl-label {
-	display: block;
-	font-size: 11px;
-	font-weight: 700;
-	color: #cbd5e1;
-	margin: 6px 0 4px;
-}
-.ctrl-input, .ctrl-select {
-	width: 100%;
-	padding: 6px 8px;
-	border-radius: 7px;
-	border: 1px solid rgba(255, 255, 255, 0.25);
-	background: rgba(7, 5, 18, 0.8);
-	color: #ffffff;
-	font-size: 12px;
-	margin-bottom: 6px;
-}
-.ctrl-mini-btn {
-	padding: 5px 9px;
-	border-radius: 7px;
-	border: 1px solid rgba(255, 255, 255, 0.35);
-	background: linear-gradient(120deg, rgba(255, 42, 133, 0.55), rgba(0, 187, 249, 0.55));
-	color: #ffffff;
-	font-size: 11px;
-	font-weight: 700;
-	cursor: pointer;
-	margin-right: 4px;
-	margin-bottom: 4px;
-}
-.menu-fold-btn {
-	padding: 4px 10px;
-	border-radius: 6px;
-	border: 1px solid rgba(255, 255, 255, 0.32);
-	background: rgba(255, 255, 255, 0.14);
-	color: #ffffff;
-	font-size: 11px;
-	font-weight: 700;
-	cursor: pointer;
-	white-space: nowrap;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+    margin-bottom: 8px;
 }
 
-/* Nút & Panel Menu nổi */
-#single-menu-btn {
-	position: fixed;
-	right: 16px;
-	bottom: 22px;
-	z-index: 40;
-	padding: 10px 16px;
-	border-radius: 999px;
-	border: 1px solid rgba(255, 255, 255, 0.55);
-	background: linear-gradient(125deg, rgba(255, 42, 133, 0.72), rgba(0, 187, 249, 0.72));
-	color: #ffffff;
-	font-size: 13px;
-	font-weight: 800;
-	cursor: pointer;
+.profile-tab-btn {
+    flex: 1 1 auto;
+    padding: 7px 9px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.08);
+    color: #e2e8f0;
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
 }
-#single-menu-panel {
-	display: none;
-	position: fixed;
-	left: 14px;
-	top: 88px;
-	z-index: 39;
-	width: 340px;
-	max-width: calc(100vw - 28px);
-	border-radius: 16px;
-	background: rgba(14, 10, 32, 0.92);
-	backdrop-filter: blur(12px);
-	border: 1px solid rgba(255, 255, 255, 0.32);
-	color: #ffffff;
-	padding: 12px;
+
+.profile-tab-btn.active {
+    background: linear-gradient(120deg, rgba(255, 42, 133, 0.85), rgba(0, 187, 249, 0.85));
+    border-color: #ffffff;
+    color: #ffffff;
 }
+
+.profile-tab-panel {
+    display: none;
+}
+
+.profile-tab-panel.active {
+    display: block;
+}
+
+/* Khu điều khiển đổi tên, đổi ảnh, đổi khung .webp, background tên & danh hiệu .webp */
+.avatar-controls-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 8px;
+    margin-top: 6px;
+}
+
+.ctrl-box {
+    padding: 8px 9px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.ctrl-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: #cbd5e1;
+    margin-bottom: 5px;
+}
+
+.ctrl-input, .ctrl-select {
+    width: 100%;
+    padding: 6px 8px;
+    border-radius: 7px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(7, 5, 18, 0.78);
+    color: #ffffff;
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+.ctrl-mini-btn {
+    padding: 5px 9px;
+    border-radius: 7px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: linear-gradient(120deg, rgba(255, 42, 133, 0.55), rgba(0, 187, 249, 0.55));
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* Bảng tên và danh hiệu */
+.title-board-box {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.2);
+}
+
+.title-board-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: #f8fafc;
+}
+
+.title-board-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 170px;
+    overflow-y: auto;
+}
+
+.title-board-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 10px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.title-board-item.selected {
+    border-color: #00f5d4;
+    background: rgba(0, 245, 212, 0.12);
+}
+
+.title-board-meta {
+    flex: 1;
+    min-width: 0;
+    font-size: 12px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.title-board-actions {
+    display: inline-flex;
+    gap: 5px;
+    flex-shrink: 0;
+}
+
+/* Khung 3D Kỷ Nguyên Aura cho phần chữ tự ghi (tính gọn trong khung, không tràn màn hình) */
 .typewriter-frame {
-	margin: 10px auto 24px;
-	border-radius: 18px;
-	background: rgba(15, 11, 32, 0.8);
-	border: 1px solid rgba(255, 255, 255, 0.25);
-	padding: 12px;
-	color: #ff4d6d;
-	font-weight: 700;
-	line-height: 1.7;
+    position: relative;
+    margin: 10px auto 24px;
+    width: 100%;
+    max-width: 100%;
+    border-radius: 18px;
+    background: linear-gradient(160deg, rgba(20, 14, 42, 0.72), rgba(9, 7, 22, 0.78));
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), 0 0 18px rgba(255, 42, 133, 0.25);
+    overflow: hidden;
+    transform: translateZ(0);
+}
+
+.typewriter-frame-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 12px;
+    background: linear-gradient(90deg, rgba(255, 42, 133, 0.16), rgba(0, 212, 255, 0.14), rgba(155, 93, 229, 0.16));
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.typewriter-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: #ffffff;
+    min-width: 0;
+}
+
+.typewriter-dot {
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: linear-gradient(120deg, #ff2a85, #ffe600, #00f5d4);
+}
+
+.typewriter-tools {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.typewriter-copy-btn {
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(0, 245, 212, 0.65);
+    background: linear-gradient(120deg, rgba(0, 187, 249, 0.35), rgba(255, 42, 133, 0.35));
+    color: #ffffff;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.typewriter-copy-btn.copied {
+    background: rgba(16, 185, 129, 0.5);
+    border-color: rgba(110, 231, 183, 0.9);
+}
+
+.typewriter-frame-body {
+    padding: 14px 12px;
+    width: 100%;
+    max-width: 100%;
+    max-height: 60vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Lịch sử nằm ngay trong khung ghi chữ */
+.typewriter-history-box {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.2);
+}
+
+.typewriter-history-title {
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: #e2e8f0;
+    margin-bottom: 8px;
+}
+
+.history-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 9px;
+    margin-bottom: 6px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.history-item-text {
+    flex: 1;
+    min-width: 0;
+    font-size: 12px;
+    line-height: 1.4;
+    color: #f1f5f9;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.history-item-btn {
+    flex-shrink: 0;
+    padding: 3px 8px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* Màu aura đồng nhất cho tiêu đề h2 và chữ có sẵn */
+.aura-unified-heading,
+.mobile-question-box h2,
+.layermensaje.aura-typing .preset-unified-text,
+.layermensaje.aura-typing .preset-unified-text font {
+    color: #ffffff !important;
+    background: linear-gradient(95deg, #ff79c6, #8be9fd, #ffe66d, #bd93f9, #ff79c6) !important;
+    background-size: 240% auto !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    text-shadow: 0 0 8px rgba(255, 121, 198, 0.35), 0 1px 2px rgba(0, 0, 0, 0.65) !important;
+    animation: unifiedAuraTextFlow 4s linear infinite !important;
+}
+
+@keyframes unifiedAuraTextFlow {
+    0% { background-position: 0% center; }
+    50% { background-position: 100% center; }
+    100% { background-position: 200% center; }
+}
+
+/* Khung chữ tự ghi + nhảy màu aura nháy + tính gọn trong khung */
+.layermensaje.aura-typing {
+    position: relative;
+    margin: 0;
+    width: 100%;
+    max-width: 100%;
+    font-weight: 700;
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+    word-wrap: break-word;
+    word-break: break-word;
+    contain: layout style;
+    animation: textAuraCycle 4.2s linear infinite;
+}
+
+@keyframes textAuraCycle {
+    0% { filter: hue-rotate(0deg) brightness(1.08); }
+    25% { filter: hue-rotate(90deg) brightness(1.18); }
+    50% { filter: hue-rotate(180deg) brightness(1.08); }
+    75% { filter: hue-rotate(270deg) brightness(1.18); }
+    100% { filter: hue-rotate(360deg) brightness(1.08); }
+}
+
+/* Theo dòng chữ (không hiện vùng khối rộng), 1 dòng = 2 lớp 111.gif + 112.gif, zoom hạt to hơn tí */
+.aura-line-sparkle,
+.layermensaje.aura-typing .aura-line-sparkle {
+    display: inline;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    padding: 0;
+    margin: 0;
+    border: none;
+    background-color: transparent;
+    background-image: url(111.gif), url(112.gif);
+    background-repeat: repeat-x, repeat-x;
+    background-position: 0px center, 0px center;
+    background-size: 165% 135%, 190% 155%;
+    animation: lineDualGifBlink 1.35s steps(2, end) infinite;
+}
+
+@keyframes lineDualGifBlink {
+    0% { background-position: 0px center, 24px center; filter: brightness(1.12) contrast(1.12); }
+    50% { background-position: 48px center, 0px center; filter: brightness(1.34) contrast(1.2); }
+    100% { background-position: 0px center, 24px center; filter: brightness(1.12) contrast(1.12); }
+}
+
+/* Chữ đỏ nổi rõ + hạt lấp lánh zoom to hơn tí trên nét chữ (không tạo ô nền) */
+.gif-112-text,
+.layermensaje.aura-typing .gif-112-text,
+.layermensaje.aura-typing span[style*="112.gif"],
+.name-preview-box .gif-112-text,
+.name-preview-box span[style*="112.gif"] {
+    display: inline !important;
+    color: #FF0000 !important;
+    font-weight: bold !important;
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    text-shadow:
+        0 0 3px rgba(255, 255, 255, 0.96),
+        0 0 7px rgba(255, 90, 140, 0.75),
+        1px 1px 0 rgba(255, 200, 200, 0.92),
+        -1px -1px 0 rgba(255, 230, 230, 0.85),
+        2px 0 4px rgba(255, 0, 0, 0.78),
+        0 2px 5px rgba(0, 0, 0, 0.85) !important;
+    animation: sparkle112Pulse 1.35s ease-in-out infinite alternate !important;
+}
+
+@keyframes sparkle112Pulse {
+    0% { text-shadow: 0 0 3px rgba(255, 255, 255, 0.9), 0 0 6px rgba(255, 80, 130, 0.65), 1px 1px 0 rgba(255, 180, 180, 0.85), -1px 1px 0 rgba(255, 255, 255, 0.7), 0 2px 4px rgba(0, 0, 0, 0.8); }
+    100% { text-shadow: 0 0 6px rgba(255, 255, 255, 1), 0 0 11px rgba(0, 245, 212, 0.65), 1px -1px 0 rgba(255, 220, 220, 0.98), -1px 1px 2px rgba(255, 255, 255, 0.92), 0 2px 6px rgba(0, 0, 0, 0.9); }
+}
+
+/* Aura 3D button effect */
+.aura-btn {
+    padding: 9px 18px !important;
+    border: 1px solid rgba(255, 255, 255, 0.72) !important;
+    border-radius: 8px !important;
+    background: linear-gradient(125deg, #ff2a85, #ff8a00, #00f5d4, #00bbf9, #9b5de5, #ff2a85) !important;
+    background-size: 220% 220% !important;
+    color: #ffffff !important;
+    font-weight: bold !important;
+    font-size: 14px !important;
+    cursor: pointer !important;
+    box-shadow: 0 4px 0 rgba(35, 10, 65, 0.85), 0 8px 16px rgba(0, 0, 0, 0.45) !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8) !important;
+    animation: auraBtnFlow 4.2s linear infinite !important;
+    transform: translateZ(0);
+}
+
+.aura-btn:active {
+    transform: translateY(2px) translateZ(0) !important;
+}
+
+@keyframes auraBtnFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* 1 nút Menu kéo thả xuyên thấu */
+#single-menu-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 22px;
+    z-index: 40;
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    background: linear-gradient(125deg, rgba(255, 42, 133, 0.58), rgba(155, 93, 229, 0.58), rgba(0, 187, 249, 0.58));
+    background-size: 220% 220%;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    animation: auraBtnFlow 4.2s linear infinite;
+    transform: translateZ(0);
+}
+
+#single-menu-btn:active { cursor: grabbing; }
+
+/* Thẻ Menu xuyên thấu kéo thả */
+#single-menu-panel {
+    display: none;
+    position: fixed;
+    left: 14px;
+    top: 88px;
+    z-index: 39;
+    width: 352px;
+    max-width: calc(100vw - 28px);
+    max-height: 76vh;
+    border-radius: 16px;
+    background: linear-gradient(160deg, rgba(20, 14, 44, 0.58), rgba(9, 7, 22, 0.66));
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    transform: translateZ(0);
+}
+
+.drag-menu-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 12px;
+    background: linear-gradient(90deg, rgba(255, 42, 133, 0.24), rgba(0, 187, 249, 0.22));
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+    font-size: 12.5px;
+    font-weight: 800;
+}
+
+.drag-menu-header:active { cursor: grabbing; }
+
+.drag-menu-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.menu-fold-btn {
+    padding: 3px 9px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.drag-menu-body {
+    padding: 12px;
+    max-height: calc(76vh - 44px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.drag-menu-body.collapsed { display: none; }
+
+.menu-mode-row {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+.menu-mode-btn {
+    flex: 1 1 auto;
+    padding: 6px 7px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.1);
+    color: #e2e8f0;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.menu-mode-btn.active {
+    background: linear-gradient(120deg, rgba(255, 42, 133, 0.85), rgba(0, 187, 249, 0.85));
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.75);
+}
+
+.menu-close-btn {
+    padding: 2px 8px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(0, 0, 0, 0.2);
+    color: #fca5a5;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.menu-custom-box { margin-bottom: 8px; }
+
+.menu-input-field {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 7px 8px;
+    margin-bottom: 6px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(7, 5, 18, 0.65);
+    color: #ffffff;
+    font-size: 12.5px;
+}
+
+.menu-custom-textarea {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 76px;
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(7, 5, 18, 0.65);
+    color: #ffffff;
+    font-size: 13px;
+    line-height: 1.45;
+    resize: vertical;
+}
+
+.menu-action-row {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.menu-small-btn {
+    padding: 6px 9px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: linear-gradient(120deg, rgba(255, 42, 133, 0.55), rgba(0, 187, 249, 0.55));
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.name-code-box {
+    margin-top: 8px;
+    padding: 8px;
+    border-radius: 8px;
+    background: rgba(7, 5, 18, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: #f8fafc;
+    word-break: break-word;
+    white-space: pre-line;
+}
+
+.name-preview-box {
+    margin-top: 6px;
+    padding: 8px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px dashed rgba(255, 255, 255, 0.25);
+    font-size: 13px;
+    line-height: 1.65;
+    color: #ffffff;
+    word-break: break-word;
+    white-space: pre-line;
+}
+
+.menu-hint-text {
+    margin-top: 8px;
+    font-size: 11.5px;
+    color: #e2e8f0;
+    line-height: 1.4;
+}
+
+.mobile-question-box {
+    position: relative;
+    z-index: 2;
+    margin: 14px 12px 8px;
+    padding: 16px 12px 14px;
+    border-radius: 16px;
+    background: rgba(14, 10, 30, 0.62);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
+    text-align: center;
+    transform: translateZ(0);
+}
+
+.mobile-question-box h1 {
+    margin: 0 0 6px;
+    font-size: 22px;
+    color: #ffffff;
+}
+
+.mobile-question-box h2 {
+    margin: 0 0 12px;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.mobile-btn-group {
+    position: relative;
+    min-height: 46px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+}
+
+#lbYesBtnWrap { display: inline-block; }
+
+#lbNo {
+    position: relative;
+    display: inline-block;
+    z-index: 15;
+    will-change: left, top;
 }
 </style>
+
+<script language=javascript >
+title_tmp1=document.title
+if (title_tmp1.indexOf(">>")!=-1){
+title_tmp2=title_tmp1.split(">>");
+title_last="*~*"+title_tmp2[1];
+title_last=title_last + "*~*" + title_tmp2[2];
+}else{
+if (title_tmp1.indexOf("*~*")!=-1){
+title_tmp2=title_tmp1.split("*~*");
+title_last="*~*"+title_tmp2[1];
+if (title_last=="*~*"){title_last="*~*"};
+}
+else { title_last=" Missing for you, So much... "}
+}
+title_new=""+title_last+""
+step=0
+function flash_title()
+{
+if (document.hidden) { setTimeout("flash_title()",1000); return; }
+step++
+if (step==8) {step=1}
+if (step==1) {document.title='[~~~~*'+title_new+'*~~~~]'}
+if (step==2) {document.title='[~~~*~'+title_new+'-*~~~]'}
+if (step==3) {document.title='[~~*~~'+title_new+'~~*~~]'}
+if (step==4) {document.title='[~*~~~'+title_new+'~~~*~]'}
+if (step==5) {document.title='[~~*~~'+title_new+'~~*~~]'}
+if (step==6) {document.title='[~~~*~'+title_new+'~*~~~]'}
+if (step==7) {document.title='[~~~~*'+title_new+'*~~~~]'}
+setTimeout("flash_title()",650);
+}
+flash_title()
+</script> 
+<SCRIPT language=javascript>
+	(function(){
+		var lastTouchEnd = 0;
+		document.addEventListener('touchend', function(event){
+			var now = Date.now();
+			if (now - lastTouchEnd <= 300) event.preventDefault();
+			lastTouchEnd = now;
+		}, { passive: false });
+		document.addEventListener('dblclick', function(event){ event.preventDefault(); }, { passive: false });
+	})();
+
+	function scrollTypewriterAndMenuToTop(){
+		var box = document.getElementById('typewriterScrollBox');
+		if (box) box.scrollTop = 0;
+		var menuBody = document.getElementById('singleMenuBody');
+		if (menuBody) menuBody.scrollTop = 0;
+	}
+
+	var WEBP_AVATAR_FRAMES = [
+		'khung-phuc-loi-mua-19.webp','khung-phuc-loi-mua-20.webp','khung-phuc-loi-mua-21.webp',
+		'khung-svip-389.webp','khung-svip-390.webp','khung-svip-391.webp','khung-svip-392.webp',
+		'khung-svip-393.webp','khung-svip-394.webp','khung-svip-395.webp','khung-svip-396.webp',
+		'khung-svip-397.webp','khung-svip-398.webp','khung-svip-399.webp','khung-svip-435.webp',
+		'khung-svip-436.webp','khung-svip-437.webp','khung-svip-438.webp',
+		'khung-top-1-truyen-thua-2026-v2.webp',
+		'khung-vip-252.webp','khung-vip-274-1.webp','khung-vip-294.webp','khung-vip-296.webp',
+		'khung-vip-303.webp','khung-vip-313-v2.webp','khung-vip-314-v2.webp','khung-vip-326.webp',
+		'khung-vip-334.webp','khung-vip-341.webp','khung-vip-343.webp','khung-vip-369.webp',
+		'khung-vip-370-v2.webp','khung-vip-373.webp','khung-vip-387.webp','khung-vip-388.webp'
+	];
+
+	var NAME_BG_ASSETS = [
+		{ file: '111.gif', dir: '' },{ file: '112.gif', dir: '' },{ file: 'chan-than.gif', dir: '' },
+		{ file: 'chan-tien-pntt.gif', dir: '' },{ file: 'chan_nhat-fl.gif', dir: '' },{ file: 'dai_thua.gif', dir: '' },
+		{ file: 'dau-de-sp.gif', dir: '' },{ file: 'dau_thanh_2024.gif', dir: '' },{ file: 'dau_ton-fl.gif', dir: '' },
+		{ file: 'dau_tong.gif', dir: '' },{ file: 'do_kiep_ky_2024.gif', dir: '' },{ file: 'hon_dau_la_052024.gif', dir: '' },
+		{ file: 'hon_de_v2.gif', dir: '' },{ file: 'hon_thanh_v2.gif', dir: '' },{ file: 'hop_the.gif', dir: '' },
+		{ file: 'phong-hao-dau-la.gif', dir: '' },{ file: 'than_hoa.gif', dir: '' },{ file: 'thanh_te_27.gif', dir: '' },
+		{ file: 'thien-than.gif', dir: '' },{ file: 'tinh-niet-fx.gif', dir: '' },{ file: 'vu_tru_chi_chu_2024.gif', dir: '' },
+		{ file: 'vu_tru_ton_gia.gif', dir: '' },{ file: '1.webp', dir: '' }
+	];
+
+	var DANH_HIEU_WEBP_LIST = [
+		'ba-ba-cau.webp','bach-chien-vo-song.webp','bach-trach-1.webp','can-khon-kim-chu.webp',
+		'co-chut-danh-tieng.webp','dap-thien-van-dao-30268.webp','dinh-cap-dai-tong.webp','giau-nut-vach.webp',
+		'hu-dao.webp','hu-khong-chan-than.webp','khuy-niet-1.webp','kim-tien-fix.webp',
+		'kim-van-toa-dinh.webp','mau-tong-top-1.webp','mi-nguyet-yeu-ho.webp','nha-co-mo.webp',
+		'than-quan.webp','that-tinh-bac-dau.webp','thich-thi-nap.webp','thien-chi-ton.webp',
+		'thien-menh-ky-tai.webp','toai-niet.webp','van_dinh.webp','vip-60th.webp'
+	];
+
+	var DEFAULT_AVATAR_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+		'<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">' +
+		'<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+		'<stop offset="0%" stop-color="#ff2a85"/><stop offset="50%" stop-color="#7c3aed"/><stop offset="100%" stop-color="#00f5d4"/></linearGradient></defs>' +
+		'<rect width="160" height="160" fill="#130d29"/>' +
+		'<circle cx="80" cy="62" r="28" fill="url(#g)" opacity="0.9"/>' +
+		'<path d="M30 142 C34 108, 126 108, 130 142" fill="url(#g)" opacity="0.85"/>' +
+		'<text x="80" y="152" text-anchor="middle" fill="#ffffff" font-family="Arial" font-size="13" font-weight="bold">AURA VIP</text></svg>'
+	);
+
+	var PRESET_AVATARS = [
+		{ label: 'Aura Neon', url: DEFAULT_AVATAR_SVG },
+		{
+			label: 'Thiên Đế Vàng',
+			url: 'data:image/svg+xml;utf8,' + encodeURIComponent(
+				'<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">' +
+				'<defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">' +
+				'<stop offset="0%" stop-color="#ffd700"/><stop offset="100%" stop-color="#ff6b00"/></linearGradient></defs>' +
+				'<rect width="160" height="160" fill="#1a1108"/>' +
+				'<polygon points="80,22 104,64 134,46 122,96 38,96 26,46 56,64" fill="url(#g2)"/>' +
+				'<circle cx="80" cy="116" r="24" fill="#fde047" opacity="0.85"/></svg>'
+			)
+		},
+		{
+			label: 'Tinh Vân Lam',
+			url: 'data:image/svg+xml;utf8,' + encodeURIComponent(
+				'<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">' +
+				'<defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1">' +
+				'<stop offset="0%" stop-color="#00f5d4"/><stop offset="100%" stop-color="#3b82f6"/></linearGradient></defs>' +
+				'<rect width="160" height="160" fill="#071526"/>' +
+				'<circle cx="80" cy="80" r="46" fill="none" stroke="url(#g3)" stroke-width="8"/>' +
+				'<circle cx="80" cy="80" r="22" fill="url(#g3)"/></svg>'
+			)
+		}
+	];
+
+	var TIER_META = {
+		VIP: { label: 'VIP', crown: '★ VIP' },
+		SVIP: { label: 'SVIP', crown: '✦ SVIP' },
+		URSVIP: { label: 'URSVIP', crown: '❖ URSVIP' },
+		ULTRAVIP: { label: 'ULTRAVIP', crown: '♛ ULTRAVIP' }
+	};
+
+	var profileState = {
+		name: 'Ngọc Ly',
+		title: 'Đạo Lữ Chí Tôn',
+		tier: 'ULTRAVIP',
+		frame: 'frame-royal',
+		webpFile: 'khung-vip-388.webp',
+		webpBaseDir: '',
+		nameBgFile: '112.gif',
+		nameBgDir: '',
+		danhHieuWebpFile: 'that-tinh-bac-dau.webp',
+		danhHieuWebpDir: '',
+		danhHieuSlots: [
+			'that-tinh-bac-dau.webp',
+			'bach-chien-vo-song.webp',
+			'giau-nut-vach.webp',
+			'co-chut-danh-tieng.webp'
+		],
+		activeTab: 'titles',
+		avatar: DEFAULT_AVATAR_SVG,
+		collapsed: false
+	};
+
+	var titleBoardEntries = [
+		{ id: 't1', name: 'Ngọc Ly', title: 'Đạo Lữ Chí Tôn', tier: 'ULTRAVIP', webpFile: 'khung-vip-388.webp', nameBgFile: '112.gif', danhHieuWebpFile: 'that-tinh-bac-dau.webp' },
+		{ id: 't2', name: 'Hoàng Hải', title: 'Kiếm Khách Cùi Bắp', tier: 'URSVIP', webpFile: 'khung-top-1-truyen-thua-2026-v2.webp', nameBgFile: 'chan-than.gif', danhHieuWebpFile: 'bach-chien-vo-song.webp' },
+		{ id: 't3', name: 'Mèo Lười', title: 'Boss Đòi Pate', tier: 'SVIP', webpFile: 'khung-svip-397.webp', nameBgFile: 'thien-than.gif', danhHieuWebpFile: 'giau-nut-vach.webp' },
+		{ id: 't4', name: 'Khách Quý', title: 'Lữ Khách Giang Hồ', tier: 'VIP', webpFile: 'khung-vip-303.webp', nameBgFile: 'dai_thua.gif', danhHieuWebpFile: 'co-chut-danh-tieng.webp' }
+	];
+
+	function findNameBgAsset(fileName){
+		for (var i = 0; i < NAME_BG_ASSETS.length; i++) {
+			if (NAME_BG_ASSETS[i].file === fileName) return NAME_BG_ASSETS[i];
+		}
+		return null;
+	}
+
+	function saveProfileToStorage(){
+		try {
+			localStorage.setItem('aura_profile_state_v6', JSON.stringify(profileState));
+			localStorage.setItem('aura_title_board_v6', JSON.stringify(titleBoardEntries));
+		} catch (e) {}
+	}
+
+	function loadProfileFromStorage(){
+		try {
+			var rawP = localStorage.getItem('aura_profile_state_v6');
+			if (rawP) {
+				var parsedP = JSON.parse(rawP);
+				if (parsedP && typeof parsedP === 'object') {
+					profileState.name = parsedP.name || profileState.name;
+					profileState.title = parsedP.title || profileState.title;
+					profileState.tier = TIER_META[parsedP.tier] ? parsedP.tier : profileState.tier;
+					profileState.frame = parsedP.frame || profileState.frame;
+					profileState.webpFile = (typeof parsedP.webpFile === 'string') ? parsedP.webpFile : profileState.webpFile;
+					profileState.webpBaseDir = (typeof parsedP.webpBaseDir === 'string') ? parsedP.webpBaseDir : profileState.webpBaseDir;
+					profileState.nameBgFile = (typeof parsedP.nameBgFile === 'string') ? parsedP.nameBgFile : profileState.nameBgFile;
+					profileState.nameBgDir = (typeof parsedP.nameBgDir === 'string') ? parsedP.nameBgDir : profileState.nameBgDir;
+					profileState.danhHieuWebpFile = (typeof parsedP.danhHieuWebpFile === 'string') ? parsedP.danhHieuWebpFile : profileState.danhHieuWebpFile;
+					profileState.danhHieuWebpDir = (typeof parsedP.danhHieuWebpDir === 'string') ? parsedP.danhHieuWebpDir : profileState.danhHieuWebpDir;
+					if (Array.isArray(parsedP.danhHieuSlots)) profileState.danhHieuSlots = parsedP.danhHieuSlots.slice(0, 4);
+					if (parsedP.activeTab) profileState.activeTab = parsedP.activeTab;
+					profileState.avatar = parsedP.avatar || profileState.avatar;
+					profileState.collapsed = Boolean(parsedP.collapsed);
+				}
+			}
+			var rawB = localStorage.getItem('aura_title_board_v6');
+			if (rawB) {
+				var parsedB = JSON.parse(rawB);
+				if (Array.isArray(parsedB) && parsedB.length > 0) titleBoardEntries = parsedB;
+			}
+		} catch (e) {}
+	}
+
+	function switchProfileTab(tabName){
+		profileState.activeTab = tabName || 'titles';
+		renderProfileUI();
+		saveProfileToStorage();
+	}
+
+	function setDanhHieuSlot(idx, fileName){
+		if (!Array.isArray(profileState.danhHieuSlots)) profileState.danhHieuSlots = ['','','',''];
+		profileState.danhHieuSlots[idx] = fileName || '';
+		if (idx === 0) profileState.danhHieuWebpFile = fileName || '';
+		renderProfileUI();
+		saveProfileToStorage();
+	}
+
+	function populateWebpSelect(){
+		var sel = document.getElementById('profileWebpSelect');
+		if (!sel) return;
+		var html = '<option value="">-- Không dùng khung .webp --</option>';
+		for (var i = 0; i < WEBP_AVATAR_FRAMES.length; i++) {
+			html += '<option value="' + WEBP_AVATAR_FRAMES[i] + '">' + WEBP_AVATAR_FRAMES[i] + '</option>';
+		}
+		sel.innerHTML = html;
+		sel.value = profileState.webpFile || '';
+	}
+
+	function populateNameBgSelect(){
+		var sel = document.getElementById('profileNameBgSelect');
+		if (!sel) return;
+		var html = '<option value="">-- Không dùng background tên --</option>';
+		for (var i = 0; i < NAME_BG_ASSETS.length; i++) {
+			html += '<option value="' + NAME_BG_ASSETS[i].file + '">' + NAME_BG_ASSETS[i].file + '</option>';
+		}
+		sel.innerHTML = html;
+		sel.value = profileState.nameBgFile || '';
+	}
+
+	function populateDanhHieuWebpSelect(){
+		var dhOpts = '<option value="">-- Không dùng danh hiệu .webp --</option>';
+		for (var i = 0; i < DANH_HIEU_WEBP_LIST.length; i++) {
+			dhOpts += '<option value="' + DANH_HIEU_WEBP_LIST[i] + '">' + DANH_HIEU_WEBP_LIST[i] + '</option>';
+		}
+		var sel = document.getElementById('profileDanhHieuWebpSelect');
+		if (sel) { sel.innerHTML = dhOpts; sel.value = profileState.danhHieuWebpFile || ''; }
+		for (var s = 0; s < 4; s++) {
+			var sEl = document.getElementById('dhSlotSelect' + s);
+			if (sEl) {
+				sEl.innerHTML = dhOpts;
+				sEl.value = (profileState.danhHieuSlots && profileState.danhHieuSlots[s]) || '';
+			}
+		}
+	}
+
+	function setProfileCardCollapsed(collapsed){
+		profileState.collapsed = Boolean(collapsed);
+		var bodyEl = document.getElementById('profileCardBody');
+		var btnEl = document.getElementById('profileFoldBtn');
+		if (bodyEl) bodyEl.className = profileState.collapsed ? 'profile-card-body collapsed' : 'profile-card-body';
+		if (btnEl) btnEl.textContent = profileState.collapsed ? 'Mở rộng' : 'Thu gọn';
+		saveProfileToStorage();
+	}
+
+	function toggleProfileCardCollapse(){ setProfileCardCollapsed(!profileState.collapsed); }
+	function setVipTier(tierKey){ if (!TIER_META[tierKey]) return; profileState.tier = tierKey; renderProfileUI(); saveProfileToStorage(); }
+	function setAvatarFrame(frameClass){ profileState.frame = frameClass || 'frame-default'; renderProfileUI(); saveProfileToStorage(); }
+	function setWebpFrame(fileName){ profileState.webpFile = fileName || ''; renderProfileUI(); saveProfileToStorage(); }
+	function setNameBgAsset(fileName){ profileState.nameBgFile = fileName || ''; renderProfileUI(); saveProfileToStorage(); }
+	function setDanhHieuWebpAsset(fileName){
+		profileState.danhHieuWebpFile = fileName || '';
+		if (!Array.isArray(profileState.danhHieuSlots)) profileState.danhHieuSlots = ['','','',''];
+		profileState.danhHieuSlots[0] = fileName || '';
+		renderProfileUI();
+		saveProfileToStorage();
+	}
+
+	function applyProfileInputs(){
+		var nameEl = document.getElementById('profileNameInput');
+		var titleEl = document.getElementById('profileTitleInput');
+		var tierEl = document.getElementById('profileTierSelect');
+		var frameEl = document.getElementById('profileFrameSelect');
+		var webpEl = document.getElementById('profileWebpSelect');
+		var dirEl = document.getElementById('profileWebpDirInput');
+		var bgSelEl = document.getElementById('profileNameBgSelect');
+		var bgDirEl = document.getElementById('profileNameBgDirInput');
+		var dhSelEl = document.getElementById('profileDanhHieuWebpSelect');
+		var dhDirEl = document.getElementById('profileDanhHieuDirInput');
+		var urlEl = document.getElementById('profileAvatarUrlInput');
+
+		if (nameEl && nameEl.value.trim()) profileState.name = nameEl.value.trim();
+		if (titleEl && titleEl.value.trim()) profileState.title = titleEl.value.trim();
+		if (tierEl && TIER_META[tierEl.value]) profileState.tier = tierEl.value;
+		if (frameEl && frameEl.value) profileState.frame = frameEl.value;
+		if (webpEl) profileState.webpFile = webpEl.value || '';
+		if (dirEl && document.activeElement === dirEl) profileState.webpBaseDir = dirEl.value.trim();
+		if (bgSelEl) profileState.nameBgFile = bgSelEl.value || '';
+		if (bgDirEl && document.activeElement === bgDirEl) profileState.nameBgDir = bgDirEl.value.trim();
+		if (dhSelEl) profileState.danhHieuWebpFile = dhSelEl.value || '';
+		if (dhDirEl && document.activeElement === dhDirEl) profileState.danhHieuWebpDir = dhDirEl.value.trim();
+		if (urlEl && urlEl.value.trim()) profileState.avatar = urlEl.value.trim();
+
+		renderProfileUI();
+		saveProfileToStorage();
+	}
+
+	function handleAvatarFileUpload(inputEl){
+		if (!inputEl || !inputEl.files || !inputEl.files[0]) return;
+		var reader = new FileReader();
+		reader.onload = function(evt){
+			if (evt && evt.target && evt.target.result) {
+				profileState.avatar = evt.target.result;
+				var urlEl = document.getElementById('profileAvatarUrlInput');
+				if (urlEl) urlEl.value = '';
+				renderProfileUI();
+				saveProfileToStorage();
+			}
+		};
+		reader.readAsDataURL(inputEl.files[0]);
+	}
+
+	function cyclePresetAvatar(){
+		var curIdx = -1;
+		for (var i = 0; i < PRESET_AVATARS.length; i++) {
+			if (PRESET_AVATARS[i].url === profileState.avatar) { curIdx = i; break; }
+		}
+		profileState.avatar = PRESET_AVATARS[(curIdx + 1) % PRESET_AVATARS.length].url;
+		renderProfileUI();
+		saveProfileToStorage();
+	}
+
+	function addCurrentToTitleBoard(){
+		applyProfileInputs();
+		titleBoardEntries.unshift({
+			id: 't_' + Date.now(),
+			name: profileState.name, title: profileState.title, tier: profileState.tier,
+			webpFile: profileState.webpFile, nameBgFile: profileState.nameBgFile,
+			danhHieuWebpFile: profileState.danhHieuWebpFile
+		});
+		if (titleBoardEntries.length > 20) titleBoardEntries.pop();
+		renderTitleBoard();
+		saveProfileToStorage();
+	}
+
+	function applyBoardEntry(idx){
+		var item = titleBoardEntries[idx];
+		if (!item) return;
+		profileState.name = item.name;
+		profileState.title = item.title;
+		profileState.tier = TIER_META[item.tier] ? item.tier : 'VIP';
+		if (typeof item.webpFile === 'string') profileState.webpFile = item.webpFile;
+		if (typeof item.nameBgFile === 'string') profileState.nameBgFile = item.nameBgFile;
+		if (typeof item.danhHieuWebpFile === 'string') {
+			profileState.danhHieuWebpFile = item.danhHieuWebpFile;
+			profileState.danhHieuSlots[0] = item.danhHieuWebpFile;
+		}
+		renderProfileUI();
+		saveProfileToStorage();
+	}
+
+	function removeBoardEntry(idx){
+		if (titleBoardEntries.length <= 1) return;
+		titleBoardEntries.splice(idx, 1);
+		renderTitleBoard();
+		saveProfileToStorage();
+	}
+
+	function renderTitleBoard(){
+		var listEl = document.getElementById('titleBoardList');
+		if (!listEl) return;
+		var html = '';
+		for (var i = 0; i < titleBoardEntries.length; i++) {
+			var it = titleBoardEntries[i];
+			var isSel = (it.name === profileState.name && it.title === profileState.title && it.tier === profileState.tier);
+			html +=
+				'<div class="title-board-item' + (isSel ? ' selected' : '') + '">' +
+					'<div class="title-board-meta">' +
+						'<b>' + escapePlainText(it.name) + '</b> <span style="color:#fde68a;">[' + escapePlainText(it.tier) + ']</span><br>' +
+						'<span style="color:#cbd5e1;">Danh hiệu: ' + escapePlainText(it.title) + '</span><br>' +
+						'<span style="color:#fef08a;font-family:Consolas,monospace;font-size:11px;">DH .webp: ' + escapePlainText(it.danhHieuWebpFile || 'Chữ thường') + '</span>' +
+					'</div>' +
+					'<div class="title-board-actions">' +
+						'<button type="button" class="ctrl-mini-btn" onclick="applyBoardEntry(' + i + ')">Dùng</button>' +
+						'<button type="button" class="ctrl-mini-btn" onclick="removeBoardEntry(' + i + ')">Xóa</button>' +
+					'</div>' +
+				'</div>';
+		}
+		listEl.innerHTML = html;
+	}
+
+	function renderProfileUI(){
+		populateWebpSelect();
+		populateNameBgSelect();
+		populateDanhHieuWebpSelect();
+
+		var cardEl = document.getElementById('profileVipCard');
+		var bodyEl = document.getElementById('profileCardBody');
+		var foldBtn = document.getElementById('profileFoldBtn');
+		var stageEl = document.getElementById('avatarStageBox');
+		var imgEl = document.getElementById('avatarPreviewImg');
+		var webpImgEl = document.getElementById('avatarWebpOverlay');
+		var nameStageEl = document.getElementById('nameBgStageBox');
+		var dhImgEl = document.getElementById('danhHieuWebpImg');
+		var crownEl = document.getElementById('vipCrownTag');
+		var nameDispEl = document.getElementById('profileDisplayName');
+		var tierPillEl = document.getElementById('profileTierPill');
+		var titleBadgeEl = document.getElementById('profileTitleBadge');
+
+		var tMeta = TIER_META[profileState.tier] || TIER_META.VIP;
+		if (cardEl) cardEl.className = 'profile-vip-card tier-' + profileState.tier.toLowerCase();
+		if (bodyEl) bodyEl.className = profileState.collapsed ? 'profile-card-body collapsed' : 'profile-card-body';
+		if (foldBtn) foldBtn.textContent = profileState.collapsed ? 'Mở rộng' : 'Thu gọn';
+		if (stageEl) stageEl.className = 'avatar-stage ' + (profileState.frame || 'frame-default');
+		if (imgEl) imgEl.src = profileState.avatar || DEFAULT_AVATAR_SVG;
+		if (crownEl) crownEl.textContent = tMeta.crown;
+		if (nameDispEl) nameDispEl.textContent = profileState.name;
+		if (tierPillEl) tierPillEl.textContent = tMeta.label;
+		if (titleBadgeEl) titleBadgeEl.textContent = '✦ ' + profileState.title;
+
+		var cleanDhDir = String(profileState.danhHieuWebpDir || '').replace(/\/+$/, '');
+		function buildDhSrc(f){ return f ? (cleanDhDir ? (cleanDhDir + '/' + f) : f) : ''; }
+
+		// Render 4 danh hiệu hiện ngay trên VIP
+		var stripEl = document.getElementById('vipTopTitlesStrip');
+		if (stripEl) {
+			var slots = Array.isArray(profileState.danhHieuSlots) ? profileState.danhHieuSlots : ['','','',''];
+			var sHtml = '';
+			for (var s = 0; s < 4; s++) {
+				var f = slots[s] || '';
+				var src = buildDhSrc(f);
+				sHtml +=
+					'<div class="vip-top-title-slot">' +
+						(src ? '<img src="' + src + '" alt="" onload="this.classList.add(\'loaded\')" onerror="this.classList.remove(\'loaded\')" />' : '') +
+						'<span class="vip-top-title-label">' + (f ? f.replace(/\.webp$/i, '') : 'Danh hiệu ' + (s + 1)) + '</span>' +
+					'</div>';
+			}
+			stripEl.innerHTML = sHtml;
+		}
+
+		var cleanWebpDir = String(profileState.webpBaseDir || '').replace(/\/+$/, '');
+		var fullWebpSrc = profileState.webpFile ? (cleanWebpDir ? (cleanWebpDir + '/' + profileState.webpFile) : profileState.webpFile) : '';
+		if (webpImgEl) {
+			webpImgEl.classList.remove('loaded');
+			if (fullWebpSrc) {
+				webpImgEl.className = 'avatar-webp-overlay has-frame';
+				webpImgEl.onload = function(){ webpImgEl.classList.add('loaded'); };
+				webpImgEl.onerror = function(){ webpImgEl.classList.remove('loaded'); };
+				webpImgEl.src = fullWebpSrc;
+				if (webpImgEl.complete && webpImgEl.naturalWidth > 0) webpImgEl.classList.add('loaded');
+			} else {
+				webpImgEl.removeAttribute('src');
+				webpImgEl.className = 'avatar-webp-overlay';
+			}
+		}
+
+		var foundBg = findNameBgAsset(profileState.nameBgFile);
+		var customBgDir = String(profileState.nameBgDir || '').replace(/\/+$/, '');
+		var effectiveBgDir = customBgDir || (foundBg ? foundBg.dir.replace(/\/+$/, '') : '');
+		var fullBgSrc = profileState.nameBgFile ? (effectiveBgDir ? (effectiveBgDir + '/' + profileState.nameBgFile) : profileState.nameBgFile) : '';
+		if (nameStageEl) {
+			if (fullBgSrc) {
+				nameStageEl.style.backgroundImage = 'url("' + fullBgSrc + '")';
+				nameStageEl.className = 'name-bg-stage has-name-bg';
+			} else {
+				nameStageEl.style.backgroundImage = '';
+				nameStageEl.className = 'name-bg-stage';
+			}
+		}
+
+		var fullDhSrc = buildDhSrc(profileState.danhHieuWebpFile);
+		if (dhImgEl) {
+			dhImgEl.classList.remove('loaded');
+			if (fullDhSrc) {
+				dhImgEl.className = 'danh-hieu-webp-img visible';
+				dhImgEl.onload = function(){ dhImgEl.classList.add('loaded'); };
+				dhImgEl.onerror = function(){ dhImgEl.classList.remove('loaded'); };
+				dhImgEl.src = fullDhSrc;
+				if (dhImgEl.complete && dhImgEl.naturalWidth > 0) dhImgEl.classList.add('loaded');
+			} else {
+				dhImgEl.removeAttribute('src');
+				dhImgEl.className = 'danh-hieu-webp-img';
+			}
+		}
+
+		// Sync tabs bên trong
+		var tabNames = ['titles', 'frame', 'board'];
+		for (var t = 0; t < tabNames.length; t++) {
+			var tBtn = document.getElementById('tabBtn_' + tabNames[t]);
+			var tPanel = document.getElementById('tabPanel_' + tabNames[t]);
+			if (tBtn) tBtn.className = 'profile-tab-btn' + (profileState.activeTab === tabNames[t] ? ' active' : '');
+			if (tPanel) tPanel.className = 'profile-tab-panel' + (profileState.activeTab === tabNames[t] ? ' active' : '');
+		}
+
+		var tiers = ['VIP', 'SVIP', 'URSVIP', 'ULTRAVIP'];
+		for (var i = 0; i < tiers.length; i++) {
+			var b = document.getElementById('tierBtn_' + tiers[i]);
+			if (b) b.className = (profileState.tier === tiers[i]) ? 'tier-btn active' : 'tier-btn';
+		}
+
+		var nameInp = document.getElementById('profileNameInput');
+		var titleInp = document.getElementById('profileTitleInput');
+		var tierSel = document.getElementById('profileTierSelect');
+		var frameSel = document.getElementById('profileFrameSelect');
+		var webpSel = document.getElementById('profileWebpSelect');
+		var dirInp = document.getElementById('profileWebpDirInput');
+		var bgSel = document.getElementById('profileNameBgSelect');
+		var bgDirInp = document.getElementById('profileNameBgDirInput');
+		var dhSel = document.getElementById('profileDanhHieuWebpSelect');
+		var dhDirInp = document.getElementById('profileDanhHieuDirInput');
+		if (nameInp && document.activeElement !== nameInp) nameInp.value = profileState.name;
+		if (titleInp && document.activeElement !== titleInp) titleInp.value = profileState.title;
+		if (tierSel) tierSel.value = profileState.tier;
+		if (frameSel) frameSel.value = profileState.frame || 'frame-default';
+		if (webpSel) webpSel.value = profileState.webpFile || '';
+		if (dirInp && document.activeElement !== dirInp) dirInp.value = profileState.webpBaseDir || '';
+		if (bgSel) bgSel.value = profileState.nameBgFile || '';
+		if (bgDirInp && document.activeElement !== bgDirInp) bgDirInp.value = profileState.nameBgDir || '';
+		if (dhSel) dhSel.value = profileState.danhHieuWebpFile || '';
+		if (dhDirInp && document.activeElement !== dhDirInp) dhDirInp.value = profileState.danhHieuWebpDir || '';
+
+		renderTitleBoard();
+	}
+
+	function move() {
+		var lbNo = document.getElementById('lbNo');
+		if (!lbNo) return;
+		var vw = window.innerWidth || document.documentElement.clientWidth || 360;
+		var vh = window.innerHeight || document.documentElement.clientHeight || 640;
+		lbNo.style.position = 'fixed';
+		lbNo.style.left = Math.round(Math.random() * Math.max(20, vw - (lbNo.offsetWidth || 110) - 10)) + 'px';
+		lbNo.style.top = Math.round(Math.random() * Math.max(20, vh - (lbNo.offsetHeight || 38) - 10)) + 'px';
+	}
+	function dongy() { selectTextMode('love'); }
+</SCRIPT>
 </head>
 
-<body onload="initApp()">
+<body onLoad="javascript:teclear();">
 
 <div id="aura-bg"></div>
 <div id="aura-grid-3d"></div>
 
-<div id="profileVipCard" class="profile-vip-card">
+<div id="profileVipCard" class="profile-vip-card tier-ultravip">
 	<div class="profile-card-header">
 		<span>✦ HỒ SƠ VIP • KHUNG .WEBP, BG &amp; DANH HIỆU</span>
-		<div class="profile-header-actions">
-			<button type="button" class="menu-fold-btn" onclick="createGuestUser()">+ User Khách</button>
-			<button type="button" class="menu-fold-btn" id="profileFoldBtn" onclick="toggleProfileCollapse()">Mở rộng</button>
-		</div>
+		<button type="button" class="menu-fold-btn" id="profileFoldBtn" onclick="toggleProfileCardCollapse()">Thu gọn</button>
 	</div>
 
 	<div id="profileCardBody" class="profile-card-body">
-		<!-- Thanh chuyển User (VIP chính + các User Khách đã tạo) -->
-		<div id="userSwitchBar" class="user-switch-bar"></div>
-
-		<!-- 4 hạng VIP hiện đủ luôn -->
-		<div class="vip-all-four-bar">
-			<div id="fourTier_VIP" class="vip-four-badge tier-vip" onclick="setTier('VIP')">VIP</div>
-			<div id="fourTier_SVIP" class="vip-four-badge tier-svip" onclick="setTier('SVIP')">SVIP</div>
-			<div id="fourTier_URSVIP" class="vip-four-badge tier-ursvip" onclick="setTier('URSVIP')">URSVIP</div>
-			<div id="fourTier_ULTRAVIP" class="vip-four-badge tier-ultravip active" onclick="setTier('ULTRAVIP')">ULTRAVIP</div>
-		</div>
-
-		<!-- 4 danh hiệu .webp hiện ngay trên VIP -->
+		<!-- 4 danh hiệu hiện ngay trên VIP -->
 		<div id="vipTopTitlesStrip" class="vip-top-titles-strip"></div>
 
-		<!-- Khu Avatar + Tên + BG -->
 		<div class="profile-top-row">
 			<div id="avatarStageBox" class="avatar-stage frame-royal">
 				<span id="vipCrownTag" class="vip-crown-tag">♛ ULTRAVIP</span>
@@ -482,383 +1671,218 @@ button, input, textarea, select, a, div, span, td, p, h1, h2, h3 {
 						<span id="profileDisplayName" class="profile-display-name">Ngọc Ly</span>
 						<span id="profileTierPill" class="profile-tier-pill">ULTRAVIP</span>
 					</div>
-					<span id="profileTitleBadge" class="profile-title-badge">✦ Đạo Lữ Chí Tôn</span>
+					<div class="danh-hieu-display-row">
+						<img id="danhHieuWebpImg" class="danh-hieu-webp-img" alt="" />
+						<span id="profileTitleBadge" class="profile-title-badge">✦ Đạo Lữ Chí Tôn</span>
+					</div>
 				</div>
 			</div>
 		</div>
 
-		<!-- Các tab mở như menu -->
+		<div class="tier-switcher-row">
+			<button type="button" id="tierBtn_VIP" class="tier-btn" onclick="setVipTier('VIP')">VIP</button>
+			<button type="button" id="tierBtn_SVIP" class="tier-btn" onclick="setVipTier('SVIP')">SVIP</button>
+			<button type="button" id="tierBtn_URSVIP" class="tier-btn" onclick="setVipTier('URSVIP')">URSVIP</button>
+			<button type="button" id="tierBtn_ULTRAVIP" class="tier-btn active" onclick="setVipTier('ULTRAVIP')">ULTRAVIP</button>
+		</div>
+
+		<!-- Tab chọn đưa vào trong -->
 		<div class="profile-tabs-row">
-			<button type="button" class="profile-tab-btn active" id="tabBtn_titles" onclick="switchProfileTab('titles')">4 Danh hiệu</button>
-			<button type="button" class="profile-tab-btn" id="tabBtn_frame" onclick="switchProfileTab('frame')">Khung &amp; BG</button>
-			<button type="button" class="profile-tab-btn" id="tabBtn_user" onclick="switchProfileTab('user')">User &amp; Khách</button>
+			<button type="button" id="tabBtn_titles" class="profile-tab-btn active" onclick="switchProfileTab('titles')">4 Danh hiệu</button>
+			<button type="button" id="tabBtn_frame" class="profile-tab-btn" onclick="switchProfileTab('frame')">Khung &amp; BG</button>
+			<button type="button" id="tabBtn_board" class="profile-tab-btn" onclick="switchProfileTab('board')">Tên &amp; Bảng</button>
 		</div>
 
-		<!-- Tab 1: Chọn 4 danh hiệu .webp -->
 		<div id="tabPanel_titles" class="profile-tab-panel active">
-			<label class="ctrl-label">Danh hiệu 1 (hiện trên VIP)</label>
-			<select id="dhSlot0" class="ctrl-select" onchange="setTitleSlot(0, this.value)"></select>
-			<label class="ctrl-label">Danh hiệu 2 (hiện trên VIP)</label>
-			<select id="dhSlot1" class="ctrl-select" onchange="setTitleSlot(1, this.value)"></select>
-			<label class="ctrl-label">Danh hiệu 3 (hiện trên VIP)</label>
-			<select id="dhSlot2" class="ctrl-select" onchange="setTitleSlot(2, this.value)"></select>
-			<label class="ctrl-label">Danh hiệu 4 (hiện trên VIP)</label>
-			<select id="dhSlot3" class="ctrl-select" onchange="setTitleSlot(3, this.value)"></select>
+			<div class="avatar-controls-grid">
+				<div class="ctrl-box">
+					<label class="ctrl-label">Danh hiệu 1 (hiện trên VIP)</label>
+					<select id="dhSlotSelect0" class="ctrl-select" onchange="setDanhHieuSlot(0, this.value)"></select>
+					<label class="ctrl-label">Danh hiệu 2 (hiện trên VIP)</label>
+					<select id="dhSlotSelect1" class="ctrl-select" onchange="setDanhHieuSlot(1, this.value)"></select>
+				</div>
+				<div class="ctrl-box">
+					<label class="ctrl-label">Danh hiệu 3 (hiện trên VIP)</label>
+					<select id="dhSlotSelect2" class="ctrl-select" onchange="setDanhHieuSlot(2, this.value)"></select>
+					<label class="ctrl-label">Danh hiệu 4 (hiện trên VIP)</label>
+					<select id="dhSlotSelect3" class="ctrl-select" onchange="setDanhHieuSlot(3, this.value)"></select>
+					<input type="text" id="profileDanhHieuDirInput" class="ctrl-input" placeholder="Thư mục danh hiệu (để trống = gốc repo)..." onchange="applyProfileInputs()" />
+				</div>
+			</div>
 		</div>
 
-		<!-- Tab 2: Khung .webp & BG tên -->
 		<div id="tabPanel_frame" class="profile-tab-panel">
-			<label class="ctrl-label">Khung Avatar (.webp)</label>
-			<select id="webpFrameSelect" class="ctrl-select" onchange="setFrameWebp(this.value)"></select>
-			<label class="ctrl-label">Background tên (.gif / .webp)</label>
-			<select id="nameBgSelect" class="ctrl-select" onchange="setNameBg(this.value)"></select>
-			<label class="ctrl-label">Thư mục gốc (để trống = gốc repo)</label>
-			<input type="text" id="baseDirInput" class="ctrl-input" placeholder="Ví dụ: assets hoặc để trống" onchange="setBaseDir(this.value)" />
+			<div class="avatar-controls-grid">
+				<div class="ctrl-box">
+					<label class="ctrl-label" for="profileWebpSelect">Khung Avatar (.webp repo)</label>
+					<select id="profileWebpSelect" class="ctrl-select" onchange="setWebpFrame(this.value)"></select>
+					<input type="text" id="profileWebpDirInput" class="ctrl-input" placeholder="Thư mục khung..." onchange="applyProfileInputs()" />
+					<select id="profileFrameSelect" class="ctrl-select" onchange="setAvatarFrame(this.value)">
+						<option value="frame-default">Viền Aura Tròn</option>
+						<option value="frame-ring3d">Viền Nhẫn 3D</option>
+						<option value="frame-square">Viền Bo Góc 3D</option>
+						<option value="frame-royal" selected>Viền Hoàng Kim</option>
+					</select>
+				</div>
+				<div class="ctrl-box">
+					<label class="ctrl-label" for="profileNameBgSelect">Background tên chọn</label>
+					<select id="profileNameBgSelect" class="ctrl-select" onchange="setNameBgAsset(this.value)"></select>
+					<input type="text" id="profileNameBgDirInput" class="ctrl-input" placeholder="Thư mục BG tên..." onchange="applyProfileInputs()" />
+					<button type="button" class="ctrl-mini-btn" onclick="setNameBgAsset('')">Tắt BG tên</button>
+				</div>
+			</div>
 		</div>
 
-		<!-- Tab 3: Sửa tên / Tạo User Khách -->
-		<div id="tabPanel_user" class="profile-tab-panel">
-			<label class="ctrl-label">Tên hiển thị của user hiện tại</label>
-			<input type="text" id="userNameInput" class="ctrl-input" placeholder="Nhập tên..." onchange="updateCurrentUserMeta()" />
-			<label class="ctrl-label">Chữ danh hiệu phụ</label>
-			<input type="text" id="userTitleInput" class="ctrl-input" placeholder="Nhập danh hiệu..." onchange="updateCurrentUserMeta()" />
-			<button type="button" class="ctrl-mini-btn" onclick="createGuestUser()">+ Tạo User Khách mới</button>
-			<button type="button" class="ctrl-mini-btn" onclick="deleteCurrentGuestUser()">Xóa Khách đang chọn</button>
+		<div id="tabPanel_board" class="profile-tab-panel">
+			<div class="avatar-controls-grid">
+				<div class="ctrl-box">
+					<label class="ctrl-label" for="profileNameInput">Tên &amp; Chữ danh hiệu</label>
+					<input type="text" id="profileNameInput" class="ctrl-input" onchange="applyProfileInputs()" />
+					<input type="text" id="profileTitleInput" class="ctrl-input" onchange="applyProfileInputs()" />
+					<button type="button" class="ctrl-mini-btn" onclick="applyProfileInputs()">Cập nhật</button>
+					<button type="button" class="ctrl-mini-btn" onclick="addCurrentToTitleBoard()">Lưu vào bảng</button>
+				</div>
+				<div class="ctrl-box">
+					<label class="ctrl-label" for="profileAvatarFile">Đổi ảnh &amp; Hạng</label>
+					<input type="file" id="profileAvatarFile" accept="image/*" class="ctrl-input" onchange="handleAvatarFileUpload(this)" />
+					<input type="text" id="profileAvatarUrlInput" class="ctrl-input" placeholder="Hoặc dán link ảnh..." onchange="applyProfileInputs()" />
+					<select id="profileTierSelect" class="ctrl-select" onchange="setVipTier(this.value)">
+						<option value="VIP">Hạng VIP</option>
+						<option value="SVIP">Hạng SVIP</option>
+						<option value="URSVIP">Hạng URSVIP</option>
+						<option value="ULTRAVIP" selected>Hạng ULTRAVIP</option>
+					</select>
+					<button type="button" class="ctrl-mini-btn" onclick="cyclePresetAvatar()">Ảnh mẫu</button>
+				</div>
+			</div>
+			<div class="title-board-box">
+				<div class="title-board-header">
+					<span>Bảng tên và danh hiệu</span>
+					<button type="button" class="ctrl-mini-btn" onclick="addCurrentToTitleBoard()">+ Thêm mục</button>
+				</div>
+				<div id="titleBoardList" class="title-board-list"></div>
+			</div>
 		</div>
 	</div>
 </div>
 
-<table id="content" width="100%" cellpadding="14">
-<tr><td>
-	<div class="typewriter-frame" id="ttecleado">Anh yêu em... nhiều lắm...</div>
-</td></tr>
-</table>
+<div class="mobile-question-box">
+	<h1>Em Có Yêu Anh Không ?</h1>
+	<h2 class="aura-unified-heading">Chữ có sẵn đồng nhất màu aura • Hạt lấp lánh zoom to hơn</h2>
+	<div class="mobile-btn-group">
+		<div id="lbYesBtnWrap"><INPUT class="aura-btn" onclick=dongy() type=button value="Yes :X "></div>
+		<div id="lbNo"><INPUT class="aura-btn" ontouchstart=move() onmousemove=move() type=button value="Hix, còn lâu "></div>
+	</div>
+</div>
 
-<div id="single-menu-btn" onclick="toggleSingleMenu()">☰ Menu</div>
+<div id="single-menu-btn">☰ Menu</div>
 <div id="single-menu-panel">
-	<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-		<b>✦ MENU NHANH</b>
-		<button type="button" class="menu-fold-btn" onclick="toggleSingleMenu(false)">×</button>
+	<div class="drag-menu-header" id="singleMenuHeader">
+		<span>✦ MENU XUYÊN THẤU</span>
+		<div class="drag-menu-controls">
+			<button type="button" class="menu-fold-btn" id="menuFoldBtn" onclick="toggleMenuCollapse()">Thu gọn</button>
+			<button type="button" class="menu-close-btn" onclick="toggleSingleMenu(false)">×</button>
+		</div>
 	</div>
-	<button type="button" class="ctrl-mini-btn" onclick="toggleProfileCollapse(false)">Mở đủ hồ sơ VIP</button>
-	<button type="button" class="ctrl-mini-btn" onclick="createGuestUser()">+ Tạo User Khách</button>
-	<button type="button" class="ctrl-mini-btn" onclick="switchUser('vip_main')">Về User VIP chính</button>
+	<div class="drag-menu-body" id="singleMenuBody">
+		<div class="menu-mode-row">
+			<button type="button" class="menu-mode-btn active" id="modePresetBtn" onclick="selectTextMode('preset')">Có sẵn</button>
+			<button type="button" class="menu-mode-btn" id="modeCustomBtn" onclick="selectTextMode('custom')">Tự nhập</button>
+			<button type="button" class="menu-mode-btn" id="modeGenBtn" onclick="selectTextMode('gen')">Tự sinh</button>
+			<button type="button" class="menu-mode-btn" id="modePoemBtn" onclick="selectTextMode('poem')">Thơ hài</button>
+			<button type="button" class="menu-mode-btn" id="modeLoveBtn" onclick="selectTextMode('love')">Lời yêu</button>
+			<button type="button" class="menu-mode-btn" id="modeNameBtn" onclick="selectTextMode('name')">Tạo tên</button>
+		</div>
+		<div id="customEditorWrap" class="menu-custom-box" style="display:none;">
+			<textarea id="customTypeText" class="menu-custom-textarea" placeholder="Nhập lời nhắn tự ghi theo ý bạn..."></textarea>
+			<div class="menu-action-row" style="margin-top:6px;"><button type="button" class="menu-small-btn" onclick="applyCustomText()">Áp dụng &amp; ghi</button></div>
+		</div>
+		<div id="genControlsWrap" class="menu-custom-box" style="display:none;"><button type="button" class="menu-small-btn" onclick="generateRandomThinh()">Sinh câu mới (100 câu)</button></div>
+		<div id="poemControlsWrap" class="menu-custom-box" style="display:none;"><button type="button" class="menu-small-btn" onclick="generateRandomFunnyPoem()">Sinh thơ mới (100 bài thơ)</button></div>
+		<div id="loveControlsWrap" class="menu-custom-box" style="display:none;"><button type="button" class="menu-small-btn" onclick="generateRandomLove100()">Sinh lời yêu mới (100 câu)</button></div>
+		<div id="nameControlsWrap" class="menu-custom-box" style="display:none;">
+			<input type="text" id="genNameInput" class="menu-input-field" placeholder="Nhập tên (vd: Ngọc Ly)..." />
+			<input type="text" id="genContentInput" class="menu-input-field" placeholder="Nhập nội dung / danh hiệu..." />
+			<div class="menu-action-row">
+				<button type="button" class="menu-small-btn" onclick="generateStyledName(false)">Tạo tên</button>
+				<button type="button" class="menu-small-btn" onclick="generateStyledName(true)">Đổi mẫu (5 mẫu)</button>
+				<button type="button" class="menu-small-btn" onclick="generateStyledName(false, 4)">Ghép 🇦🇧🇨</button>
+				<button type="button" class="menu-small-btn" onclick="toggleGif112Highlight()">111 &amp; 112.gif</button>
+				<button type="button" class="menu-small-btn" onclick="copyGeneratedNameCode(this)">Copy mã tên</button>
+			</div>
+			<div class="name-code-box" id="generatedNameCodeOut">[b][c][ff9000]▁[ffffff]▁[808080]⌇ [FF6600]Nội dung [C][B][FFD319]Ⓥ[EE82EE]Tên của bạn</div>
+			<div class="name-preview-box" id="generatedNamePreviewOut">▁▁⌇ Nội dung ⓋTên của bạn</div>
+		</div>
+		<div class="menu-hint-text" id="menuModeHint">Khung avatar VIP/SVIP/URSVIP/ULTRAVIP + Danh sách .webp + BG tên + Danh hiệu .webp đã sẵn sàng.</div>
+	</div>
 </div>
 
-<script type="text/javascript">
-var WEBP_FRAMES = [
-	'khung-phuc-loi-mua-19.webp','khung-phuc-loi-mua-20.webp','khung-phuc-loi-mua-21.webp',
-	'khung-svip-389.webp','khung-svip-390.webp','khung-svip-391.webp','khung-svip-392.webp',
-	'khung-svip-393.webp','khung-svip-394.webp','khung-svip-395.webp','khung-svip-396.webp',
-	'khung-svip-397.webp','khung-svip-398.webp','khung-svip-399.webp','khung-svip-435.webp',
-	'khung-svip-436.webp','khung-svip-437.webp','khung-svip-438.webp',
-	'khung-top-1-truyen-thua-2026-v2.webp',
-	'khung-vip-252.webp','khung-vip-274-1.webp','khung-vip-294.webp','khung-vip-296.webp',
-	'khung-vip-303.webp','khung-vip-313-v2.webp','khung-vip-314-v2.webp','khung-vip-326.webp',
-	'khung-vip-334.webp','khung-vip-341.webp','khung-vip-343.webp','khung-vip-369.webp',
-	'khung-vip-370-v2.webp','khung-vip-373.webp','khung-vip-387.webp','khung-vip-388.webp'
-];
-
-var NAME_BGS = [
-	'112.gif','111.gif','chan-than.gif','chan-tien-pntt.gif','chan_nhat-fl.gif',
-	'dai_thua.gif','dau-de-sp.gif','dau_thanh_2024.gif','dau_ton-fl.gif','dau_tong.gif',
-	'do_kiep_ky_2024.gif','hon_dau_la_052024.gif','hon_de_v2.gif','hon_thanh_v2.gif',
-	'hop_the.gif','phong-hao-dau-la.gif','than_hoa.gif','thanh_te_27.gif',
-	'thien-than.gif','tinh-niet-fx.gif','vu_tru_chi_chu_2024.gif','vu_tru_ton_gia.gif','1.webp'
-];
-
-var DANH_HIEU_FILES = [
-	'that-tinh-bac-dau.webp','bach-chien-vo-song.webp','giau-nut-vach.webp','co-chut-danh-tieng.webp',
-	'ba-ba-cau.webp','bach-trach-1.webp','can-khon-kim-chu.webp','dap-thien-van-dao-30268.webp',
-	'dinh-cap-dai-tong.webp','hu-dao.webp','hu-khong-chan-than.webp','khuy-niet-1.webp',
-	'kim-tien-fix.webp','kim-van-toa-dinh.webp','mau-tong-top-1.webp','mi-nguyet-yeu-ho.webp',
-	'nha-co-mo.webp','than-quan.webp','thich-thi-nap.webp','thien-chi-ton.webp',
-	'thien-menh-ky-tai.webp','toai-niet.webp','van_dinh.webp','vip-60th.webp'
-];
-
-var DEFAULT_AVATAR = 'data:image/svg+xml;utf8,' + encodeURIComponent(
-	'<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">' +
-	'<rect width="160" height="160" fill="#130d29"/>' +
-	'<circle cx="80" cy="60" r="28" fill="#00f5d4" opacity="0.85"/>' +
-	'<path d="M30 142 C34 108, 126 108, 130 142" fill="#ff2a85" opacity="0.85"/>' +
-	'<text x="80" y="152" text-anchor="middle" fill="#fff" font-family="Arial" font-size="13" font-weight="bold">AURA VIP</text></svg>'
-);
-
-var appState = {
-	collapsed: false,
-	activeTab: 'titles',
-	activeUserId: 'vip_main',
-	baseDir: '',
-	users: {
-		vip_main: {
-			id: 'vip_main',
-			role: 'VIP',
-			name: 'Ngọc Ly',
-			title: 'Đạo Lữ Chí Tôn',
-			tier: 'ULTRAVIP',
-			webpFile: 'khung-vip-388.webp',
-			nameBg: '112.gif',
-			titleSlots: [
-				'that-tinh-bac-dau.webp',
-				'bach-chien-vo-song.webp',
-				'giau-nut-vach.webp',
-				'co-chut-danh-tieng.webp'
-			]
-		}
+<table id="content" width="100%" cellpadding="14" height="auto">
+<tr>
+<td valign="middle" style="color:#FF0000;font-weight:bold;">
+<div class="typewriter-frame">
+	<div class="typewriter-frame-header">
+		<span class="typewriter-badge"><span class="typewriter-dot"></span><span>AURA 3D • LỜI NHẮN TỰ GHI</span></span>
+		<div class="typewriter-tools"><button type="button" class="typewriter-copy-btn" id="mainCopyBtn" onclick="copyCurrentTypedText(this)">Copy chữ</button></div>
+	</div>
+	<div class="typewriter-frame-body" id="typewriterScrollBox">
+		<DIV class="layermensaje aura-typing" id="ttecleado"></DIV>
+		<div class="typewriter-history-box">
+			<div class="typewriter-history-title">Lịch sử đã ghi</div>
+			<div id="typedHistoryList"></div>
+		</div>
+		<SCRIPT language="javascript" type="text/javascript">
+presetMensaje = '<span class="preset-unified-text"><font size="3" face="Courier New">&nbsp;&nbsp;&nbsp;  Anh yêu  em... nhiều lắm ...<br></font><br><font size="3">Vì trái tim anh đã thuộc về em... dẫu không thể nói hết được, nhưng<br> anh vẫn muốn làm tặng em trang web này!</font></span>';
+mensaje = presetMensaje;
+line = 0; cursor = '_'; rafId = null; lastTick = 0; accChars = 0; typeCharsPerSec = 55; typedHistory = [];
+function escapePlainText(str){ return String(str||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\r?\n/g,'<br>'); }
+function countVisibleChars(htmlStr){ var t=document.createElement('div'); t.innerHTML=String(htmlStr||''); return (t.textContent||t.innerText||'').length; }
+function sliceHtmlByVisibleChars(htmlStr, maxVisible){
+	var c=document.createElement('div'); c.innerHTML=String(htmlStr||''); var rem=Math.max(0,Number(maxVisible)||0);
+	function walk(n){ if(n.nodeType===3){ var v=n.nodeValue||''; if(rem<=0)n.nodeValue=''; else if(v.length>rem){n.nodeValue=v.slice(0,rem);rem=0;} else rem-=v.length; } else if(n.nodeType===1){ for(var i=0;i<n.childNodes.length;i++) walk(n.childNodes[i]); } }
+	for(var i=0;i<c.childNodes.length;i++) walk(c.childNodes[i]); return c.innerHTML;
+}
+function runTypeFrame(now){
+	var target=document.getElementById('ttecleado'); if(!target) return;
+	var total=countVisibleChars(mensaje); if(!lastTick) lastTick=now;
+	accChars += Math.min(0.1,(now-lastTick)/1000)*typeCharsPerSec; lastTick=now;
+	var step=Math.floor(accChars);
+	if(step>0){ accChars-=step; line=Math.min(total,line+step); target.innerHTML=sliceHtmlByVisibleChars(mensaje,line)+(line>=total?'':cursor); }
+	if(line<total) rafId=window.requestAnimationFrame(runTypeFrame); else rafId=null;
+}
+function teclear(){ loadProfileFromStorage(); renderProfileUI(); if(rafId)window.cancelAnimationFrame(rafId); lastTick=0; accChars=0; rafId=window.requestAnimationFrame(runTypeFrame); }
+function startCustomTypewriter(newHtml, label){ mensaje=newHtml; line=0; typedHistory.unshift(label||''); renderTypedHistory(); teclear(); }
+function renderTypedHistory(){ var b=document.getElementById('typedHistoryList'); if(!b)return; b.innerHTML=typedHistory.slice(0,10).map(function(x){return '<div class="history-item"><div class="history-item-text">'+escapePlainText(x)+'</div></div>';}).join(''); }
+function copyCurrentTypedText(btn){ var t=document.getElementById('ttecleado'); if(navigator.clipboard&&t) navigator.clipboard.writeText(t.innerText||''); if(btn){btn.textContent='Đã copy';setTimeout(function(){btn.textContent='Copy chữ';},1200);} }
+function toggleSingleMenu(f){ var p=document.getElementById('single-menu-panel'); if(!p)return; p.style.display=((typeof f==='boolean')?f:(p.style.display!=='block'))?'block':'none'; }
+function toggleMenuCollapse(){ var b=document.getElementById('singleMenuBody'); if(b) b.className=(b.className.indexOf('collapsed')!==-1)?'drag-menu-body':'drag-menu-body collapsed'; }
+function selectTextMode(m){
+	['preset','custom','gen','poem','love','name'].forEach(function(k){
+		var btn=document.getElementById('mode'+k.charAt(0).toUpperCase()+k.slice(1)+'Btn'); if(btn) btn.className='menu-mode-btn'+(m===k?' active':'');
+		var box=document.getElementById(k+'EditorWrap')||document.getElementById(k+'ControlsWrap'); if(box) box.style.display=(m===k)?'block':'none';
+	});
+	if(m==='preset') startCustomTypewriter(presetMensaje,'Mẫu có sẵn');
+	if(m==='gen') startCustomTypewriter('<b>[ THẢ THÍNH ]</b><br>Gặp em xong linh lực dâng trào!','Thả thính');
+	if(m==='poem') startCustomTypewriter('<b>[ THƠ HÀI ]</b><br>Trăm năm bia đá cũng mòn,<br>Gặp em một cái linh hồn bay luôn!','Thơ hài');
+	if(m==='love') startCustomTypewriter('<b>[ LỜI YÊU ]</b><br>Thương em nhiều tới mức thấy em dỗi cũng thấy dễ thương!','Lời yêu');
+}
+function applyCustomText(){ var ta=document.getElementById('customTypeText'); if(ta&&ta.value.trim()) startCustomTypewriter(escapePlainText(ta.value.trim()),ta.value.trim()); }
+(function(){
+	var btn=document.getElementById('single-menu-btn'), panel=document.getElementById('single-menu-panel'), hdr=document.getElementById('singleMenuHeader');
+	if(btn) btn.onclick=function(){ toggleSingleMenu(); };
+	function drag(h,t){
+		if(!h||!t)return; var d=false,sx=0,sy=0,ol=0,ot=0;
+		h.addEventListener('mousedown',function(e){if(e.target.tagName==='BUTTON')return;var r=t.getBoundingClientRect();d=true;sx=e.clientX;sy=e.clientY;ol=r.left;ot=r.top;t.style.right='auto';t.style.bottom='auto';});
+		window.addEventListener('mousemove',function(e){if(!d)return;t.style.left=Math.max(6,ol+e.clientX-sx)+'px';t.style.top=Math.max(6,ot+e.clientY-sy)+'px';});
+		window.addEventListener('mouseup',function(){d=false;});
 	}
-};
-
-function saveState(){
-	try { localStorage.setItem('aura_vip_guest_v1', JSON.stringify(appState)); } catch(e){}
-}
-function loadState(){
-	try {
-		var raw = localStorage.getItem('aura_vip_guest_v1');
-		if (!raw) return;
-		var p = JSON.parse(raw);
-		if (p && p.users && p.users.vip_main) appState = p;
-	} catch(e){}
-}
-function getCurrentUser(){
-	return appState.users[appState.activeUserId] || appState.users.vip_main;
-}
-function assetUrl(file){
-	if (!file) return '';
-	var dir = String(appState.baseDir || '').replace(/\/+$/, '');
-	return dir ? (dir + '/' + file) : file;
-}
-
-function initApp(){
-	loadState();
-	populateSelects();
-	renderAll();
-}
-
-function populateSelects(){
-	var dhOpts = '<option value="">-- Trống --</option>';
-	for (var i = 0; i < DANH_HIEU_FILES.length; i++) {
-		dhOpts += '<option value="' + DANH_HIEU_FILES[i] + '">' + DANH_HIEU_FILES[i] + '</option>';
-	}
-	for (var s = 0; s < 4; s++) {
-		var sel = document.getElementById('dhSlot' + s);
-		if (sel) sel.innerHTML = dhOpts;
-	}
-
-	var frameSel = document.getElementById('webpFrameSelect');
-	if (frameSel) {
-		var fHtml = '<option value="">-- Không khung .webp --</option>';
-		for (var j = 0; j < WEBP_FRAMES.length; j++) fHtml += '<option value="' + WEBP_FRAMES[j] + '">' + WEBP_FRAMES[j] + '</option>';
-		frameSel.innerHTML = fHtml;
-	}
-
-	var bgSel = document.getElementById('nameBgSelect');
-	if (bgSel) {
-		var bHtml = '<option value="">-- Không BG --</option>';
-		for (var k = 0; k < NAME_BGS.length; k++) bHtml += '<option value="' + NAME_BGS[k] + '">' + NAME_BGS[k] + '</option>';
-		bgSel.innerHTML = bHtml;
-	}
-}
-
-function toggleProfileCollapse(forceOpen){
-	if (typeof forceOpen === 'boolean') appState.collapsed = !forceOpen;
-	else appState.collapsed = !appState.collapsed;
-	saveState();
-	renderAll();
-}
-
-function switchProfileTab(tab){
-	appState.activeTab = tab;
-	saveState();
-	renderAll();
-}
-
-function setTier(tier){
-	var u = getCurrentUser();
-	u.tier = tier;
-	saveState();
-	renderAll();
-}
-
-function setTitleSlot(idx, file){
-	var u = getCurrentUser();
-	if (!Array.isArray(u.titleSlots)) u.titleSlots = ['','','',''];
-	u.titleSlots[idx] = file || '';
-	saveState();
-	renderAll();
-}
-
-function setFrameWebp(file){
-	getCurrentUser().webpFile = file || '';
-	saveState();
-	renderAll();
-}
-
-function setNameBg(file){
-	getCurrentUser().nameBg = file || '';
-	saveState();
-	renderAll();
-}
-
-function setBaseDir(val){
-	appState.baseDir = String(val || '').trim();
-	saveState();
-	renderAll();
-}
-
-function updateCurrentUserMeta(){
-	var u = getCurrentUser();
-	var nEl = document.getElementById('userNameInput');
-	var tEl = document.getElementById('userTitleInput');
-	if (nEl && nEl.value.trim()) u.name = nEl.value.trim();
-	if (tEl) u.title = tEl.value.trim() || 'Khách';
-	saveState();
-	renderAll();
-}
-
-function createGuestUser(){
-	var idx = Object.keys(appState.users).length;
-	var id = 'guest_' + Date.now();
-	appState.users[id] = {
-		id: id,
-		role: 'KHÁCH',
-		name: 'Khách ' + idx,
-		title: 'Lữ Khách',
-		tier: 'VIP',
-		webpFile: 'khung-vip-303.webp',
-		nameBg: 'dai_thua.gif',
-		titleSlots: ['co-chut-danh-tieng.webp', '', '', '']
-	};
-	appState.activeUserId = id;
-	appState.collapsed = false;
-	saveState();
-	renderAll();
-}
-
-function switchUser(id){
-	if (!appState.users[id]) return;
-	appState.activeUserId = id;
-	saveState();
-	renderAll();
-}
-
-function deleteCurrentGuestUser(){
-	if (appState.activeUserId === 'vip_main') return;
-	delete appState.users[appState.activeUserId];
-	appState.activeUserId = 'vip_main';
-	saveState();
-	renderAll();
-}
-
-function toggleSingleMenu(forceState){
-	var p = document.getElementById('single-menu-panel');
-	if (!p) return;
-	var open = (typeof forceState === 'boolean') ? forceState : (p.style.display !== 'block');
-	p.style.display = open ? 'block' : 'none';
-}
-
-function renderAll(){
-	var u = getCurrentUser();
-	var body = document.getElementById('profileCardBody');
-	var foldBtn = document.getElementById('profileFoldBtn');
-	if (body) body.className = appState.collapsed ? 'profile-card-body collapsed' : 'profile-card-body';
-	if (foldBtn) foldBtn.textContent = appState.collapsed ? 'Mở rộng' : 'Thu gọn';
-
-	// Thanh user + khách
-	var switchBar = document.getElementById('userSwitchBar');
-	if (switchBar) {
-		var html = '';
-		var keys = Object.keys(appState.users);
-		for (var i = 0; i < keys.length; i++) {
-			var usr = appState.users[keys[i]];
-			var active = (usr.id === appState.activeUserId) ? ' active' : '';
-			html += '<button type="button" class="user-chip-btn' + active + '" onclick="switchUser(\'' + usr.id + '\')">' + usr.name + ' (' + usr.role + ')</button>';
-		}
-		switchBar.innerHTML = html;
-	}
-
-	// 4 hạng VIP luôn hiện đủ
-	var tiers = ['VIP','SVIP','URSVIP','ULTRAVIP'];
-	for (var t = 0; t < tiers.length; t++) {
-		var el = document.getElementById('fourTier_' + tiers[t]);
-		if (el) {
-			var isAct = (u.tier === tiers[t]) ? ' active' : '';
-			el.className = 'vip-four-badge tier-' + tiers[t].toLowerCase() + isAct;
-		}
-	}
-
-	// 4 danh hiệu .webp hiện ngay trên VIP
-	var strip = document.getElementById('vipTopTitlesStrip');
-	if (strip) {
-		var slots = Array.isArray(u.titleSlots) ? u.titleSlots : ['','','',''];
-		var sHtml = '';
-		for (var s = 0; s < 4; s++) {
-			var f = slots[s] || '';
-			var src = assetUrl(f);
-			sHtml +=
-				'<div class="vip-top-title-slot">' +
-					(src ? '<img src="' + src + '" alt="" onload="this.classList.add(\'loaded\')" onerror="this.classList.remove(\'loaded\')" />' : '') +
-					'<span class="vip-top-title-label">' + (f ? f.replace(/\.webp$/i, '') : 'Danh hiệu ' + (s + 1)) + '</span>' +
-				'</div>';
-		}
-		strip.innerHTML = sHtml;
-	}
-
-	// Avatar + Khung .webp (ẩn hẳn nếu lỗi)
-	var avImg = document.getElementById('avatarPreviewImg');
-	if (avImg) avImg.src = DEFAULT_AVATAR;
-	var ovImg = document.getElementById('avatarWebpOverlay');
-	if (ovImg) {
-		ovImg.classList.remove('loaded');
-		var fUrl = assetUrl(u.webpFile);
-		if (fUrl) {
-			ovImg.className = 'avatar-webp-overlay has-frame';
-			ovImg.onload = function(){ ovImg.classList.add('loaded'); };
-			ovImg.onerror = function(){ ovImg.classList.remove('loaded'); };
-			ovImg.src = fUrl;
-		} else {
-			ovImg.removeAttribute('src');
-			ovImg.className = 'avatar-webp-overlay';
-		}
-	}
-
-	// Tên + BG
-	var bgStage = document.getElementById('nameBgStageBox');
-	if (bgStage) {
-		var bgUrl = assetUrl(u.nameBg);
-		bgStage.style.backgroundImage = bgUrl ? ('url("' + bgUrl + '")') : '';
-	}
-	var nameEl = document.getElementById('profileDisplayName');
-	var pillEl = document.getElementById('profileTierPill');
-	var crownEl = document.getElementById('vipCrownTag');
-	var titleEl = document.getElementById('profileTitleBadge');
-	if (nameEl) nameEl.textContent = u.name;
-	if (pillEl) pillEl.textContent = u.tier;
-	if (crownEl) crownEl.textContent = '♛ ' + u.tier;
-	if (titleEl) titleEl.textContent = '✦ ' + u.title;
-
-	// Sync inputs & tabs
-	var tabs = ['titles','frame','user'];
-	for (var k = 0; k < tabs.length; k++) {
-		var tb = document.getElementById('tabBtn_' + tabs[k]);
-		var tp = document.getElementById('tabPanel_' + tabs[k]);
-		if (tb) tb.className = 'profile-tab-btn' + (appState.activeTab === tabs[k] ? ' active' : '');
-		if (tp) tp.className = 'profile-tab-panel' + (appState.activeTab === tabs[k] ? ' active' : '');
-	}
-	for (var i2 = 0; i2 < 4; i2++) {
-		var sEl = document.getElementById('dhSlot' + i2);
-		if (sEl) sEl.value = (u.titleSlots && u.titleSlots[i2]) || '';
-	}
-	var wfEl = document.getElementById('webpFrameSelect');
-	var nbEl = document.getElementById('nameBgSelect');
-	var bdEl = document.getElementById('baseDirInput');
-	var unEl = document.getElementById('userNameInput');
-	var utEl = document.getElementById('userTitleInput');
-	if (wfEl) wfEl.value = u.webpFile || '';
-	if (nbEl) nbEl.value = u.nameBg || '';
-	if (bdEl && document.activeElement !== bdEl) bdEl.value = appState.baseDir || '';
-	if (unEl && document.activeElement !== unEl) unEl.value = u.name || '';
-	if (utEl && document.activeElement !== utEl) utEl.value = u.title || '';
-}
-</script>
+	drag(hdr,panel);
+})();
+		</SCRIPT>
+	</div>
+</div>
+</td>
+</tr>
+</table>
 </body>
 </html>
