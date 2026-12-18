@@ -363,22 +363,22 @@ table-layout: fixed;
     overflow-wrap: anywhere;
 }
 
-/* ========== 4 DANH HIỆU XẾP LÊN NHAU = 5 TẦNG (Y CHANG VIP/SVIP/URSVIP/ULTRAVIP) ========== */
+/* ========== 4 DANH HIỆU XẾP LÊN NHAU = 5 TẦNG (NẰM TRÊN ULTRAVIPS) ========== */
 .titles-stack-5 {
     display: flex;
     flex-direction: column;
-    gap: 5px;
-    margin-top: 8px;
+    gap: 7px;
+    margin-top: 10px;
 }
 
 .title-stack-row {
     width: 100%;
-    padding: 6px 10px;
-    border-radius: 9px;
+    padding: 9px 12px;
+    border-radius: 12px;
     border: 1px solid rgba(255, 255, 255, 0.24);
     background: rgba(255, 255, 255, 0.08);
     color: #e2e8f0;
-    font-size: 11.5px;
+    font-size: 12.5px;
     font-weight: 800;
     cursor: pointer;
     display: flex;
@@ -399,13 +399,13 @@ table-layout: fixed;
 .title-stack-left {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
+    gap: 8px;
     min-width: 0;
 }
 
 .title-stack-left img {
-    height: 22px;
-    max-width: 34px;
+    height: 24px;
+    max-width: 38px;
     object-fit: contain;
     display: none;
     flex-shrink: 0;
@@ -422,8 +422,8 @@ table-layout: fixed;
 }
 
 .title-stack-tier {
-    font-size: 10px;
-    padding: 1px 6px;
+    font-size: 10.5px;
+    padding: 2px 8px;
     border-radius: 999px;
     background: rgba(0, 0, 0, 0.35);
     border: 1px solid rgba(255, 255, 255, 0.28);
@@ -433,13 +433,13 @@ table-layout: fixed;
 
 .selected-asset-banner {
     display: block;
-    padding: 5px 9px;
-    margin-bottom: 5px;
-    border-radius: 8px;
+    padding: 7px 11px;
+    margin-top: 7px;
+    border-radius: 10px;
     background: rgba(0, 245, 212, 0.12);
     border: 1px solid rgba(0, 245, 212, 0.45);
     color: #99f6e4;
-    font-size: 11.5px;
+    font-size: 12px;
     font-weight: 800;
     font-family: Consolas, Monaco, monospace;
     overflow-wrap: anywhere;
@@ -447,13 +447,13 @@ table-layout: fixed;
 
 .selected-bg-banner {
     display: block;
-    padding: 5px 9px;
-    margin-bottom: 5px;
-    border-radius: 8px;
+    padding: 7px 11px;
+    margin-top: 7px;
+    border-radius: 10px;
     background: rgba(255, 121, 198, 0.14);
     border: 1px solid rgba(255, 121, 198, 0.48);
     color: #fbcfe8;
-    font-size: 11.5px;
+    font-size: 12px;
     font-weight: 800;
     font-family: Consolas, Monaco, monospace;
     overflow-wrap: anywhere;
@@ -461,12 +461,13 @@ table-layout: fixed;
 
 .selected-title-banner {
     display: block;
-    padding: 5px 9px;
-    border-radius: 8px;
+    padding: 7px 11px;
+    margin-top: 7px;
+    border-radius: 10px;
     background: rgba(253, 224, 71, 0.14);
     border: 1px solid rgba(253, 224, 71, 0.48);
     color: #fef08a;
-    font-size: 11.5px;
+    font-size: 12px;
     font-weight: 800;
     font-family: Consolas, Monaco, monospace;
     overflow-wrap: anywhere;
@@ -477,14 +478,14 @@ table-layout: fixed;
     display: flex;
     gap: 6px;
     flex-wrap: nowrap;
-    margin-top: 12px;
+    margin-top: 10px;
 }
 
 .tier-btn {
     flex: 1 1 0;
     min-width: 0;
-    padding: 6px 6px;
-    border-radius: 8px;
+    padding: 7px 6px;
+    border-radius: 9px;
     border: 1px solid rgba(255, 255, 255, 0.25);
     background: rgba(255, 255, 255, 0.08);
     color: #e2e8f0;
@@ -1346,22 +1347,22 @@ flash_title()
 		webpBaseDir: '',
 		nameBgFile: '112.gif',
 		nameBgDir: '',
-		danhHieuWebpFile: 'that-tinh-bac-dau.webp',
+		danhHieuWebpFile: 'co-chut-danh-tieng.webp',
 		danhHieuWebpDir: '',
 		danhHieuSlots: [
-			'that-tinh-bac-dau.webp',
+			'mi-nguyet-yeu-ho.webp',
 			'bach-chien-vo-song.webp',
-			'giau-nut-vach.webp',
+			'thich-thi-nap.webp',
 			'co-chut-danh-tieng.webp'
 		],
-		activeSlotIdx: 0,
-		activeDrawer: 'titles',
+		activeSlotIdx: 3,
+		activeDrawer: '',
 		avatar: DEFAULT_AVATAR_SVG,
 		collapsed: false
 	};
 
 	var titleBoardEntries = [
-		{ id: 't1', name: 'Ngọc Ly', title: 'Đạo Lữ Chí Tôn', tier: 'ULTRAVIP', webpFile: 'khung-vip-388.webp', nameBgFile: '112.gif', danhHieuWebpFile: 'that-tinh-bac-dau.webp' },
+		{ id: 't1', name: 'Ngọc Ly', title: 'Đạo Lữ Chí Tôn', tier: 'ULTRAVIP', webpFile: 'khung-vip-388.webp', nameBgFile: '112.gif', danhHieuWebpFile: 'co-chut-danh-tieng.webp' },
 		{ id: 't2', name: 'Hoàng Hải', title: 'Kiếm Khách Cùi Bắp', tier: 'URSVIP', webpFile: 'khung-top-1-truyen-thua-2026-v2.webp', nameBgFile: 'chan-than.gif', danhHieuWebpFile: 'bach-chien-vo-song.webp' },
 		{ id: 't3', name: 'Mèo Lười', title: 'Boss Đòi Pate', tier: 'SVIP', webpFile: 'khung-svip-397.webp', nameBgFile: 'thien-than.gif', danhHieuWebpFile: 'giau-nut-vach.webp' },
 		{ id: 't4', name: 'Khách Quý', title: 'Lữ Khách Giang Hồ', tier: 'VIP', webpFile: 'khung-vip-303.webp', nameBgFile: 'dai_thua.gif', danhHieuWebpFile: 'co-chut-danh-tieng.webp' }
@@ -1376,14 +1377,14 @@ flash_title()
 
 	function saveProfileToStorage(){
 		try {
-			localStorage.setItem('aura_profile_state_v6', JSON.stringify(profileState));
-			localStorage.setItem('aura_title_board_v6', JSON.stringify(titleBoardEntries));
+			localStorage.setItem('aura_profile_state_v7', JSON.stringify(profileState));
+			localStorage.setItem('aura_title_board_v7', JSON.stringify(titleBoardEntries));
 		} catch (e) {}
 	}
 
 	function loadProfileFromStorage(){
 		try {
-			var rawP = localStorage.getItem('aura_profile_state_v6');
+			var rawP = localStorage.getItem('aura_profile_state_v7');
 			if (rawP) {
 				var parsedP = JSON.parse(rawP);
 				if (parsedP && typeof parsedP === 'object') {
@@ -1399,12 +1400,12 @@ flash_title()
 					profileState.danhHieuWebpDir = (typeof parsedP.danhHieuWebpDir === 'string') ? parsedP.danhHieuWebpDir : profileState.danhHieuWebpDir;
 					if (Array.isArray(parsedP.danhHieuSlots)) profileState.danhHieuSlots = parsedP.danhHieuSlots.slice(0, 4);
 					if (typeof parsedP.activeSlotIdx === 'number') profileState.activeSlotIdx = parsedP.activeSlotIdx;
-					if (parsedP.activeDrawer) profileState.activeDrawer = parsedP.activeDrawer;
+					if (typeof parsedP.activeDrawer === 'string') profileState.activeDrawer = parsedP.activeDrawer;
 					profileState.avatar = parsedP.avatar || profileState.avatar;
 					profileState.collapsed = Boolean(parsedP.collapsed);
 				}
 			}
-			var rawB = localStorage.getItem('aura_title_board_v6');
+			var rawB = localStorage.getItem('aura_title_board_v7');
 			if (rawB) {
 				var parsedB = JSON.parse(rawB);
 				if (Array.isArray(parsedB) && parsedB.length > 0) {
@@ -1425,7 +1426,6 @@ flash_title()
 		if (!Array.isArray(profileState.danhHieuSlots)) profileState.danhHieuSlots = ['','','',''];
 		var chosen = profileState.danhHieuSlots[idx] || '';
 		if (chosen) profileState.danhHieuWebpFile = chosen;
-		profileState.activeDrawer = 'titles';
 		renderProfileUI();
 		saveProfileToStorage();
 	}
@@ -1608,7 +1608,7 @@ flash_title()
 		if (typeof item.nameBgFile === 'string') profileState.nameBgFile = item.nameBgFile;
 		if (typeof item.danhHieuWebpFile === 'string') {
 			profileState.danhHieuWebpFile = item.danhHieuWebpFile;
-			profileState.danhHieuSlots[0] = item.danhHieuWebpFile;
+			profileState.danhHieuSlots[3] = item.danhHieuWebpFile;
 		}
 		renderProfileUI();
 		saveProfileToStorage();
@@ -2103,7 +2103,7 @@ flash_title()
 <div id="aura-bg"></div>
 <div id="aura-grid-3d"></div>
 
-<!-- Khung Avatar + Hạng VIP/SVIP/URSVIP/ULTRAVIP + 4 Danh hiệu xếp lên nhau = 5 tầng + Khung .webp + BG tên -->
+<!-- Khung Avatar + Hạng VIP/SVIP/URSVIP/ULTRAVIP + 4 Danh hiệu xếp lên nhau = 5 tầng (nằm trên ULTRAVIPS) -->
 <div id="profileVipCard" class="profile-vip-card tier-ultravip">
 	<div class="profile-card-header">
 		<span>✦ HỒ SƠ VIP • KHUNG .WEBP, BG &amp; DANH HIỆU</span>
@@ -2130,37 +2130,37 @@ flash_title()
 						<span id="profileTitleBadge" class="profile-title-badge">✦ Đạo Lữ Chí Tôn</span>
 					</div>
 				</div>
-
-				<!-- 4 danh hiệu xếp lên nhau = 5 tầng (đồng bộ kiểu VIP/SVIP/URSVIP/ULTRAVIP) -->
-				<div class="titles-stack-5">
-					<button type="button" id="titleStackRow_0" class="title-stack-row active" onclick="clickTitleSlotBtn(0)">
-						<span class="title-stack-left"><img id="titleStackImg_0" alt="" /><span id="titleStackLbl_0" class="title-stack-name">that-tinh-bac-dau</span></span>
-						<span class="title-stack-tier">VIP</span>
-					</button>
-					<button type="button" id="titleStackRow_1" class="title-stack-row" onclick="clickTitleSlotBtn(1)">
-						<span class="title-stack-left"><img id="titleStackImg_1" alt="" /><span id="titleStackLbl_1" class="title-stack-name">bach-chien-vo-song</span></span>
-						<span class="title-stack-tier">SVIP</span>
-					</button>
-					<button type="button" id="titleStackRow_2" class="title-stack-row" onclick="clickTitleSlotBtn(2)">
-						<span class="title-stack-left"><img id="titleStackImg_2" alt="" /><span id="titleStackLbl_2" class="title-stack-name">giau-nut-vach</span></span>
-						<span class="title-stack-tier">URSVIP</span>
-					</button>
-					<button type="button" id="titleStackRow_3" class="title-stack-row" onclick="clickTitleSlotBtn(3)">
-						<span class="title-stack-left"><img id="titleStackImg_3" alt="" /><span id="titleStackLbl_3" class="title-stack-name">co-chut-danh-tieng</span></span>
-						<span class="title-stack-tier">ULTRAVIP</span>
-					</button>
-					<div class="title-stack-row active" style="cursor:default;">
-						<span class="title-stack-left"><span class="title-stack-name">✦ Tầng 5 • Tổng hợp danh hiệu VIP</span></span>
-						<span class="title-stack-tier">5/5</span>
-					</div>
-				</div>
 			</div>
 		</div>
 
 		<div class="profile-controls-section">
-			<span id="selectedWebpBanner" class="selected-asset-banner" style="margin-top:10px;">Khung .webp: khung-vip-388.webp</span>
+			<!-- 4 danh hiệu xếp lên nhau = 5 tầng (đúng vị trí nằm trên ULTRAVIPS như ảnh) -->
+			<div class="titles-stack-5">
+				<button type="button" id="titleStackRow_0" class="title-stack-row" onclick="clickTitleSlotBtn(0)">
+					<span class="title-stack-left"><img id="titleStackImg_0" alt="" /><span id="titleStackLbl_0" class="title-stack-name">mi-nguyet-yeu-ho</span></span>
+					<span class="title-stack-tier">VIP</span>
+				</button>
+				<button type="button" id="titleStackRow_1" class="title-stack-row" onclick="clickTitleSlotBtn(1)">
+					<span class="title-stack-left"><img id="titleStackImg_1" alt="" /><span id="titleStackLbl_1" class="title-stack-name">bach-chien-vo-song</span></span>
+					<span class="title-stack-tier">SVIP</span>
+				</button>
+				<button type="button" id="titleStackRow_2" class="title-stack-row" onclick="clickTitleSlotBtn(2)">
+					<span class="title-stack-left"><img id="titleStackImg_2" alt="" /><span id="titleStackLbl_2" class="title-stack-name">thich-thi-nap</span></span>
+					<span class="title-stack-tier">URSVIP</span>
+				</button>
+				<button type="button" id="titleStackRow_3" class="title-stack-row active" onclick="clickTitleSlotBtn(3)">
+					<span class="title-stack-left"><img id="titleStackImg_3" alt="" /><span id="titleStackLbl_3" class="title-stack-name">co-chut-danh-tieng</span></span>
+					<span class="title-stack-tier">ULTRAVIP</span>
+				</button>
+				<div class="title-stack-row active" style="cursor:default;">
+					<span class="title-stack-left"><span class="title-stack-name">✦ Tầng 5 • Tổng hợp danh hiệu VIP</span></span>
+					<span class="title-stack-tier">5/5</span>
+				</div>
+			</div>
+
+			<span id="selectedWebpBanner" class="selected-asset-banner">Khung .webp: khung-vip-388.webp</span>
 			<span id="selectedNameBgBanner" class="selected-bg-banner">Background tên: 112.gif</span>
-			<span id="selectedDanhHieuBanner" class="selected-title-banner">Danh hiệu .webp: that-tinh-bac-dau.webp</span>
+			<span id="selectedDanhHieuBanner" class="selected-title-banner">Danh hiệu .webp: co-chut-danh-tieng.webp</span>
 
 			<div class="tier-switcher-row">
 				<button type="button" id="tierBtn_VIP" class="tier-btn" onclick="setVipTier('VIP')">VIP</button>
@@ -2170,12 +2170,12 @@ flash_title()
 			</div>
 
 			<div class="profile-tabs-row">
-				<button type="button" id="drawerTabBtn_titles" class="profile-tab-btn active" onclick="toggleProfileDrawer('titles')">Chọn 4 Danh hiệu</button>
+				<button type="button" id="drawerTabBtn_titles" class="profile-tab-btn" onclick="toggleProfileDrawer('titles')">Chọn 4 Danh hiệu</button>
 				<button type="button" id="drawerTabBtn_frame" class="profile-tab-btn" onclick="toggleProfileDrawer('frame')">Khung &amp; BG nền</button>
 				<button type="button" id="drawerTabBtn_board" class="profile-tab-btn" onclick="toggleProfileDrawer('board')">Tên &amp; Bảng</button>
 			</div>
 
-			<div id="drawerPanel_titles" class="profile-drawer-panel open">
+			<div id="drawerPanel_titles" class="profile-drawer-panel">
 				<div class="avatar-controls-grid">
 					<div class="ctrl-box">
 						<label class="ctrl-label" for="dhSlotSelect0">Danh hiệu 1 (.webp repo)</label>
