@@ -87,24 +87,39 @@ table-layout: fixed;
 }
 
 @keyframes auraColorJump {
-    0% { background-position: 0% 25%; filter: hue-rotate(0deg) saturate(1.2); }
-    25% { background-position: 100% 45%; filter: hue-rotate(90deg) saturate(1.4); }
-    50% { background-position: 65% 100%; filter: hue-rotate(180deg) saturate(1.3); }
-    75% { background-position: 15% 65%; filter: hue-rotate(270deg) saturate(1.4); }
-    100% { background-position: 0% 25%; filter: hue-rotate(360deg) saturate(1.2); }
+    0% {
+        background-position: 0% 25%;
+        filter: hue-rotate(0deg) saturate(1.2);
+    }
+    25% {
+        background-position: 100% 45%;
+        filter: hue-rotate(90deg) saturate(1.4);
+    }
+    50% {
+        background-position: 65% 100%;
+        filter: hue-rotate(180deg) saturate(1.3);
+    }
+    75% {
+        background-position: 15% 65%;
+        filter: hue-rotate(270deg) saturate(1.4);
+    }
+    100% {
+        background-position: 0% 25%;
+        filter: hue-rotate(360deg) saturate(1.2);
+    }
 }
 
-/* ========== KHUNG AVATAR + VIP/SVIP/URSVIP/ULTRAVIP + WEBP + BG TÊN + DANH HIỆU WEBP ========== */
+/* ========== KHUNG AVATAR + VIP/SVIP/URSVIP/ULTRAVIP + WEBP + BG TÊN + DANH HIỆU WEBP (XUYÊN THẤU) ========== */
 .profile-vip-card {
     position: relative;
     z-index: 2;
     margin: 12px 12px 10px;
     border-radius: 18px;
-    background: linear-gradient(160deg, rgba(20, 14, 44, 0.78), rgba(9, 7, 22, 0.86));
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+    background: linear-gradient(160deg, rgba(20, 14, 44, 0.58), rgba(9, 7, 22, 0.66));
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
     color: #ffffff;
     overflow: hidden;
 }
@@ -116,7 +131,7 @@ table-layout: fixed;
     gap: 8px;
     padding: 9px 12px;
     background: linear-gradient(90deg, rgba(255, 42, 133, 0.24), rgba(0, 187, 249, 0.22));
-    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
     font-size: 12.5px;
     font-weight: 800;
     letter-spacing: 0.3px;
@@ -133,63 +148,6 @@ table-layout: fixed;
 
 .profile-card-body.collapsed {
     display: none;
-}
-
-/* 4 Danh hiệu hiện đồng đều như 4 cái VIP */
-.vip-top-titles-strip {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 6px;
-    margin-bottom: 10px;
-}
-
-@media (max-width: 520px) {
-    .vip-top-titles-strip {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-.vip-top-title-slot {
-    position: relative;
-    min-height: 44px;
-    padding: 6px 7px;
-    border-radius: 9px;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    background: rgba(255, 255, 255, 0.07);
-    color: #e2e8f0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    overflow: hidden;
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-
-.vip-top-title-slot.slot-0.active { background: rgba(56, 189, 248, 0.35); border-color: #7dd3fc; box-shadow: 0 0 10px rgba(56, 189, 248, 0.45); }
-.vip-top-title-slot.slot-1.active { background: rgba(192, 132, 252, 0.38); border-color: #f0abfc; box-shadow: 0 0 10px rgba(192, 132, 252, 0.45); }
-.vip-top-title-slot.slot-2.active { background: rgba(0, 245, 212, 0.35); border-color: #5eead4; box-shadow: 0 0 10px rgba(0, 245, 212, 0.45); }
-.vip-top-title-slot.slot-3.active { background: linear-gradient(90deg, rgba(255, 42, 133, 0.65), rgba(255, 230, 0, 0.52)); border-color: #fef08a; box-shadow: 0 0 12px rgba(255, 230, 0, 0.55); }
-
-.vip-top-title-slot img {
-    height: 30px;
-    max-width: 100%;
-    object-fit: contain;
-    display: none;
-    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.85));
-}
-
-.vip-top-title-slot img.loaded {
-    display: block;
-}
-
-.vip-top-title-label {
-    font-size: 10.5px;
-    font-weight: 800;
-    color: #fef08a;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
 }
 
 .profile-top-row {
@@ -233,6 +191,7 @@ table-layout: fixed;
     display: block;
 }
 
+/* Lớp ảnh khung .webp phủ trùm lên khung avatar - ẩn hẳn nếu chưa có hoặc ảnh lỗi */
 .avatar-webp-overlay {
     position: absolute;
     inset: 0;
@@ -248,15 +207,45 @@ table-layout: fixed;
     display: block !important;
 }
 
-.avatar-stage.frame-ring3d .avatar-ring { border-radius: 50%; padding: 4px; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35), 0 0 20px rgba(155, 93, 229, 0.75); }
-.avatar-stage.frame-square .avatar-ring { border-radius: 20px; padding: 3px; }
-.avatar-stage.frame-square .avatar-ring img { border-radius: 17px; }
-.avatar-stage.frame-royal .avatar-ring { border-radius: 50%; padding: 4px; background: linear-gradient(45deg, #ffd700, #ff2a85, #00bbf9, #ffd700); box-shadow: 0 0 24px rgba(255, 215, 0, 0.7); }
+.avatar-stage.frame-ring3d .avatar-ring {
+    border-radius: 50%;
+    padding: 4px;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35), 0 0 20px rgba(155, 93, 229, 0.75);
+}
 
-.profile-vip-card.tier-vip .avatar-ring { background: linear-gradient(135deg, #38bdf8, #818cf8); box-shadow: 0 0 16px rgba(56, 189, 248, 0.65); }
-.profile-vip-card.tier-svip .avatar-ring { background: linear-gradient(135deg, #f472b6, #c084fc, #38bdf8); box-shadow: 0 0 20px rgba(244, 114, 182, 0.75); }
-.profile-vip-card.tier-ursvip .avatar-ring { background: linear-gradient(135deg, #00f5d4, #ffbe0b, #ff006e); box-shadow: 0 0 24px rgba(0, 245, 212, 0.85); }
-.profile-vip-card.tier-ultravip .avatar-ring { background: linear-gradient(135deg, #ff2a85, #ffe600, #00f5d4, #9b5de5, #ff2a85); background-size: 240% 240%; animation: auraBtnFlow 3s linear infinite; box-shadow: 0 0 28px rgba(255, 230, 0, 0.85), 0 0 16px rgba(255, 42, 133, 0.75); }
+.avatar-stage.frame-square .avatar-ring {
+    border-radius: 20px;
+    padding: 3px;
+}
+.avatar-stage.frame-square .avatar-ring img {
+    border-radius: 17px;
+}
+
+.avatar-stage.frame-royal .avatar-ring {
+    border-radius: 50%;
+    padding: 4px;
+    background: linear-gradient(45deg, #ffd700, #ff2a85, #00bbf9, #ffd700);
+    box-shadow: 0 0 24px rgba(255, 215, 0, 0.7);
+}
+
+.profile-vip-card.tier-vip .avatar-ring {
+    background: linear-gradient(135deg, #38bdf8, #818cf8);
+    box-shadow: 0 0 16px rgba(56, 189, 248, 0.65);
+}
+.profile-vip-card.tier-svip .avatar-ring {
+    background: linear-gradient(135deg, #f472b6, #c084fc, #38bdf8);
+    box-shadow: 0 0 20px rgba(244, 114, 182, 0.75);
+}
+.profile-vip-card.tier-ursvip .avatar-ring {
+    background: linear-gradient(135deg, #00f5d4, #ffbe0b, #ff006e);
+    box-shadow: 0 0 24px rgba(0, 245, 212, 0.85);
+}
+.profile-vip-card.tier-ultravip .avatar-ring {
+    background: linear-gradient(135deg, #ff2a85, #ffe600, #00f5d4, #9b5de5, #ff2a85);
+    background-size: 240% 240%;
+    animation: auraBtnFlow 3s linear infinite;
+    box-shadow: 0 0 28px rgba(255, 230, 0, 0.85), 0 0 16px rgba(255, 42, 133, 0.75);
+}
 
 .vip-crown-tag {
     position: absolute;
@@ -279,14 +268,18 @@ table-layout: fixed;
 .profile-vip-card.tier-ursvip .vip-crown-tag { background: #99f6e4; color: #042f2e; }
 .profile-vip-card.tier-ultravip .vip-crown-tag { background: linear-gradient(90deg, #fde047, #ff79c6, #67e8f9); color: #140524; }
 
-.profile-identity { flex: 1; min-width: 205px; }
+.profile-identity {
+    flex: 1;
+    min-width: 205px;
+}
 
+/* Khung Background Tên chọn - hiện rõ ràng trên nền tên */
 .name-bg-stage {
     position: relative;
     padding: 8px 11px;
     border-radius: 11px;
     border: 1px solid rgba(255, 255, 255, 0.28);
-    background-color: rgba(12, 9, 28, 0.85);
+    background-color: rgba(12, 9, 28, 0.62);
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -302,7 +295,10 @@ table-layout: fixed;
     z-index: 0;
 }
 
-.name-bg-stage > * { position: relative; z-index: 1; }
+.name-bg-stage > * {
+    position: relative;
+    z-index: 1;
+}
 
 .profile-name-line {
     display: flex;
@@ -334,7 +330,12 @@ table-layout: fixed;
 .profile-vip-card.tier-ursvip .profile-tier-pill { background: rgba(0, 245, 212, 0.35); border-color: #5eead4; color: #ccfbf1; }
 .profile-vip-card.tier-ultravip .profile-tier-pill { background: linear-gradient(90deg, rgba(255, 42, 133, 0.6), rgba(255, 230, 0, 0.5)); border-color: #fef08a; color: #ffffff; }
 
-.danh-hieu-display-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.danh-hieu-display-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
 
 .danh-hieu-webp-img {
     height: 40px;
@@ -344,7 +345,10 @@ table-layout: fixed;
     display: none !important;
     filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.8));
 }
-.danh-hieu-webp-img.visible.loaded { display: inline-block !important; }
+
+.danh-hieu-webp-img.visible.loaded {
+    display: inline-block !important;
+}
 
 .profile-title-badge {
     display: inline-block;
@@ -353,38 +357,77 @@ table-layout: fixed;
     font-size: 12px;
     font-weight: 700;
     color: #fde68a;
-    background: rgba(7, 5, 18, 0.58);
+    background: rgba(7, 5, 18, 0.52);
     border: 1px solid rgba(253, 230, 138, 0.45);
     overflow-wrap: anywhere;
 }
 
-.selected-asset-banner, .selected-bg-banner, .selected-title-banner {
+.selected-asset-banner {
     display: block;
     padding: 5px 9px;
     margin-bottom: 5px;
     border-radius: 8px;
+    background: rgba(0, 245, 212, 0.12);
+    border: 1px solid rgba(0, 245, 212, 0.45);
+    color: #99f6e4;
     font-size: 11.5px;
     font-weight: 800;
     font-family: Consolas, Monaco, monospace;
     overflow-wrap: anywhere;
 }
-.selected-asset-banner { background: rgba(0, 245, 212, 0.12); border: 1px solid rgba(0, 245, 212, 0.45); color: #99f6e4; }
-.selected-bg-banner { background: rgba(255, 121, 198, 0.14); border: 1px solid rgba(255, 121, 198, 0.48); color: #fbcfe8; }
-.selected-title-banner { background: rgba(253, 224, 71, 0.14); border: 1px solid rgba(253, 224, 71, 0.48); color: #fef08a; }
 
-.tier-switcher-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+.selected-bg-banner {
+    display: block;
+    padding: 5px 9px;
+    margin-bottom: 5px;
+    border-radius: 8px;
+    background: rgba(255, 121, 198, 0.14);
+    border: 1px solid rgba(255, 121, 198, 0.48);
+    color: #fbcfe8;
+    font-size: 11.5px;
+    font-weight: 800;
+    font-family: Consolas, Monaco, monospace;
+    overflow-wrap: anywhere;
+}
+
+.selected-title-banner {
+    display: block;
+    padding: 5px 9px;
+    border-radius: 8px;
+    background: rgba(253, 224, 71, 0.14);
+    border: 1px solid rgba(253, 224, 71, 0.48);
+    color: #fef08a;
+    font-size: 11.5px;
+    font-weight: 800;
+    font-family: Consolas, Monaco, monospace;
+    overflow-wrap: anywhere;
+}
+
+/* Chọn nhanh VIP / SVIP / URSVIP / ULTRAVIP + Dải 4 danh hiệu nằm y chang */
+.tier-switcher-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: nowrap;
+    margin-top: 12px;
+}
+
 .tier-btn {
-    flex: 1 1 70px;
-    padding: 6px 8px;
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 6px 6px;
     border-radius: 8px;
     border: 1px solid rgba(255, 255, 255, 0.25);
     background: rgba(255, 255, 255, 0.08);
     color: #e2e8f0;
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 800;
     cursor: pointer;
     text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
+
 .tier-btn.active {
     color: #ffffff;
     border-color: #ffffff;
@@ -392,56 +435,318 @@ table-layout: fixed;
     box-shadow: 0 0 12px rgba(0, 245, 212, 0.4);
 }
 
-/* Tab điều khiển bên trong */
-.profile-tabs-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; margin-bottom: 8px; }
+/* 4 danh hiệu nằm 1 hàng ngang y chang VIP / SVIP / URSVIP / ULTRAVIP */
+.titles-vip-row {
+    margin-top: 8px;
+}
+
+.title-slot-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 32px;
+    padding: 4px 6px;
+}
+
+.title-slot-btn img {
+    height: 18px;
+    max-width: 24px;
+    object-fit: contain;
+    display: none;
+    flex-shrink: 0;
+}
+
+.title-slot-btn img.loaded {
+    display: inline-block;
+}
+
+/* Thanh tab xuyên thấu mở chọn danh hiệu / khung nền / bảng tên */
+.profile-tabs-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: nowrap;
+    margin-top: 10px;
+}
+
 .profile-tab-btn {
-    flex: 1 1 auto;
-    padding: 7px 9px;
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 6px 6px;
     border-radius: 8px;
     border: 1px solid rgba(255, 255, 255, 0.25);
-    background: rgba(255, 255, 255, 0.08);
+    background: rgba(20, 14, 44, 0.42);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     color: #e2e8f0;
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 800;
     cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
+
 .profile-tab-btn.active {
-    background: linear-gradient(120deg, rgba(255, 42, 133, 0.85), rgba(0, 187, 249, 0.85));
+    background: linear-gradient(120deg, rgba(255, 42, 133, 0.72), rgba(0, 187, 249, 0.72));
     border-color: #ffffff;
     color: #ffffff;
 }
-.profile-tab-panel { display: none; }
-.profile-tab-panel.active { display: block; }
 
-.avatar-controls-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 8px; margin-top: 6px; }
-.ctrl-box { padding: 8px 9px; border-radius: 10px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.14); }
-.ctrl-label { display: block; font-size: 11px; font-weight: 700; color: #cbd5e1; margin-bottom: 5px; }
-.ctrl-input, .ctrl-select { width: 100%; padding: 6px 8px; border-radius: 7px; border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(7, 5, 18, 0.78); color: #ffffff; font-size: 12px; margin-bottom: 6px; }
-.ctrl-mini-btn { padding: 5px 9px; border-radius: 7px; border: 1px solid rgba(255, 255, 255, 0.35); background: linear-gradient(120deg, rgba(255, 42, 133, 0.55), rgba(0, 187, 249, 0.55)); color: #ffffff; font-size: 11px; font-weight: 700; cursor: pointer; }
+.profile-drawer-panel {
+    display: none;
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 14px;
+    background: linear-gradient(160deg, rgba(20, 14, 44, 0.56), rgba(9, 7, 22, 0.64));
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
 
-.title-board-box { margin-top: 12px; padding-top: 10px; border-top: 1px dashed rgba(255, 255, 255, 0.2); }
-.title-board-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; color: #f8fafc; }
-.title-board-list { display: flex; flex-direction: column; gap: 6px; max-height: 170px; overflow-y: auto; }
-.title-board-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 10px; border-radius: 9px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); }
-.title-board-item.selected { border-color: #00f5d4; background: rgba(0, 245, 212, 0.12); }
-.title-board-meta { flex: 1; min-width: 0; font-size: 12px; line-height: 1.35; overflow-wrap: anywhere; }
-.title-board-actions { display: inline-flex; gap: 5px; flex-shrink: 0; }
+.profile-drawer-panel.open {
+    display: block;
+}
 
-.typewriter-frame { position: relative; margin: 10px auto 24px; width: 100%; max-width: 100%; border-radius: 18px; background: linear-gradient(160deg, rgba(20, 14, 42, 0.72), rgba(9, 7, 22, 0.78)); border: 1px solid rgba(255, 255, 255, 0.26); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), 0 0 18px rgba(255, 42, 133, 0.25); overflow: hidden; transform: translateZ(0); }
-.typewriter-frame-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; background: linear-gradient(90deg, rgba(255, 42, 133, 0.16), rgba(0, 212, 255, 0.14), rgba(155, 93, 229, 0.16)); border-bottom: 1px solid rgba(255, 255, 255, 0.15); }
-.typewriter-badge { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; letter-spacing: 0.4px; text-transform: uppercase; color: #ffffff; min-width: 0; }
-.typewriter-dot { width: 9px; height: 9px; flex-shrink: 0; border-radius: 50%; background: linear-gradient(120deg, #ff2a85, #ffe600, #00f5d4); }
-.typewriter-tools { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
-.typewriter-copy-btn { padding: 5px 11px; border-radius: 999px; border: 1px solid rgba(0, 245, 212, 0.65); background: linear-gradient(120deg, rgba(0, 187, 249, 0.35), rgba(255, 42, 133, 0.35)); color: #ffffff; font-size: 11.5px; font-weight: 700; cursor: pointer; }
-.typewriter-copy-btn.copied { background: rgba(16, 185, 129, 0.5); border-color: rgba(110, 231, 183, 0.9); }
-.typewriter-frame-body { padding: 14px 12px; width: 100%; max-width: 100%; max-height: 60vh; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
-.typewriter-history-box { margin-top: 14px; padding-top: 12px; border-top: 1px dashed rgba(255, 255, 255, 0.2); }
-.typewriter-history-title { font-size: 11.5px; font-weight: 800; letter-spacing: 0.4px; text-transform: uppercase; color: #e2e8f0; margin-bottom: 8px; }
-.history-item { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; padding: 7px 9px; margin-bottom: 6px; border-radius: 8px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); }
-.history-item-text { flex: 1; min-width: 0; font-size: 12px; line-height: 1.4; color: #f1f5f9; overflow-wrap: anywhere; word-break: break-word; }
-.history-item-btn { flex-shrink: 0; padding: 3px 8px; border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.28); background: rgba(255, 255, 255, 0.1); color: #ffffff; font-size: 11px; font-weight: 700; cursor: pointer; }
+/* Khu điều khiển đổi tên, đổi ảnh, đổi khung .webp, background tên & danh hiệu .webp */
+.avatar-controls-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 8px;
+    margin-top: 8px;
+}
 
-.aura-unified-heading, .mobile-question-box h2, .layermensaje.aura-typing .preset-unified-text, .layermensaje.aura-typing .preset-unified-text font {
+.ctrl-box {
+    padding: 8px 9px;
+    border-radius: 10px;
+    background: rgba(20, 14, 44, 0.45);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.ctrl-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: #cbd5e1;
+    margin-bottom: 5px;
+}
+
+.ctrl-input, .ctrl-select {
+    width: 100%;
+    padding: 6px 8px;
+    border-radius: 7px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(7, 5, 18, 0.58);
+    color: #ffffff;
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+.ctrl-mini-btn {
+    padding: 5px 9px;
+    border-radius: 7px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: linear-gradient(120deg, rgba(255, 42, 133, 0.55), rgba(0, 187, 249, 0.55));
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* Bảng tên và danh hiệu */
+.title-board-box {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.2);
+}
+
+.title-board-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: #f8fafc;
+}
+
+.title-board-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 170px;
+    overflow-y: auto;
+}
+
+.title-board-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 10px;
+    border-radius: 9px;
+    background: rgba(20, 14, 44, 0.46);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.title-board-item.selected {
+    border-color: #00f5d4;
+    background: rgba(0, 245, 212, 0.14);
+}
+
+.title-board-meta {
+    flex: 1;
+    min-width: 0;
+    font-size: 12px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.title-board-actions {
+    display: inline-flex;
+    gap: 5px;
+    flex-shrink: 0;
+}
+
+/* Khung 3D Kỷ Nguyên Aura cho phần chữ tự ghi (tính gọn trong khung, không tràn màn hình) */
+.typewriter-frame {
+    position: relative;
+    margin: 10px auto 24px;
+    width: 100%;
+    max-width: 100%;
+    border-radius: 18px;
+    background: linear-gradient(160deg, rgba(20, 14, 42, 0.62), rgba(9, 7, 22, 0.72));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), 0 0 18px rgba(255, 42, 133, 0.25);
+    overflow: hidden;
+    transform: translateZ(0);
+}
+
+.typewriter-frame-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 12px;
+    background: linear-gradient(90deg, rgba(255, 42, 133, 0.16), rgba(0, 212, 255, 0.14), rgba(155, 93, 229, 0.16));
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.typewriter-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: #ffffff;
+    min-width: 0;
+}
+
+.typewriter-dot {
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: linear-gradient(120deg, #ff2a85, #ffe600, #00f5d4);
+}
+
+.typewriter-tools {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.typewriter-copy-btn {
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(0, 245, 212, 0.65);
+    background: linear-gradient(120deg, rgba(0, 187, 249, 0.35), rgba(255, 42, 133, 0.35));
+    color: #ffffff;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.typewriter-copy-btn.copied {
+    background: rgba(16, 185, 129, 0.5);
+    border-color: rgba(110, 231, 183, 0.9);
+}
+
+.typewriter-frame-body {
+    padding: 14px 12px;
+    width: 100%;
+    max-width: 100%;
+    max-height: 60vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Lịch sử nằm ngay trong khung ghi chữ */
+.typewriter-history-box {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.2);
+}
+
+.typewriter-history-title {
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: #e2e8f0;
+    margin-bottom: 8px;
+}
+
+.history-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 9px;
+    margin-bottom: 6px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.history-item-text {
+    flex: 1;
+    min-width: 0;
+    font-size: 12px;
+    line-height: 1.4;
+    color: #f1f5f9;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.history-item-btn {
+    flex-shrink: 0;
+    padding: 3px 8px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* Màu aura đồng nhất cho tiêu đề h2 và chữ có sẵn */
+.aura-unified-heading,
+.mobile-question-box h2,
+.layermensaje.aura-typing .preset-unified-text,
+.layermensaje.aura-typing .preset-unified-text font {
     color: #ffffff !important;
     background: linear-gradient(95deg, #ff79c6, #8be9fd, #ffe66d, #bd93f9, #ff79c6) !important;
     background-size: 240% auto !important;
@@ -451,98 +756,489 @@ table-layout: fixed;
     text-shadow: 0 0 8px rgba(255, 121, 198, 0.35), 0 1px 2px rgba(0, 0, 0, 0.65) !important;
     animation: unifiedAuraTextFlow 4s linear infinite !important;
 }
-@keyframes unifiedAuraTextFlow { 0% { background-position: 0% center; } 50% { background-position: 100% center; } 100% { background-position: 200% center; } }
 
-.layermensaje.aura-typing { position: relative; margin: 0; width: 100%; max-width: 100%; font-weight: 700; line-height: 1.75; overflow-wrap: anywhere; word-wrap: break-word; word-break: break-word; contain: layout style; animation: textAuraCycle 4.2s linear infinite; }
-@keyframes textAuraCycle { 0% { filter: hue-rotate(0deg) brightness(1.08); } 25% { filter: hue-rotate(90deg) brightness(1.18); } 50% { filter: hue-rotate(180deg) brightness(1.08); } 75% { filter: hue-rotate(270deg) brightness(1.18); } 100% { filter: hue-rotate(360deg) brightness(1.08); } }
+@keyframes unifiedAuraTextFlow {
+    0% { background-position: 0% center; }
+    50% { background-position: 100% center; }
+    100% { background-position: 200% center; }
+}
 
-.aura-line-sparkle, .layermensaje.aura-typing .aura-line-sparkle { display: inline; -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0; margin: 0; border: none; background-color: transparent; background-image: url(111.gif), url(112.gif); background-repeat: repeat-x, repeat-x; background-position: 0px center, 0px center; background-size: 165% 135%, 190% 155%; animation: lineDualGifBlink 1.35s steps(2, end) infinite; }
-@keyframes lineDualGifBlink { 0% { background-position: 0px center, 24px center; filter: brightness(1.12) contrast(1.12); } 50% { background-position: 48px center, 0px center; filter: brightness(1.34) contrast(1.2); } 100% { background-position: 0px center, 24px center; filter: brightness(1.12) contrast(1.12); } }
+/* Khung chữ tự ghi + nhảy màu aura nháy + tính gọn trong khung */
+.layermensaje.aura-typing {
+    position: relative;
+    margin: 0;
+    width: 100%;
+    max-width: 100%;
+    font-weight: 700;
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+    word-wrap: break-word;
+    word-break: break-word;
+    contain: layout style;
+    animation: textAuraCycle 4.2s linear infinite;
+}
 
-.gif-112-text, .layermensaje.aura-typing .gif-112-text, .layermensaje.aura-typing span[style*="112.gif"], .name-preview-box .gif-112-text, .name-preview-box span[style*="112.gif"] {
-    display: inline !important; color: #FF0000 !important; font-weight: bold !important; background: transparent !important; padding: 0 !important; margin: 0 !important; border: none !important;
-    text-shadow: 0 0 3px rgba(255, 255, 255, 0.96), 0 0 7px rgba(255, 90, 140, 0.75), 1px 1px 0 rgba(255, 200, 200, 0.92), -1px -1px 0 rgba(255, 230, 230, 0.85), 2px 0 4px rgba(255, 0, 0, 0.78), 0 2px 5px rgba(0, 0, 0, 0.85) !important;
+@keyframes textAuraCycle {
+    0% { filter: hue-rotate(0deg) brightness(1.08); }
+    25% { filter: hue-rotate(90deg) brightness(1.18); }
+    50% { filter: hue-rotate(180deg) brightness(1.08); }
+    75% { filter: hue-rotate(270deg) brightness(1.18); }
+    100% { filter: hue-rotate(360deg) brightness(1.08); }
+}
+
+/* Theo dòng chữ (không hiện vùng khối rộng), 1 dòng = 2 lớp 111.gif + 112.gif, zoom hạt to hơn tí */
+.aura-line-sparkle,
+.layermensaje.aura-typing .aura-line-sparkle {
+    display: inline;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    padding: 0;
+    margin: 0;
+    border: none;
+    background-color: transparent;
+    background-image: url(111.gif), url(112.gif);
+    background-repeat: repeat-x, repeat-x;
+    background-position: 0px center, 0px center;
+    background-size: 165% 135%, 190% 155%;
+    animation: lineDualGifBlink 1.35s steps(2, end) infinite;
+}
+
+@keyframes lineDualGifBlink {
+    0% {
+        background-position: 0px center, 24px center;
+        filter: brightness(1.12) contrast(1.12);
+    }
+    50% {
+        background-position: 48px center, 0px center;
+        filter: brightness(1.34) contrast(1.2);
+    }
+    100% {
+        background-position: 0px center, 24px center;
+        filter: brightness(1.12) contrast(1.12);
+    }
+}
+
+/* Chữ đỏ nổi rõ + hạt lấp lánh zoom to hơn tí trên nét chữ (không tạo ô nền) */
+.gif-112-text,
+.layermensaje.aura-typing .gif-112-text,
+.layermensaje.aura-typing span[style*="112.gif"],
+.name-preview-box .gif-112-text,
+.name-preview-box span[style*="112.gif"] {
+    display: inline !important;
+    color: #FF0000 !important;
+    font-weight: bold !important;
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    text-shadow:
+        0 0 3px rgba(255, 255, 255, 0.96),
+        0 0 7px rgba(255, 90, 140, 0.75),
+        1px 1px 0 rgba(255, 200, 200, 0.92),
+        -1px -1px 0 rgba(255, 230, 230, 0.85),
+        2px 0 4px rgba(255, 0, 0, 0.78),
+        0 2px 5px rgba(0, 0, 0, 0.85) !important;
     animation: sparkle112Pulse 1.35s ease-in-out infinite alternate !important;
 }
-@keyframes sparkle112Pulse { 0% { text-shadow: 0 0 3px rgba(255, 255, 255, 0.9), 0 0 6px rgba(255, 80, 130, 0.65), 1px 1px 0 rgba(255, 180, 180, 0.85), -1px 1px 0 rgba(255, 255, 255, 0.7), 0 2px 4px rgba(0, 0, 0, 0.8); } 100% { text-shadow: 0 0 6px rgba(255, 255, 255, 1), 0 0 11px rgba(0, 245, 212, 0.65), 1px -1px 0 rgba(255, 220, 220, 0.98), -1px 1px 2px rgba(255, 255, 255, 0.92), 0 2px 6px rgba(0, 0, 0, 0.9); } }
 
-.aura-btn { padding: 9px 18px !important; border: 1px solid rgba(255, 255, 255, 0.72) !important; border-radius: 8px !important; background: linear-gradient(125deg, #ff2a85, #ff8a00, #00f5d4, #00bbf9, #9b5de5, #ff2a85) !important; background-size: 220% 220% !important; color: #ffffff !important; font-weight: bold !important; font-size: 14px !important; cursor: pointer !important; box-shadow: 0 4px 0 rgba(35, 10, 65, 0.85), 0 8px 16px rgba(0, 0, 0, 0.45) !important; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8) !important; animation: auraBtnFlow 4.2s linear infinite !important; transform: translateZ(0); }
-.aura-btn:active { transform: translateY(2px) translateZ(0) !important; }
-@keyframes auraBtnFlow { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+@keyframes sparkle112Pulse {
+    0% {
+        text-shadow:
+            0 0 3px rgba(255, 255, 255, 0.9),
+            0 0 6px rgba(255, 80, 130, 0.65),
+            1px 1px 0 rgba(255, 180, 180, 0.85),
+            -1px 1px 0 rgba(255, 255, 255, 0.7),
+            0 2px 4px rgba(0, 0, 0, 0.8);
+    }
+    100% {
+        text-shadow:
+            0 0 6px rgba(255, 255, 255, 1),
+            0 0 11px rgba(0, 245, 212, 0.65),
+            1px -1px 0 rgba(255, 220, 220, 0.98),
+            -1px 1px 2px rgba(255, 255, 255, 0.92),
+            0 2px 6px rgba(0, 0, 0, 0.9);
+    }
+}
 
-#single-menu-btn { position: fixed; right: 16px; bottom: 22px; z-index: 40; padding: 10px 16px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.55); background: linear-gradient(125deg, rgba(255, 42, 133, 0.58), rgba(155, 93, 229, 0.58), rgba(0, 187, 249, 0.58)); background-size: 220% 220%; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: #ffffff; font-size: 13px; font-weight: 800; letter-spacing: 0.4px; cursor: grab; user-select: none; -webkit-user-select: none; touch-action: none; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45); animation: auraBtnFlow 4.2s linear infinite; transform: translateZ(0); }
-#single-menu-btn:active { cursor: grabbing; }
+/* Aura 3D button effect */
+.aura-btn {
+    padding: 9px 18px !important;
+    border: 1px solid rgba(255, 255, 255, 0.72) !important;
+    border-radius: 8px !important;
+    background: linear-gradient(125deg, #ff2a85, #ff8a00, #00f5d4, #00bbf9, #9b5de5, #ff2a85) !important;
+    background-size: 220% 220% !important;
+    color: #ffffff !important;
+    font-weight: bold !important;
+    font-size: 14px !important;
+    cursor: pointer !important;
+    box-shadow: 0 4px 0 rgba(35, 10, 65, 0.85), 0 8px 16px rgba(0, 0, 0, 0.45) !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8) !important;
+    animation: auraBtnFlow 4.2s linear infinite !important;
+    transform: translateZ(0);
+}
 
-#single-menu-panel { display: none; position: fixed; left: 14px; top: 88px; z-index: 39; width: 352px; max-width: calc(100vw - 28px); max-height: 76vh; border-radius: 16px; background: linear-gradient(160deg, rgba(20, 14, 44, 0.58), rgba(9, 7, 22, 0.66)); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, 0.34); box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25); color: #ffffff; font-family: Arial, sans-serif; overflow: hidden; transform: translateZ(0); }
-.drag-menu-header { display: flex; align-items: center; justify-content: space-between; padding: 9px 12px; background: linear-gradient(90deg, rgba(255, 42, 133, 0.24), rgba(0, 187, 249, 0.22)); border-bottom: 1px solid rgba(255, 255, 255, 0.18); cursor: grab; user-select: none; -webkit-user-select: none; touch-action: none; font-size: 12.5px; font-weight: 800; }
-.drag-menu-header:active { cursor: grabbing; }
-.drag-menu-controls { display: inline-flex; align-items: center; gap: 5px; }
-.menu-fold-btn { padding: 3px 9px; border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.12); color: #ffffff; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; }
-.drag-menu-body { padding: 12px; max-height: calc(76vh - 44px); overflow-y: auto; -webkit-overflow-scrolling: touch; }
-.drag-menu-body.collapsed { display: none; }
-.menu-mode-row { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 10px; }
-.menu-mode-btn { flex: 1 1 auto; padding: 6px 7px; border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.1); color: #e2e8f0; font-size: 11px; font-weight: 700; cursor: pointer; }
-.menu-mode-btn.active { background: linear-gradient(120deg, rgba(255, 42, 133, 0.85), rgba(0, 187, 249, 0.85)); color: #ffffff; border-color: rgba(255, 255, 255, 0.75); }
-.menu-close-btn { padding: 2px 8px; border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(0, 0, 0, 0.2); color: #fca5a5; font-size: 13px; font-weight: bold; cursor: pointer; }
-.menu-custom-box { margin-bottom: 8px; }
-.menu-input-field, .menu-custom-textarea { width: 100%; box-sizing: border-box; padding: 7px 8px; margin-bottom: 6px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.28); background: rgba(7, 5, 18, 0.65); color: #ffffff; font-size: 12.5px; }
-.menu-custom-textarea { min-height: 76px; line-height: 1.45; resize: vertical; }
-.menu-action-row { display: flex; gap: 6px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
-.menu-small-btn { padding: 6px 9px; border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.35); background: linear-gradient(120deg, rgba(255, 42, 133, 0.55), rgba(0, 187, 249, 0.55)); color: #ffffff; font-size: 11px; font-weight: 700; cursor: pointer; }
-.name-code-box, .name-preview-box { margin-top: 8px; padding: 8px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.22); font-size: 11.5px; line-height: 1.45; word-break: break-word; white-space: pre-line; }
-.name-code-box { background: rgba(7, 5, 18, 0.72); color: #f8fafc; }
-.name-preview-box { background: rgba(255, 255, 255, 0.08); border-style: dashed; font-size: 13px; line-height: 1.65; color: #ffffff; }
-.menu-hint-text { margin-top: 8px; font-size: 11.5px; color: #e2e8f0; line-height: 1.4; }
+.aura-btn:active {
+    transform: translateY(2px) translateZ(0) !important;
+}
 
-.mobile-question-box { position: relative; z-index: 2; margin: 14px 12px 8px; padding: 16px 12px 14px; border-radius: 16px; background: rgba(14, 10, 30, 0.62); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.24); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42); text-align: center; transform: translateZ(0); }
-.mobile-question-box h1 { margin: 0 0 6px; font-size: 22px; color: #ffffff; }
-.mobile-question-box h2 { margin: 0 0 12px; font-size: 16px; font-weight: 700; line-height: 1.45; overflow-wrap: anywhere; word-break: break-word; }
-.mobile-btn-group { position: relative; min-height: 46px; display: flex; justify-content: center; align-items: center; gap: 14px; }
-#lbYesBtnWrap { display: inline-block; }
-#lbNo { position: relative; display: inline-block; z-index: 15; will-change: left, top; }
+@keyframes auraBtnFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* 1 nút Menu kéo thả xuyên thấu */
+#single-menu-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 22px;
+    z-index: 40;
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    background: linear-gradient(125deg, rgba(255, 42, 133, 0.58), rgba(155, 93, 229, 0.58), rgba(0, 187, 249, 0.58));
+    background-size: 220% 220%;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    animation: auraBtnFlow 4.2s linear infinite;
+    transform: translateZ(0);
+}
+
+#single-menu-btn:active {
+    cursor: grabbing;
+}
+
+/* Thẻ Menu xuyên thấu kéo thả */
+#single-menu-panel {
+    display: none;
+    position: fixed;
+    left: 14px;
+    top: 88px;
+    z-index: 39;
+    width: 352px;
+    max-width: calc(100vw - 28px);
+    max-height: 76vh;
+    border-radius: 16px;
+    background: linear-gradient(160deg, rgba(20, 14, 44, 0.58), rgba(9, 7, 22, 0.66));
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    transform: translateZ(0);
+}
+
+.drag-menu-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 12px;
+    background: linear-gradient(90deg, rgba(255, 42, 133, 0.24), rgba(0, 187, 249, 0.22));
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+    font-size: 12.5px;
+    font-weight: 800;
+}
+
+.drag-menu-header:active {
+    cursor: grabbing;
+}
+
+.drag-menu-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.menu-fold-btn {
+    padding: 3px 9px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.drag-menu-body {
+    padding: 12px;
+    max-height: calc(76vh - 44px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.drag-menu-body.collapsed {
+    display: none;
+}
+
+.menu-mode-row {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+.menu-mode-btn {
+    flex: 1 1 auto;
+    padding: 6px 7px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.1);
+    color: #e2e8f0;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.menu-mode-btn.active {
+    background: linear-gradient(120deg, rgba(255, 42, 133, 0.85), rgba(0, 187, 249, 0.85));
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.75);
+}
+
+.menu-close-btn {
+    padding: 2px 8px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(0, 0, 0, 0.2);
+    color: #fca5a5;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.menu-custom-box {
+    margin-bottom: 8px;
+}
+
+.menu-input-field {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 7px 8px;
+    margin-bottom: 6px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(7, 5, 18, 0.65);
+    color: #ffffff;
+    font-size: 12.5px;
+}
+
+.menu-custom-textarea {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 76px;
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(7, 5, 18, 0.65);
+    color: #ffffff;
+    font-size: 13px;
+    line-height: 1.45;
+    resize: vertical;
+}
+
+.menu-action-row {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.menu-small-btn {
+    padding: 6px 9px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: linear-gradient(120deg, rgba(255, 42, 133, 0.55), rgba(0, 187, 249, 0.55));
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.name-code-box {
+    margin-top: 8px;
+    padding: 8px;
+    border-radius: 8px;
+    background: rgba(7, 5, 18, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: #f8fafc;
+    word-break: break-word;
+    white-space: pre-line;
+}
+
+.name-preview-box {
+    margin-top: 6px;
+    padding: 8px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px dashed rgba(255, 255, 255, 0.25);
+    font-size: 13px;
+    line-height: 1.65;
+    color: #ffffff;
+    word-break: break-word;
+    white-space: pre-line;
+}
+
+.menu-hint-text {
+    margin-top: 8px;
+    font-size: 11.5px;
+    color: #e2e8f0;
+    line-height: 1.4;
+}
+
+.mobile-question-box {
+    position: relative;
+    z-index: 2;
+    margin: 14px 12px 8px;
+    padding: 16px 12px 14px;
+    border-radius: 16px;
+    background: rgba(14, 10, 30, 0.58);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
+    text-align: center;
+    transform: translateZ(0);
+}
+
+.mobile-question-box h1 {
+    margin: 0 0 6px;
+    font-size: 22px;
+    color: #ffffff;
+}
+
+.mobile-question-box h2 {
+    margin: 0 0 12px;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.mobile-btn-group {
+    position: relative;
+    min-height: 46px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+}
+
+#lbYesBtnWrap {
+    display: inline-block;
+}
+
+#lbNo {
+    position: relative;
+    display: inline-block;
+    z-index: 15;
+    will-change: left, top;
+}
 </style>
 
 <script language=javascript >
+
 title_tmp1=document.title
+
 if (title_tmp1.indexOf(">>")!=-1){
+
 title_tmp2=title_tmp1.split(">>");
+
 title_last="*~*"+title_tmp2[1];
+
 title_last=title_last + "*~*" + title_tmp2[2];
+
 }else{
+
 if (title_tmp1.indexOf("*~*")!=-1){
+
 title_tmp2=title_tmp1.split("*~*");
+
 title_last="*~*"+title_tmp2[1];
+
 if (title_last=="*~*"){title_last="*~*"};
+
+if (title_last=="*~*"){title_last="*~*"};
+
 }
+
 else { title_last=" Missing for you, So much... "}
+
 }
+
 title_new=""+title_last+""
+
 step=0
+
 function flash_title()
+
 {
-if (document.hidden) { setTimeout("flash_title()",1000); return; }
-step++
-if (step==8) {step=1}
-if (step==1) {document.title='[~~~~*'+title_new+'*~~~~]'}
-if (step==2) {document.title='[~~~*~'+title_new+'-*~~~]'}
-if (step==3) {document.title='[~~*~~'+title_new+'~~*~~]'}
-if (step==4) {document.title='[~*~~~'+title_new+'~~~*~]'}
-if (step==5) {document.title='[~~*~~'+title_new+'~~*~~]'}
-if (step==6) {document.title='[~~~*~'+title_new+'~*~~~]'}
-if (step==7) {document.title='[~~~~*'+title_new+'*~~~~]'}
-setTimeout("flash_title()",650);
+
+if (document.hidden) {
+	setTimeout("flash_title()",1000);
+	return;
 }
+
+step++
+
+if (step==8) {step=1}
+
+if (step==1) {document.title='[~~~~*'+title_new+'*~~~~]'}
+
+if (step==2) {document.title='[~~~*~'+title_new+'-*~~~]'}
+
+if (step==3) {document.title='[~~*~~'+title_new+'~~*~~]'}
+
+if (step==4) {document.title='[~*~~~'+title_new+'~~~*~]'}
+
+if (step==5) {document.title='[~~*~~'+title_new+'~~*~~]'}
+
+if (step==6) {document.title='[~~~*~'+title_new+'~*~~~]'}
+
+if (step==7) {document.title='[~~~~*'+title_new+'*~~~~]'}
+
+setTimeout("flash_title()",650);
+
+}
+
 flash_title()
 </script> 
 <SCRIPT language=javascript>
+	// Chống click 2 lần thu phóng trên điện thoại
 	(function(){
 		var lastTouchEnd = 0;
 		document.addEventListener('touchend', function(event){
 			var now = Date.now();
-			if (now - lastTouchEnd <= 300) event.preventDefault();
+			if (now - lastTouchEnd <= 300) {
+				event.preventDefault();
+			}
 			lastTouchEnd = now;
 		}, { passive: false });
-		document.addEventListener('dblclick', function(event){ event.preventDefault(); }, { passive: false });
+		document.addEventListener('dblclick', function(event){
+			event.preventDefault();
+		}, { passive: false });
 	})();
 
 	function scrollTypewriterAndMenuToTop(){
@@ -552,39 +1248,101 @@ flash_title()
 		if (menuBody) menuBody.scrollTop = 0;
 	}
 
+	// ========== DANH SÁCH TÊN ĐẦY ĐỦ .WEBP KHUNG AVATAR ==========
 	var WEBP_AVATAR_FRAMES = [
-		'khung-phuc-loi-mua-19.webp','khung-phuc-loi-mua-20.webp','khung-phuc-loi-mua-21.webp',
-		'khung-svip-389.webp','khung-svip-390.webp','khung-svip-391.webp','khung-svip-392.webp',
-		'khung-svip-393.webp','khung-svip-394.webp','khung-svip-395.webp','khung-svip-396.webp',
-		'khung-svip-397.webp','khung-svip-398.webp','khung-svip-399.webp','khung-svip-435.webp',
-		'khung-svip-436.webp','khung-svip-437.webp','khung-svip-438.webp',
+		'khung-phuc-loi-mua-19.webp',
+		'khung-phuc-loi-mua-20.webp',
+		'khung-phuc-loi-mua-21.webp',
+		'khung-svip-389.webp',
+		'khung-svip-390.webp',
+		'khung-svip-391.webp',
+		'khung-svip-392.webp',
+		'khung-svip-393.webp',
+		'khung-svip-394.webp',
+		'khung-svip-395.webp',
+		'khung-svip-396.webp',
+		'khung-svip-397.webp',
+		'khung-svip-398.webp',
+		'khung-svip-399.webp',
+		'khung-svip-435.webp',
+		'khung-svip-436.webp',
+		'khung-svip-437.webp',
+		'khung-svip-438.webp',
 		'khung-top-1-truyen-thua-2026-v2.webp',
-		'khung-vip-252.webp','khung-vip-274-1.webp','khung-vip-294.webp','khung-vip-296.webp',
-		'khung-vip-303.webp','khung-vip-313-v2.webp','khung-vip-314-v2.webp','khung-vip-326.webp',
-		'khung-vip-334.webp','khung-vip-341.webp','khung-vip-343.webp','khung-vip-369.webp',
-		'khung-vip-370-v2.webp','khung-vip-373.webp','khung-vip-387.webp','khung-vip-388.webp'
+		'khung-vip-252.webp',
+		'khung-vip-274-1.webp',
+		'khung-vip-294.webp',
+		'khung-vip-296.webp',
+		'khung-vip-303.webp',
+		'khung-vip-313-v2.webp',
+		'khung-vip-314-v2.webp',
+		'khung-vip-326.webp',
+		'khung-vip-334.webp',
+		'khung-vip-341.webp',
+		'khung-vip-343.webp',
+		'khung-vip-369.webp',
+		'khung-vip-370-v2.webp',
+		'khung-vip-373.webp',
+		'khung-vip-387.webp',
+		'khung-vip-388.webp'
 	];
 
+	// ========== DANH SÁCH TÊN ĐẦY ĐỦ BACKGROUND TÊN CHỌN (.gif & .webp) ==========
 	var NAME_BG_ASSETS = [
-		{ file: '111.gif', dir: '' },{ file: '112.gif', dir: '' },{ file: 'chan-than.gif', dir: '' },
-		{ file: 'chan-tien-pntt.gif', dir: '' },{ file: 'chan_nhat-fl.gif', dir: '' },{ file: 'dai_thua.gif', dir: '' },
-		{ file: 'dau-de-sp.gif', dir: '' },{ file: 'dau_thanh_2024.gif', dir: '' },{ file: 'dau_ton-fl.gif', dir: '' },
-		{ file: 'dau_tong.gif', dir: '' },{ file: 'do_kiep_ky_2024.gif', dir: '' },{ file: 'hon_dau_la_052024.gif', dir: '' },
-		{ file: 'hon_de_v2.gif', dir: '' },{ file: 'hon_thanh_v2.gif', dir: '' },{ file: 'hop_the.gif', dir: '' },
-		{ file: 'phong-hao-dau-la.gif', dir: '' },{ file: 'than_hoa.gif', dir: '' },{ file: 'thanh_te_27.gif', dir: '' },
-		{ file: 'thien-than.gif', dir: '' },{ file: 'tinh-niet-fx.gif', dir: '' },{ file: 'vu_tru_chi_chu_2024.gif', dir: '' },
-		{ file: 'vu_tru_ton_gia.gif', dir: '' },{ file: '1.webp', dir: '' }
+		{ file: '111.gif', dir: '' },
+		{ file: '112.gif', dir: '' },
+		{ file: 'chan-than.gif', dir: '' },
+		{ file: 'chan-tien-pntt.gif', dir: '' },
+		{ file: 'chan_nhat-fl.gif', dir: '' },
+		{ file: 'dai_thua.gif', dir: '' },
+		{ file: 'dau-de-sp.gif', dir: '' },
+		{ file: 'dau_thanh_2024.gif', dir: '' },
+		{ file: 'dau_ton-fl.gif', dir: '' },
+		{ file: 'dau_tong.gif', dir: '' },
+		{ file: 'do_kiep_ky_2024.gif', dir: '' },
+		{ file: 'hon_dau_la_052024.gif', dir: '' },
+		{ file: 'hon_de_v2.gif', dir: '' },
+		{ file: 'hon_thanh_v2.gif', dir: '' },
+		{ file: 'hop_the.gif', dir: '' },
+		{ file: 'phong-hao-dau-la.gif', dir: '' },
+		{ file: 'than_hoa.gif', dir: '' },
+		{ file: 'thanh_te_27.gif', dir: '' },
+		{ file: 'thien-than.gif', dir: '' },
+		{ file: 'tinh-niet-fx.gif', dir: '' },
+		{ file: 'vu_tru_chi_chu_2024.gif', dir: '' },
+		{ file: 'vu_tru_ton_gia.gif', dir: '' },
+		{ file: '1.webp', dir: '' }
 	];
 
+	// ========== DANH SÁCH TÊN ĐẦY ĐỦ DANH HIỆU .WEBP (THEO ĐƯỜNG DẪN REPO) ==========
 	var DANH_HIEU_WEBP_LIST = [
-		'ba-ba-cau.webp','bach-chien-vo-song.webp','bach-trach-1.webp','can-khon-kim-chu.webp',
-		'co-chut-danh-tieng.webp','dap-thien-van-dao-30268.webp','dinh-cap-dai-tong.webp','giau-nut-vach.webp',
-		'hu-dao.webp','hu-khong-chan-than.webp','khuy-niet-1.webp','kim-tien-fix.webp',
-		'kim-van-toa-dinh.webp','mau-tong-top-1.webp','mi-nguyet-yeu-ho.webp','nha-co-mo.webp',
-		'than-quan.webp','that-tinh-bac-dau.webp','thich-thi-nap.webp','thien-chi-ton.webp',
-		'thien-menh-ky-tai.webp','toai-niet.webp','van_dinh.webp','vip-60th.webp'
+		'ba-ba-cau.webp',
+		'bach-chien-vo-song.webp',
+		'bach-trach-1.webp',
+		'can-khon-kim-chu.webp',
+		'co-chut-danh-tieng.webp',
+		'dap-thien-van-dao-30268.webp',
+		'dinh-cap-dai-tong.webp',
+		'giau-nut-vach.webp',
+		'hu-dao.webp',
+		'hu-khong-chan-than.webp',
+		'khuy-niet-1.webp',
+		'kim-tien-fix.webp',
+		'kim-van-toa-dinh.webp',
+		'mau-tong-top-1.webp',
+		'mi-nguyet-yeu-ho.webp',
+		'nha-co-mo.webp',
+		'than-quan.webp',
+		'that-tinh-bac-dau.webp',
+		'thich-thi-nap.webp',
+		'thien-chi-ton.webp',
+		'thien-menh-ky-tai.webp',
+		'toai-niet.webp',
+		'van_dinh.webp',
+		'vip-60th.webp'
 	];
 
+	// ========== QUẢN LÝ AVATAR, VIP/SVIP/URSVIP/ULTRAVIP & BẢNG TÊN DANH HIỆU ==========
 	var DEFAULT_AVATAR_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
 		'<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">' +
 		'<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
@@ -596,7 +1354,10 @@ flash_title()
 	);
 
 	var PRESET_AVATARS = [
-		{ label: 'Aura Neon', url: DEFAULT_AVATAR_SVG },
+		{
+			label: 'Aura Neon',
+			url: DEFAULT_AVATAR_SVG
+		},
 		{
 			label: 'Thiên Đế Vàng',
 			url: 'data:image/svg+xml;utf8,' + encodeURIComponent(
@@ -646,7 +1407,7 @@ flash_title()
 			'co-chut-danh-tieng.webp'
 		],
 		activeSlotIdx: 0,
-		activeTab: 'titles',
+		activeDrawer: 'titles',
 		avatar: DEFAULT_AVATAR_SVG,
 		collapsed: false
 	};
@@ -667,14 +1428,14 @@ flash_title()
 
 	function saveProfileToStorage(){
 		try {
-			localStorage.setItem('aura_profile_state_v7', JSON.stringify(profileState));
-			localStorage.setItem('aura_title_board_v7', JSON.stringify(titleBoardEntries));
+			localStorage.setItem('aura_profile_state_v6', JSON.stringify(profileState));
+			localStorage.setItem('aura_title_board_v6', JSON.stringify(titleBoardEntries));
 		} catch (e) {}
 	}
 
 	function loadProfileFromStorage(){
 		try {
-			var rawP = localStorage.getItem('aura_profile_state_v7');
+			var rawP = localStorage.getItem('aura_profile_state_v6');
 			if (rawP) {
 				var parsedP = JSON.parse(rawP);
 				if (parsedP && typeof parsedP === 'object') {
@@ -690,29 +1451,33 @@ flash_title()
 					profileState.danhHieuWebpDir = (typeof parsedP.danhHieuWebpDir === 'string') ? parsedP.danhHieuWebpDir : profileState.danhHieuWebpDir;
 					if (Array.isArray(parsedP.danhHieuSlots)) profileState.danhHieuSlots = parsedP.danhHieuSlots.slice(0, 4);
 					if (typeof parsedP.activeSlotIdx === 'number') profileState.activeSlotIdx = parsedP.activeSlotIdx;
-					if (parsedP.activeTab) profileState.activeTab = parsedP.activeTab;
+					if (parsedP.activeDrawer) profileState.activeDrawer = parsedP.activeDrawer;
 					profileState.avatar = parsedP.avatar || profileState.avatar;
 					profileState.collapsed = Boolean(parsedP.collapsed);
 				}
 			}
-			var rawB = localStorage.getItem('aura_title_board_v7');
+			var rawB = localStorage.getItem('aura_title_board_v6');
 			if (rawB) {
 				var parsedB = JSON.parse(rawB);
-				if (Array.isArray(parsedB) && parsedB.length > 0) titleBoardEntries = parsedB;
+				if (Array.isArray(parsedB) && parsedB.length > 0) {
+					titleBoardEntries = parsedB;
+				}
 			}
 		} catch (e) {}
 	}
 
-	function switchProfileTab(tabName){
-		profileState.activeTab = tabName || 'titles';
+	function toggleProfileDrawer(drawerName){
+		profileState.activeDrawer = (profileState.activeDrawer === drawerName) ? '' : drawerName;
 		renderProfileUI();
 		saveProfileToStorage();
 	}
 
-	function selectDanhHieuSlot(idx){
+	function clickTitleSlotBtn(idx){
 		profileState.activeSlotIdx = idx;
-		profileState.activeTab = 'titles';
-		profileState.collapsed = false;
+		if (!Array.isArray(profileState.danhHieuSlots)) profileState.danhHieuSlots = ['','','',''];
+		var chosen = profileState.danhHieuSlots[idx] || '';
+		if (chosen) profileState.danhHieuWebpFile = chosen;
+		profileState.activeDrawer = 'titles';
 		renderProfileUI();
 		saveProfileToStorage();
 	}
@@ -720,7 +1485,7 @@ flash_title()
 	function setDanhHieuSlot(idx, fileName){
 		if (!Array.isArray(profileState.danhHieuSlots)) profileState.danhHieuSlots = ['','','',''];
 		profileState.danhHieuSlots[idx] = fileName || '';
-		if (idx === profileState.activeSlotIdx || idx === 0) profileState.danhHieuWebpFile = fileName || '';
+		if (idx === profileState.activeSlotIdx) profileState.danhHieuWebpFile = fileName || '';
 		renderProfileUI();
 		saveProfileToStorage();
 	}
@@ -729,7 +1494,10 @@ flash_title()
 		var sel = document.getElementById('profileWebpSelect');
 		if (!sel) return;
 		var html = '<option value="">-- Không dùng khung .webp --</option>';
-		for (var i = 0; i < WEBP_AVATAR_FRAMES.length; i++) html += '<option value="' + WEBP_AVATAR_FRAMES[i] + '">' + WEBP_AVATAR_FRAMES[i] + '</option>';
+		for (var i = 0; i < WEBP_AVATAR_FRAMES.length; i++) {
+			var fname = WEBP_AVATAR_FRAMES[i];
+			html += '<option value="' + fname + '">' + fname + '</option>';
+		}
 		sel.innerHTML = html;
 		sel.value = profileState.webpFile || '';
 	}
@@ -738,14 +1506,20 @@ flash_title()
 		var sel = document.getElementById('profileNameBgSelect');
 		if (!sel) return;
 		var html = '<option value="">-- Không dùng background tên --</option>';
-		for (var i = 0; i < NAME_BG_ASSETS.length; i++) html += '<option value="' + NAME_BG_ASSETS[i].file + '">' + NAME_BG_ASSETS[i].file + '</option>';
+		for (var i = 0; i < NAME_BG_ASSETS.length; i++) {
+			var item = NAME_BG_ASSETS[i];
+			html += '<option value="' + item.file + '">' + item.file + '</option>';
+		}
 		sel.innerHTML = html;
 		sel.value = profileState.nameBgFile || '';
 	}
 
 	function populateDanhHieuWebpSelect(){
 		var dhOpts = '<option value="">-- Không dùng danh hiệu .webp --</option>';
-		for (var i = 0; i < DANH_HIEU_WEBP_LIST.length; i++) dhOpts += '<option value="' + DANH_HIEU_WEBP_LIST[i] + '">' + DANH_HIEU_WEBP_LIST[i] + '</option>';
+		for (var i = 0; i < DANH_HIEU_WEBP_LIST.length; i++) {
+			var dname = DANH_HIEU_WEBP_LIST[i];
+			dhOpts += '<option value="' + dname + '">' + dname + '</option>';
+		}
 		var sel = document.getElementById('profileDanhHieuWebpSelect');
 		if (sel) { sel.innerHTML = dhOpts; sel.value = profileState.danhHieuWebpFile || ''; }
 		for (var s = 0; s < 4; s++) {
@@ -756,14 +1530,46 @@ flash_title()
 
 	function setProfileCardCollapsed(collapsed){
 		profileState.collapsed = Boolean(collapsed);
+		var bodyEl = document.getElementById('profileCardBody');
+		var btnEl = document.getElementById('profileFoldBtn');
+		if (bodyEl) {
+			bodyEl.className = profileState.collapsed ? 'profile-card-body collapsed' : 'profile-card-body';
+		}
+		if (btnEl) {
+			btnEl.textContent = profileState.collapsed ? 'Mở rộng' : 'Thu gọn';
+		}
+		saveProfileToStorage();
+	}
+
+	function toggleProfileCardCollapse(){
+		setProfileCardCollapsed(!profileState.collapsed);
+	}
+
+	function setVipTier(tierKey){
+		if (!TIER_META[tierKey]) return;
+		profileState.tier = tierKey;
 		renderProfileUI();
 		saveProfileToStorage();
 	}
-	function toggleProfileCardCollapse(){ setProfileCardCollapsed(!profileState.collapsed); }
-	function setVipTier(tierKey){ if (!TIER_META[tierKey]) return; profileState.tier = tierKey; renderProfileUI(); saveProfileToStorage(); }
-	function setAvatarFrame(frameClass){ profileState.frame = frameClass || 'frame-default'; renderProfileUI(); saveProfileToStorage(); }
-	function setWebpFrame(fileName){ profileState.webpFile = fileName || ''; renderProfileUI(); saveProfileToStorage(); }
-	function setNameBgAsset(fileName){ profileState.nameBgFile = fileName || ''; renderProfileUI(); saveProfileToStorage(); }
+
+	function setAvatarFrame(frameClass){
+		profileState.frame = frameClass || 'frame-default';
+		renderProfileUI();
+		saveProfileToStorage();
+	}
+
+	function setWebpFrame(fileName){
+		profileState.webpFile = fileName || '';
+		renderProfileUI();
+		saveProfileToStorage();
+	}
+
+	function setNameBgAsset(fileName){
+		profileState.nameBgFile = fileName || '';
+		renderProfileUI();
+		saveProfileToStorage();
+	}
+
 	function setDanhHieuWebpAsset(fileName){
 		profileState.danhHieuWebpFile = fileName || '';
 		if (!Array.isArray(profileState.danhHieuSlots)) profileState.danhHieuSlots = ['','','',''];
@@ -785,17 +1591,39 @@ flash_title()
 		var dhDirEl = document.getElementById('profileDanhHieuDirInput');
 		var urlEl = document.getElementById('profileAvatarUrlInput');
 
-		if (nameEl && nameEl.value.trim()) profileState.name = nameEl.value.trim();
-		if (titleEl && titleEl.value.trim()) profileState.title = titleEl.value.trim();
-		if (tierEl && TIER_META[tierEl.value]) profileState.tier = tierEl.value;
-		if (frameEl && frameEl.value) profileState.frame = frameEl.value;
-		if (webpEl) profileState.webpFile = webpEl.value || '';
-		if (dirEl && document.activeElement === dirEl) profileState.webpBaseDir = dirEl.value.trim();
-		if (bgSelEl) profileState.nameBgFile = bgSelEl.value || '';
-		if (bgDirEl && document.activeElement === bgDirEl) profileState.nameBgDir = bgDirEl.value.trim();
-		if (dhSelEl) profileState.danhHieuWebpFile = dhSelEl.value || '';
-		if (dhDirEl && document.activeElement === dhDirEl) profileState.danhHieuWebpDir = dhDirEl.value.trim();
-		if (urlEl && urlEl.value.trim()) profileState.avatar = urlEl.value.trim();
+		if (nameEl && nameEl.value.trim()) {
+			profileState.name = nameEl.value.trim();
+		}
+		if (titleEl && titleEl.value.trim()) {
+			profileState.title = titleEl.value.trim();
+		}
+		if (tierEl && TIER_META[tierEl.value]) {
+			profileState.tier = tierEl.value;
+		}
+		if (frameEl && frameEl.value) {
+			profileState.frame = frameEl.value;
+		}
+		if (webpEl) {
+			profileState.webpFile = webpEl.value || '';
+		}
+		if (dirEl && document.activeElement === dirEl) {
+			profileState.webpBaseDir = dirEl.value.trim();
+		}
+		if (bgSelEl) {
+			profileState.nameBgFile = bgSelEl.value || '';
+		}
+		if (bgDirEl && document.activeElement === bgDirEl) {
+			profileState.nameBgDir = bgDirEl.value.trim();
+		}
+		if (dhSelEl) {
+			profileState.danhHieuWebpFile = dhSelEl.value || '';
+		}
+		if (dhDirEl && document.activeElement === dhDirEl) {
+			profileState.danhHieuWebpDir = dhDirEl.value.trim();
+		}
+		if (urlEl && urlEl.value.trim()) {
+			profileState.avatar = urlEl.value.trim();
+		}
 
 		renderProfileUI();
 		saveProfileToStorage();
@@ -803,6 +1631,7 @@ flash_title()
 
 	function handleAvatarFileUpload(inputEl){
 		if (!inputEl || !inputEl.files || !inputEl.files[0]) return;
+		var file = inputEl.files[0];
 		var reader = new FileReader();
 		reader.onload = function(evt){
 			if (evt && evt.target && evt.target.result) {
@@ -813,20 +1642,35 @@ flash_title()
 				saveProfileToStorage();
 			}
 		};
-		reader.readAsDataURL(inputEl.files[0]);
+		reader.readAsDataURL(file);
 	}
 
 	function cyclePresetAvatar(){
 		var curIdx = -1;
-		for (var i = 0; i < PRESET_AVATARS.length; i++) { if (PRESET_AVATARS[i].url === profileState.avatar) { curIdx = i; break; } }
-		profileState.avatar = PRESET_AVATARS[(curIdx + 1) % PRESET_AVATARS.length].url;
+		for (var i = 0; i < PRESET_AVATARS.length; i++) {
+			if (PRESET_AVATARS[i].url === profileState.avatar) {
+				curIdx = i;
+				break;
+			}
+		}
+		var next = PRESET_AVATARS[(curIdx + 1) % PRESET_AVATARS.length];
+		profileState.avatar = next.url;
 		renderProfileUI();
 		saveProfileToStorage();
 	}
 
 	function addCurrentToTitleBoard(){
 		applyProfileInputs();
-		titleBoardEntries.unshift({ id: 't_' + Date.now(), name: profileState.name, title: profileState.title, tier: profileState.tier, webpFile: profileState.webpFile, nameBgFile: profileState.nameBgFile, danhHieuWebpFile: profileState.danhHieuWebpFile });
+		var newItem = {
+			id: 't_' + Date.now(),
+			name: profileState.name,
+			title: profileState.title,
+			tier: profileState.tier,
+			webpFile: profileState.webpFile,
+			nameBgFile: profileState.nameBgFile,
+			danhHieuWebpFile: profileState.danhHieuWebpFile
+		};
+		titleBoardEntries.unshift(newItem);
 		if (titleBoardEntries.length > 20) titleBoardEntries.pop();
 		renderTitleBoard();
 		saveProfileToStorage();
@@ -835,11 +1679,19 @@ flash_title()
 	function applyBoardEntry(idx){
 		var item = titleBoardEntries[idx];
 		if (!item) return;
-		profileState.name = item.name; profileState.title = item.title;
+		profileState.name = item.name;
+		profileState.title = item.title;
 		profileState.tier = TIER_META[item.tier] ? item.tier : 'VIP';
-		if (typeof item.webpFile === 'string') profileState.webpFile = item.webpFile;
-		if (typeof item.nameBgFile === 'string') profileState.nameBgFile = item.nameBgFile;
-		if (typeof item.danhHieuWebpFile === 'string') { profileState.danhHieuWebpFile = item.danhHieuWebpFile; profileState.danhHieuSlots[0] = item.danhHieuWebpFile; }
+		if (typeof item.webpFile === 'string') {
+			profileState.webpFile = item.webpFile;
+		}
+		if (typeof item.nameBgFile === 'string') {
+			profileState.nameBgFile = item.nameBgFile;
+		}
+		if (typeof item.danhHieuWebpFile === 'string') {
+			profileState.danhHieuWebpFile = item.danhHieuWebpFile;
+			profileState.danhHieuSlots[0] = item.danhHieuWebpFile;
+		}
 		renderProfileUI();
 		saveProfileToStorage();
 	}
@@ -858,13 +1710,32 @@ flash_title()
 		for (var i = 0; i < titleBoardEntries.length; i++) {
 			var it = titleBoardEntries[i];
 			var isSel = (it.name === profileState.name && it.title === profileState.title && it.tier === profileState.tier);
-			html += '<div class="title-board-item' + (isSel ? ' selected' : '') + '"><div class="title-board-meta"><b>' + escapePlainText(it.name) + '</b> <span style="color:#fde68a;">[' + escapePlainText(it.tier) + ']</span><br><span style="color:#cbd5e1;">Danh hiệu: ' + escapePlainText(it.title) + '</span><br><span style="color:#fef08a;font-family:Consolas,monospace;font-size:11px;">DH .webp: ' + escapePlainText(it.danhHieuWebpFile || 'Chữ thường') + '</span></div><div class="title-board-actions"><button type="button" class="ctrl-mini-btn" onclick="applyBoardEntry(' + i + ')">Dùng</button><button type="button" class="ctrl-mini-btn" onclick="removeBoardEntry(' + i + ')">Xóa</button></div></div>';
+			var frameLabel = it.webpFile ? it.webpFile : 'Mặc định';
+			var bgLabel = it.nameBgFile ? it.nameBgFile : 'Không có';
+			var dhLabel = it.danhHieuWebpFile ? it.danhHieuWebpFile : 'Chữ thường';
+			html +=
+				'<div class="title-board-item' + (isSel ? ' selected' : '') + '">' +
+					'<div class="title-board-meta">' +
+						'<b>' + escapePlainText(it.name) + '</b> ' +
+						'<span style="color:#fde68a;">[' + escapePlainText(it.tier) + ']</span><br>' +
+						'<span style="color:#cbd5e1;">Danh hiệu: ' + escapePlainText(it.title) + '</span><br>' +
+						'<span style="color:#fef08a;font-family:Consolas,monospace;font-size:11px;">DH .webp: ' + escapePlainText(dhLabel) + '</span><br>' +
+						'<span style="color:#5eead4;font-family:Consolas,monospace;font-size:11px;">Khung: ' + escapePlainText(frameLabel) + '</span><br>' +
+						'<span style="color:#f9a8d4;font-family:Consolas,monospace;font-size:11px;">BG tên: ' + escapePlainText(bgLabel) + '</span>' +
+					'</div>' +
+					'<div class="title-board-actions">' +
+						'<button type="button" class="ctrl-mini-btn" onclick="applyBoardEntry(' + i + ')">Dùng</button>' +
+						'<button type="button" class="ctrl-mini-btn" onclick="removeBoardEntry(' + i + ')">Xóa</button>' +
+					'</div>' +
+				'</div>';
 		}
 		listEl.innerHTML = html;
 	}
 
 	function renderProfileUI(){
-		populateWebpSelect(); populateNameBgSelect(); populateDanhHieuWebpSelect();
+		populateWebpSelect();
+		populateNameBgSelect();
+		populateDanhHieuWebpSelect();
 
 		var cardEl = document.getElementById('profileVipCard');
 		var bodyEl = document.getElementById('profileCardBody');
@@ -874,85 +1745,13 @@ flash_title()
 		var webpImgEl = document.getElementById('avatarWebpOverlay');
 		var nameStageEl = document.getElementById('nameBgStageBox');
 		var dhImgEl = document.getElementById('danhHieuWebpImg');
+		var webpBannerEl = document.getElementById('selectedWebpBanner');
+		var bgBannerEl = document.getElementById('selectedNameBgBanner');
+		var dhBannerEl = document.getElementById('selectedDanhHieuBanner');
 		var crownEl = document.getElementById('vipCrownTag');
 		var nameDispEl = document.getElementById('profileDisplayName');
 		var tierPillEl = document.getElementById('profileTierPill');
 		var titleBadgeEl = document.getElementById('profileTitleBadge');
-
-		var tMeta = TIER_META[profileState.tier] || TIER_META.VIP;
-		if (cardEl) cardEl.className = 'profile-vip-card tier-' + profileState.tier.toLowerCase();
-		if (bodyEl) bodyEl.className = profileState.collapsed ? 'profile-card-body collapsed' : 'profile-card-body';
-		if (foldBtn) foldBtn.textContent = profileState.collapsed ? 'Mở rộng' : 'Thu gọn';
-		if (stageEl) stageEl.className = 'avatar-stage ' + (profileState.frame || 'frame-default');
-		if (imgEl) imgEl.src = profileState.avatar || DEFAULT_AVATAR_SVG;
-		if (crownEl) crownEl.textContent = tMeta.crown;
-		if (nameDispEl) nameDispEl.textContent = profileState.name;
-		if (tierPillEl) tierPillEl.textContent = tMeta.label;
-		if (titleBadgeEl) titleBadgeEl.textContent = '✦ ' + profileState.title;
-
-		var cleanDhDir = String(profileState.danhHieuWebpDir || '').replace(/\/+$/, '');
-		function buildDhSrc(f){ return f ? (cleanDhDir ? (cleanDhDir + '/' + f) : f) : ''; }
-
-		var stripEl = document.getElementById('vipTopTitlesStrip');
-		if (stripEl) {
-			var slots = Array.isArray(profileState.danhHieuSlots) ? profileState.danhHieuSlots : ['','','',''];
-			var sHtml = '';
-			for (var s = 0; s < 4; s++) {
-				var f = slots[s] || '';
-				var src = buildDhSrc(f);
-				var isAct = (profileState.activeSlotIdx === s) ? ' active' : '';
-				sHtml += '<div class="vip-top-title-slot slot-' + s + isAct + '" onclick="selectDanhHieuSlot(' + s + ')">' +
-					(src ? '<img src="' + src + '" alt="" onload="this.classList.add(\'loaded\')" onerror="this.classList.remove(\'loaded\')" />' : '') +
-					'<span class="vip-top-title-label">' + (f ? f.replace(/\.webp$/i, '') : 'DH ' + (s + 1)) + '</span></div>';
-			}
-			stripEl.innerHTML = sHtml;
-		}
-
-		var cleanWebpDir = String(profileState.webpBaseDir || '').replace(/\/+$/, '');
-		var fullWebpSrc = profileState.webpFile ? (cleanWebpDir ? (cleanWebpDir + '/' + profileState.webpFile) : profileState.webpFile) : '';
-		if (webpImgEl) {
-			webpImgEl.classList.remove('loaded');
-			if (fullWebpSrc) {
-				webpImgEl.className = 'avatar-webp-overlay has-frame';
-				webpImgEl.onload = function(){ webpImgEl.classList.add('loaded'); };
-				webpImgEl.onerror = function(){ webpImgEl.classList.remove('loaded'); };
-				webpImgEl.src = fullWebpSrc;
-				if (webpImgEl.complete && webpImgEl.naturalWidth > 0) webpImgEl.classList.add('loaded');
-			} else { webpImgEl.removeAttribute('src'); webpImgEl.className = 'avatar-webp-overlay'; }
-		}
-
-		var foundBg = findNameBgAsset(profileState.nameBgFile);
-		var customBgDir = String(profileState.nameBgDir || '').replace(/\/+$/, '');
-		var effectiveBgDir = customBgDir || (foundBg ? foundBg.dir.replace(/\/+$/, '') : '');
-		var fullBgSrc = profileState.nameBgFile ? (effectiveBgDir ? (effectiveBgDir + '/' + profileState.nameBgFile) : profileState.nameBgFile) : '';
-		if (nameStageEl) {
-			if (fullBgSrc) { nameStageEl.style.backgroundImage = 'url("' + fullBgSrc + '")'; nameStageEl.className = 'name-bg-stage has-name-bg'; }
-			else { nameStageEl.style.backgroundImage = ''; nameStageEl.className = 'name-bg-stage'; }
-		}
-
-		var fullDhSrc = buildDhSrc(profileState.danhHieuWebpFile);
-		if (dhImgEl) {
-			dhImgEl.classList.remove('loaded');
-			if (fullDhSrc) {
-				dhImgEl.className = 'danh-hieu-webp-img visible';
-				dhImgEl.onload = function(){ dhImgEl.classList.add('loaded'); };
-				dhImgEl.onerror = function(){ dhImgEl.classList.remove('loaded'); };
-				dhImgEl.src = fullDhSrc;
-				if (dhImgEl.complete && dhImgEl.naturalWidth > 0) dhImgEl.classList.add('loaded');
-			} else { dhImgEl.removeAttribute('src'); dhImgEl.className = 'danh-hieu-webp-img'; }
-		}
-
-		['titles', 'frame', 'board'].forEach(function(tabName){
-			var tBtn = document.getElementById('tabBtn_' + tabName);
-			var tPanel = document.getElementById('tabPanel_' + tabName);
-			if (tBtn) tBtn.className = 'profile-tab-btn' + (profileState.activeTab === tabName ? ' active' : '');
-			if (tPanel) tPanel.className = 'profile-tab-panel' + (profileState.activeTab === tabName ? ' active' : '');
-		});
-
-		['VIP', 'SVIP', 'URSVIP', 'ULTRAVIP'].forEach(function(tKey){
-			var b = document.getElementById('tierBtn_' + tKey);
-			if (b) b.className = (profileState.tier === tKey) ? 'tier-btn active' : 'tier-btn';
-		});
 
 		var nameInp = document.getElementById('profileNameInput');
 		var titleInp = document.getElementById('profileTitleInput');
@@ -964,6 +1763,131 @@ flash_title()
 		var bgDirInp = document.getElementById('profileNameBgDirInput');
 		var dhSel = document.getElementById('profileDanhHieuWebpSelect');
 		var dhDirInp = document.getElementById('profileDanhHieuDirInput');
+		var genNameInp = document.getElementById('genNameInput');
+		var genTitleInp = document.getElementById('genContentInput');
+
+		var tMeta = TIER_META[profileState.tier] || TIER_META.VIP;
+		var tierLower = profileState.tier.toLowerCase();
+
+		if (cardEl) cardEl.className = 'profile-vip-card tier-' + tierLower;
+		if (bodyEl) bodyEl.className = profileState.collapsed ? 'profile-card-body collapsed' : 'profile-card-body';
+		if (foldBtn) foldBtn.textContent = profileState.collapsed ? 'Mở rộng' : 'Thu gọn';
+		if (stageEl) stageEl.className = 'avatar-stage ' + (profileState.frame || 'frame-default');
+		if (imgEl) imgEl.src = profileState.avatar || DEFAULT_AVATAR_SVG;
+		if (crownEl) crownEl.textContent = tMeta.crown;
+		if (nameDispEl) nameDispEl.textContent = profileState.name;
+		if (tierPillEl) tierPillEl.textContent = tMeta.label;
+		if (titleBadgeEl) titleBadgeEl.textContent = '✦ ' + profileState.title;
+
+		var cleanWebpDir = String(profileState.webpBaseDir || '').replace(/\/+$/, '');
+		var fullWebpSrc = profileState.webpFile
+			? (cleanWebpDir ? (cleanWebpDir + '/' + profileState.webpFile) : profileState.webpFile)
+			: '';
+
+		if (webpImgEl) {
+			webpImgEl.classList.remove('loaded');
+			if (fullWebpSrc) {
+				webpImgEl.className = 'avatar-webp-overlay has-frame';
+				webpImgEl.onload = function(){
+					webpImgEl.classList.add('loaded');
+				};
+				webpImgEl.onerror = function(){
+					webpImgEl.classList.remove('loaded');
+				};
+				webpImgEl.src = fullWebpSrc;
+				if (webpImgEl.complete && webpImgEl.naturalWidth > 0) {
+					webpImgEl.classList.add('loaded');
+				}
+			} else {
+				webpImgEl.removeAttribute('src');
+				webpImgEl.className = 'avatar-webp-overlay';
+			}
+		}
+
+		var foundBg = findNameBgAsset(profileState.nameBgFile);
+		var customBgDir = String(profileState.nameBgDir || '').replace(/\/+$/, '');
+		var effectiveBgDir = customBgDir || (foundBg ? foundBg.dir.replace(/\/+$/, '') : '');
+		var fullBgSrc = profileState.nameBgFile
+			? (effectiveBgDir ? (effectiveBgDir + '/' + profileState.nameBgFile) : profileState.nameBgFile)
+			: '';
+
+		if (nameStageEl) {
+			if (fullBgSrc) {
+				nameStageEl.style.backgroundImage = 'url("' + fullBgSrc + '")';
+				nameStageEl.className = 'name-bg-stage has-name-bg';
+			} else {
+				nameStageEl.style.backgroundImage = '';
+				nameStageEl.className = 'name-bg-stage';
+			}
+		}
+
+		var cleanDhDir = String(profileState.danhHieuWebpDir || '').replace(/\/+$/, '');
+		var fullDhSrc = profileState.danhHieuWebpFile
+			? (cleanDhDir ? (cleanDhDir + '/' + profileState.danhHieuWebpFile) : profileState.danhHieuWebpFile)
+			: '';
+
+		if (dhImgEl) {
+			dhImgEl.classList.remove('loaded');
+			if (fullDhSrc) {
+				dhImgEl.className = 'danh-hieu-webp-img visible';
+				dhImgEl.alt = profileState.danhHieuWebpFile;
+				dhImgEl.onload = function(){
+					dhImgEl.classList.add('loaded');
+				};
+				dhImgEl.onerror = function(){
+					dhImgEl.classList.remove('loaded');
+				};
+				dhImgEl.src = fullDhSrc;
+				if (dhImgEl.complete && dhImgEl.naturalWidth > 0) {
+					dhImgEl.classList.add('loaded');
+				}
+			} else {
+				dhImgEl.removeAttribute('src');
+				dhImgEl.className = 'danh-hieu-webp-img';
+			}
+		}
+
+		// Cập nhật 4 nút danh hiệu nằm 1 hàng y chang VIP/SVIP/URSVIP/ULTRAVIP
+		var slots = Array.isArray(profileState.danhHieuSlots) ? profileState.danhHieuSlots : ['','','',''];
+		for (var s = 0; s < 4; s++) {
+			var sBtn = document.getElementById('titleSlotBtn_' + s);
+			var sImg = document.getElementById('titleSlotImg_' + s);
+			var sLbl = document.getElementById('titleSlotLbl_' + s);
+			var f = slots[s] || '';
+			var sSrc = f ? (cleanDhDir ? (cleanDhDir + '/' + f) : f) : '';
+			if (sBtn) sBtn.className = 'tier-btn title-slot-btn' + (profileState.activeSlotIdx === s ? ' active' : '');
+			if (sLbl) sLbl.textContent = f ? f.replace(/\.webp$/i, '') : ('DH ' + (s + 1));
+			if (sImg) {
+				sImg.classList.remove('loaded');
+				if (sSrc) {
+					sImg.onload = function(){ this.classList.add('loaded'); };
+					sImg.onerror = function(){ this.classList.remove('loaded'); };
+					sImg.src = sSrc;
+					if (sImg.complete && sImg.naturalWidth > 0) sImg.classList.add('loaded');
+				} else {
+					sImg.removeAttribute('src');
+				}
+			}
+		}
+
+		if (webpBannerEl) {
+			webpBannerEl.textContent = profileState.webpFile
+				? ('Khung .webp: ' + profileState.webpFile)
+				: 'Khung .webp: Chưa chọn';
+		}
+
+		if (bgBannerEl) {
+			bgBannerEl.textContent = profileState.nameBgFile
+				? ('Background tên: ' + profileState.nameBgFile)
+				: 'Background tên: Chưa chọn';
+		}
+
+		if (dhBannerEl) {
+			dhBannerEl.textContent = profileState.danhHieuWebpFile
+				? ('Danh hiệu .webp: ' + (fullDhSrc || profileState.danhHieuWebpFile))
+				: 'Danh hiệu .webp: Chưa chọn';
+		}
+
 		if (nameInp && document.activeElement !== nameInp) nameInp.value = profileState.name;
 		if (titleInp && document.activeElement !== titleInp) titleInp.value = profileState.title;
 		if (tierSel) tierSel.value = profileState.tier;
@@ -974,21 +1898,333 @@ flash_title()
 		if (bgDirInp && document.activeElement !== bgDirInp) bgDirInp.value = profileState.nameBgDir || '';
 		if (dhSel) dhSel.value = profileState.danhHieuWebpFile || '';
 		if (dhDirInp && document.activeElement !== dhDirInp) dhDirInp.value = profileState.danhHieuWebpDir || '';
+		if (genNameInp && !genNameInp.value) genNameInp.placeholder = 'Nhập tên (vd: ' + profileState.name + ')...';
+		if (genTitleInp && !genTitleInp.value) genTitleInp.placeholder = 'Danh hiệu (vd: ' + profileState.title + ')...';
+
+		var tiers = ['VIP', 'SVIP', 'URSVIP', 'ULTRAVIP'];
+		for (var i = 0; i < tiers.length; i++) {
+			var b = document.getElementById('tierBtn_' + tiers[i]);
+			if (b) b.className = (profileState.tier === tiers[i]) ? 'tier-btn active' : 'tier-btn';
+		}
+
+		['titles', 'frame', 'board'].forEach(function(dName){
+			var tBtn = document.getElementById('drawerTabBtn_' + dName);
+			var tPanel = document.getElementById('drawerPanel_' + dName);
+			var isOpen = (profileState.activeDrawer === dName);
+			if (tBtn) tBtn.className = 'profile-tab-btn' + (isOpen ? ' active' : '');
+			if (tPanel) tPanel.className = 'profile-drawer-panel' + (isOpen ? ' open' : '');
+		});
 
 		renderTitleBoard();
 	}
 
-	function move(){
-		var lbNo = document.getElementById('lbNo');
-		if (!lbNo) return;
-		var vw = window.innerWidth || document.documentElement.clientWidth || 360;
-		var vh = window.innerHeight || document.documentElement.clientHeight || 640;
-		lbNo.style.position = 'fixed';
-		lbNo.style.left = Math.round(Math.random() * Math.max(20, vw - (lbNo.offsetWidth || 110) - 10)) + 'px';
-		lbNo.style.top = Math.round(Math.random() * Math.max(20, vh - (lbNo.offsetHeight || 38) - 10)) + 'px';
+	// 100 câu lời yêu hài hước tự sinh (chống lặp lặp lại theo chu kỳ)
+	var love100Bank = [
+		'Thương em nhiều tới mức thấy em dỗi cũng thấy dễ thương như boss mèo đòi pate.',
+		'Bấm trúng nút này rồi là hết đường thoát khỏi vòng tay anh, kể cả có xài khinh công!',
+		'Người ta thì sợ lỡ chuyến xe buýt cuối, còn anh chỉ sợ lỡ mất một ngày làm em cười.',
+		'Ví em là cốc trà sữa full topping thì anh nguyện làm cái ống hút gắn chặt suốt đời.',
+		'Đạo tâm anh vốn vững như bàn thạch, mà gặp em cười một cái là tự nhiên rớt mất nửa cây máu.',
+		'Em có thể bớt đáng yêu một xíu không? Tim anh sắp quá tải vì thương em quá mức quy định rồi!',
+		'Yêu em không cần lý do, giống như ăn mì gói khuya mà tự nhiên thấy sang ngang.',
+		'Thiên hạ tranh bá giang hồ, còn anh chỉ cần một góc nhỏ cạnh em để nhường hết đồ ngon.',
+		'Mỗi lần em nhắn tin là năng lượng của anh tăng vọt như vừa sạc pin nhanh 120W.',
+		'Chốt sổ một câu siêu thật lòng: Anh thương em nhiều hơn hôm qua và ít hơn ngày mai một chút!',
+		'Gặp em xong linh lực bốc cao, anh quên luôn cả cách giận dỗi là gì.',
+		'Nếu yêu em là một trò chơi, thì anh xin bấm nút chơi lại vô hạn lần.',
+		'Cười lên một cái đi em, cả dải ngân hà cũng phải nhường chỗ cho nụ cười này.',
+		'Em không cần phải làm gì cả, đứng yên hít thở thôi cũng đủ làm anh mê mệt.',
+		'Giang hồ đồn anh lạnh lùng, ai dè gặp em lại mềm nhũn như kem tan giữa trưa.',
+		'Thích em còn nhiều hơn cả số lần anh tự hứa hôm nay sẽ đi ngủ sớm.',
+		'Tiên đan có thể cải lão hoàn đồng, còn em thì cải thiện tâm trạng anh mỗi ngày.',
+		'Mỗi lần em bảo "đói", chân tay anh tự động chuyển sang chế độ giao đồ ăn siêu tốc.',
+		'Đời này có thể thiếu nhiều thứ, nhưng tuyệt đối không thể thiếu một người thương như em.',
+		'Trái tim anh từng khóa chặt, mà gặp em xong ổ khóa tự rớt xuống đất luôn!',
+		'Em là phiên bản giới hạn mà anh chẳng bao giờ muốn nâng cấp sang bản khác.',
+		'Lôi kiếp đánh xuống anh còn đứng vững, chứ em thở dài một cái là anh cuống cuồng.',
+		'Thương em không cần phô trương, chỉ cần em cần là anh xuất hiện ngay.',
+		'Ngồi yên một chỗ mà lòng cứ rộn ràng, hóa ra là đang nghĩ tới em.',
+		'Ví em là nắng ban mai, thì anh xin làm khung cửa sổ mở rộng đón em mỗi sáng.',
+		'Chẳng cần lời có cánh, chỉ cần em cười là mọi chuyện đều hóa nhẹ nhàng.',
+		'Tu luyện trăm năm chưa chắc ngộ ra đạo lý, nhưng nhìn em cười là anh hiểu ngay hạnh phúc.',
+		'Yêu em là thói quen đẹp nhất mà anh chẳng bao giờ muốn bỏ.',
+		'Hôm nay anh bận một việc cực kỳ quan trọng... đó là thương em nhiều thêm một chút!',
+		'Giữa đám đông ồn ào, ánh mắt anh vẫn tự động khóa mục tiêu vào em.',
+		'Em làm mọi thứ trở nên đáng yêu một cách tự nhiên tới mức vô lý.',
+		'Dù có đi qua bao nhiêu mùa mưa nắng, điểm dừng chân của anh vẫn là bên em.',
+		'Một cái liếc nhìn của em cũng đủ làm đạo tâm anh dao động dữ dội.',
+		'Thương em nhiều tới mức nghe nhạc buồn cũng thấy vui vì nhớ tới em.',
+		'Không cần bản đồ kho báu, vì gặp được em đã là trúng số độc đắc rồi.',
+		'Em cười là mùa xuân ghé ngang, làm cả ngày của anh bừng sáng.',
+		'Mỗi ngày trôi qua cùng em đều là một trang nhật ký đáng giá.',
+		'Nếu có kiếp sau, anh vẫn muốn đi con đường có em đứng đợi.',
+		'Linh khí hội tụ vạn phương, nhưng phúc khí lớn nhất của anh vẫn là có em.',
+		'Em là lý do khiến anh muốn cố gắng nhiều hơn mỗi ngày.',
+		'Chỉ cần em thấy vui, nắng mưa gì đối với anh cũng chẳng thành vấn đề.',
+		'Thương em như cách biển ôm bờ, dịu dàng nhưng chưa từng buông tay.',
+		'Nhìn em ăn ngon là anh thấy no lây và hạnh phúc lây.',
+		'Đạo lữ tương lai ơi, cho anh xin một vé đồng hành dài lâu nhé!',
+		'Có những niềm vui giản dị lắm, chỉ là nhắn tin trêu em vài câu.',
+		'Em là dấu chấm hết cho những ngày buồn tẻ của anh.',
+		'Dẫu giang hồ có biến động, lòng anh vẫn hướng về em vững vàng.',
+		'Mỗi khi em gọi tên, mọi mệt mỏi đều tan biến theo gió.',
+		'Thương em từ những điều nhỏ nhặt nhất, bền bỉ qua từng ngày.',
+		'Em chính là món quà đẹp nhất mà thời gian gửi tặng cho anh.',
+		'Chỉ cần em còn ở cạnh, mọi thử thách đều trở nên dễ thở hơn.',
+		'Ánh mắt em ấm áp như ly trà nóng giữa ngày trở gió.',
+		'Không cần hứa hẹn xa xôi, chỉ cần hôm nay ta thương nhau thật lòng.',
+		'Em làm trái tim anh nhịp nhàng theo từng câu chuyện nhỏ.',
+		'Dù đi xa tới đâu, anh vẫn luôn muốn quay về nơi có em.',
+		'Thích em đến mức chẳng cần tìm thêm bất kỳ lý do nào khác.',
+		'Nụ cười của em có sức mạnh làm tan chảy mọi muộn phiền.',
+		'Mỗi khoảnh khắc bên em đều đáng trân quý như ngọc ngà.',
+		'Em là bản nhạc hay nhất mà anh muốn nghe lặp lại cả đời.',
+		'Gặp được em là duyên, giữ được em là điều anh luôn trân trọng.',
+		'Trái tim nhỏ bé nhưng chứa cả thế giới dịu dàng của em.',
+		'Thương em trọn vẹn, từ lúc em cười tươi tới lúc em làm nũng.',
+		'Em là tia nắng ấm len qua ô cửa sổ của những ngày dài.',
+		'Càng ở gần em, anh càng thấy mình may mắn hơn.',
+		'Chẳng cần phép màu nào khác, chỉ cần em gật đầu là đủ.',
+		'Mỗi ngày đều có thêm một chút thương dành riêng cho em.',
+		'Em là câu trả lời đẹp nhất cho mọi băn khoăn của anh.',
+		'Đường dài bao nhiêu cũng hóa gần khi có em đi cùng.',
+		'Giữa bộn bề cuộc sống, em là khoảng lặng bình yên nhất.',
+		'Thương em nhẹ nhàng nhưng sâu đậm, như gió vờn mây chiều.',
+		'Một tin nhắn của em cũng đủ làm anh tươi tỉnh cả buổi.',
+		'Em là nét vẽ rực rỡ nhất trong bức tranh thanh xuân của anh.',
+		'Chỉ cần thấy em bình an là lòng anh đã yên tâm lắm rồi.',
+		'Yêu thương đôi khi chỉ là ở cạnh nhau và cùng bật cười.',
+		'Em là điều bất ngờ ngọt ngào nhất mà anh từng gặp.',
+		'Dù năm tháng trôi qua, lòng thương em vẫn vẹn nguyên như cũ.',
+		'Mỗi cái chạm nhẹ đều mang theo sự bình yên khó tả.',
+		'Em là lý do để anh luôn mỉm cười khi nhớ lại.',
+		'Không cần hoa mỹ cầu kỳ, chỉ cần thật lòng là đủ thương.',
+		'Có em bên cạnh, mọi ngày bình thường đều hóa đặc biệt.',
+		'Thương em chân thành, không to tiếng nhưng luôn bền lâu.',
+		'Em là điểm tựa dịu dàng sau những giờ làm việc mệt mỏi.',
+		'Mỗi lần em cười là anh lại thương em thêm một bậc.',
+		'Dù gió có thổi mạnh thế nào, lòng anh vẫn vững vàng bên em.',
+		'Em là một phần đẹp nhất trong thế giới của anh.',
+		'Cảm ơn em đã xuất hiện và làm cuộc sống thêm rực rỡ.',
+		'Thương em nhiều hơn cả những gì anh có thể diễn đạt thành lời.',
+		'Em là khúc dạo đầu ngọt ngào cho những ngày đẹp nhất.',
+		'Chỉ cần có em ở đây, mọi thứ xung quanh đều dịu dàng.',
+		'Từng giây trôi qua có em đều là kỷ niệm khó quên.',
+		'Thương em chẳng cần điều kiện, tự nhiên như nhịp thở.',
+		'Em là ánh sáng ấm áp sưởi ấm những ngày se lạnh.',
+		'Mỗi ngày đều mong thấy em cười thật tươi và rạng rỡ nhé!',
+		'Em là bến đỗ bình yên nhất sau bao hành trình dài.',
+		'Thương em sâu sắc, giản dị và không bao giờ đổi thay.',
+		'Em là điều tuyệt vời nhất mà anh luôn muốn giữ gìn.',
+		'Càng thương em càng thấy cuộc sống này đáng yêu hơn.',
+		'Chỉ cần em vui, anh cũng thấy lòng mình đủ đầy.',
+		'Em là khúc nhạc êm ái nhất giữa cuộc đời vội vã.',
+		'Trăm lời yêu thương cũng chỉ muốn gửi trọn cho mình em!'
+	];
+
+	var love100Queue = [];
+	var lastPickedLove100 = '';
+
+	function nextUniqueLove100(){
+		if (!love100Queue || love100Queue.length === 0) {
+			love100Queue = shuffleIndices(love100Bank.length);
+			if (lastPickedLove100 && love100Queue.length > 1 && love100Bank[love100Queue[love100Queue.length - 1]] === lastPickedLove100) {
+				var t = love100Queue[love100Queue.length - 1];
+				love100Queue[love100Queue.length - 1] = love100Queue[love100Queue.length - 2];
+				love100Queue[love100Queue.length - 2] = t;
+			}
+		}
+		var idx = love100Queue.pop();
+		var lineText = love100Bank[idx];
+		lastPickedLove100 = lineText;
+		return lineText;
 	}
-	function dongy(){ selectTextMode('love'); }
+
+	function generateRandomLove100(){
+		var picked = nextUniqueLove100();
+		var html = '<b>[ LỜI YÊU • TỰ SINH 100 CÂU ]</b><br><br>' + escapePlainText(picked);
+		startCustomTypewriter(html, picked);
+	}
+
+	var boxedLetterMap = {
+		'A': '🇦', 'B': '🇧', 'C': '🇨', 'D': '🇩', 'E': '🇪', 'F': '🇫',
+		'G': '🇬', 'H': '🇭', 'I': '🇮', 'J': '🇯', 'K': '🇰', 'L': '🇱',
+		'M': '🇲', 'N': '🇳', 'O': '🇴', 'P': '🇵', 'Q': '🇶', 'R': '🇷',
+		'S': '🇸', 'T': '🇹', 'U': '🇺', 'V': '🇻', 'W': '🇼', 'X': '🇽',
+		'Y': '🇾', 'Z': '🇿'
+	};
+
+	function toBoxedLetters(str){
+		var upper = String(str || '').toUpperCase();
+		var out = [];
+		for (var i = 0; i < upper.length; i++) {
+			var ch = upper.charAt(i);
+			if (boxedLetterMap[ch]) {
+				out.push(boxedLetterMap[ch]);
+			} else if (ch === ' ') {
+				out.push(' ');
+			} else {
+				out.push(str.charAt(i));
+			}
+		}
+		return out.join(' ').replace(/\s{2,}/g, '  ').trim();
+	}
+
+	var nameStyleIndex = 0;
+	var gifHighlightEnabled = true;
+	var nameStyleLabels = [
+		'Mẫu 1: Viền ▁▁⌇ + Ⓥ',
+		'Mẫu 2: ✿ ♬ 亗 ★',
+		'Mẫu 3: Ｉ❤ＶＮ ▓★▓',
+		'Mẫu 4: Khung ╭─╮︱...︱╰─╯',
+		'Mẫu 5: Chữ ô vuông 🇦 🇧 🇨...'
+	];
+
+	function buildFormattedNameCode(rawName, rawContent, styleIdx){
+		var nameVal = (rawName && rawName.trim()) ? rawName.trim() : profileState.name;
+		var contentVal = (rawContent && rawContent.trim()) ? rawContent.trim() : profileState.title;
+		var boxedName = toBoxedLetters(nameVal);
+		var boxedContent = toBoxedLetters(contentVal);
+
+		if (styleIdx === 1) {
+			return '[b][c][FFCC33]✿ ♬ メ ༒ ☉ 亗 〆★ [FF6600]' + contentVal + ' [FFD319]Ⓥ[EE82EE]' + nameVal;
+		}
+		if (styleIdx === 2) {
+			return '[b][c][FFFFFF]Ｉ❤ＶＮ[FF0000]▓[FFFF33]★[FF0000]▓[FF9900] ⑧⓪⁑ ' + contentVal + ' [EE82EE]' + nameVal;
+		}
+		if (styleIdx === 3) {
+			return '[b][c][FFCC33]╭─╮\n︱ ꚠ ︱' + contentVal + '┊' + nameVal + '[ff00ff]\n╰─╯';
+		}
+		if (styleIdx === 4) {
+			return '[b][c][ff9000]▁[ffffff]▁[808080]⌇ [FF6600]' + boxedContent + ' [C][B][FFD319]Ⓥ[EE82EE]' + boxedName;
+		}
+		return '[b][c][ff9000]▁[ffffff]▁[808080]⌇ [FF6600]' + contentVal + ' [C][B][FFD319]Ⓥ[EE82EE]' + nameVal;
+	}
+
+	function wrapGif112Text(innerHtml){
+		return '<span class="gif-112-text" style="color: red; font-weight: bold; color:#FF0000;">' + innerHtml + '</span>';
+	}
+
+	function wrapLineFullSparkle(lineHtml){
+		return '<span class="aura-line-sparkle">' + lineHtml + '</span>';
+	}
+
+	function apply111And112GifToTypedHtml(rawHtml){
+		var clean = String(rawHtml || '')
+			.replace(/<span[^>]*class=["']?gif-112-(?:text|highlight)["']?[^>]*>/gi, '')
+			.replace(/<span[^>]*class=["']?aura-line-sparkle["']?[^>]*>/gi, '')
+			.replace(/<\/span>/gi, '');
+		if (!gifHighlightEnabled) return clean;
+
+		var lines = clean.split(/(<br\s*\/?>|<\/p\s*>)/i);
+		return lines.map(function(part){
+			if (!part) return '';
+			if (/^(?:<br\s*\/?>|<\/p\s*>)$/i.test(part)) return part;
+			var plainCheck = part.replace(/<[^>]+>/g, '').replace(/&nbsp;/gi, ' ').trim();
+			if (!plainCheck) return part;
+
+			var isPresetLine = /preset-unified-text/i.test(part);
+			var isRedLine = /color\s*:\s*(?:red|#ff0000|#ff3333)/i.test(part);
+			if (isPresetLine) {
+				return wrapLineFullSparkle(part);
+			}
+			if (isRedLine) {
+				return wrapLineFullSparkle(wrapGif112Text(part));
+			}
+			return wrapLineFullSparkle(part);
+		}).join('');
+	}
+
+	function renderHexColorPreviewHtml(rawCode){
+		var str = String(rawCode || '')
+			.replace(/&/g, '&amp;')
+			.replace(/</g, '&lt;')
+			.replace(/>/g, '&gt;');
+		str = str.replace(/\[(?:b|c)\]/gi, '');
+		var parts = str.split(/(\[[0-9a-fA-F]{6}\])/g);
+		var out = '';
+		var curColor = '#FF0000';
+		for (var i = 0; i < parts.length; i++) {
+			var seg = parts[i];
+			if (!seg) continue;
+			if (/^\[[0-9a-fA-F]{6}\]$/.test(seg)) {
+				curColor = '#' + seg.slice(1, 7);
+			} else {
+				out += '<span style="color:' + curColor + ';font-weight:bold;">' + seg + '</span>';
+			}
+		}
+		return gifHighlightEnabled ? wrapGif112Text(out) : out;
+	}
+
+	function toggleGif112Highlight(){
+		gifHighlightEnabled = !gifHighlightEnabled;
+		generateStyledName(false);
+	}
+
+	function generateStyledName(cycleNext, specificIndex){
+		var nameInput = document.getElementById('genNameInput');
+		var contentInput = document.getElementById('genContentInput');
+		if (typeof specificIndex === 'number') {
+			nameStyleIndex = ((specificIndex % 5) + 5) % 5;
+		} else if (cycleNext) {
+			nameStyleIndex = (nameStyleIndex + 1) % 5;
+		}
+
+		var codeStr = buildFormattedNameCode(
+			nameInput ? nameInput.value : '',
+			contentInput ? contentInput.value : '',
+			nameStyleIndex
+		);
+		var outEl = document.getElementById('generatedNameCodeOut');
+		var prevEl = document.getElementById('generatedNamePreviewOut');
+		var hintEl = document.getElementById('menuModeHint');
+		if (outEl) outEl.textContent = codeStr;
+		if (prevEl) prevEl.innerHTML = renderHexColorPreviewHtml(codeStr);
+
+		var gifStatus = gifHighlightEnabled ? ' • Chữ có sẵn h2 đồng nhất aura • Hạt zoom to hơn' : ' • Đang tắt hiệu ứng GIF';
+		if (hintEl) hintEl.textContent = nameStyleLabels[nameStyleIndex] + gifStatus;
+
+		var html = '<b>[ TẠO TÊN • ' + escapePlainText(nameStyleLabels[nameStyleIndex]) + ' ]</b><br><br>' + escapePlainText(codeStr);
+		startCustomTypewriter(html, codeStr.replace(/\r?\n/g, ' / '));
+	}
+
+	function copyGeneratedNameCode(btnEl){
+		var outEl = document.getElementById('generatedNameCodeOut');
+		var text = outEl ? outEl.textContent.trim() : '';
+		if (!text) {
+			generateStyledName(false);
+			outEl = document.getElementById('generatedNameCodeOut');
+			text = outEl ? outEl.textContent.trim() : '';
+		}
+		if (gifHighlightEnabled) {
+			text = '<span style="color: red; font-weight: bold; color:#FF0000;background: url(112.gif)">' + text + '</span>';
+		}
+		copyTextWithFeedback(text, btnEl, 'Copy mã tên');
+	}
+
+function move()
+{
+	var lbNo = document.getElementById('lbNo');
+	if (!lbNo) return;
+	var vw = window.innerWidth || document.documentElement.clientWidth || 360;
+	var vh = window.innerHeight || document.documentElement.clientHeight || 640;
+	var btnW = lbNo.offsetWidth || 110;
+	var btnH = lbNo.offsetHeight || 38;
+	var maxX = Math.max(20, vw - btnW - 10);
+	var maxY = Math.max(20, vh - btnH - 10);
+	var x = Math.random() * maxX;
+	var y = Math.random() * maxY;
+	lbNo.style.position = 'fixed';
+	lbNo.style.left = Math.round(x) + 'px';
+	lbNo.style.top = Math.round(y) + 'px';
+}
+
+function dongy()
+{
+	selectTextMode('love');
+}
 </SCRIPT>
+
 </head>
 
 <body onLoad="javascript:teclear();">
@@ -996,6 +2232,7 @@ flash_title()
 <div id="aura-bg"></div>
 <div id="aura-grid-3d"></div>
 
+<!-- Khung Avatar + Hạng VIP/SVIP/URSVIP/ULTRAVIP + 4 Danh hiệu + Khung .webp + BG tên + Danh hiệu .webp -->
 <div id="profileVipCard" class="profile-vip-card tier-ultravip">
 	<div class="profile-card-header">
 		<span>✦ HỒ SƠ VIP • KHUNG .WEBP, BG &amp; DANH HIỆU</span>
@@ -1003,13 +2240,12 @@ flash_title()
 	</div>
 
 	<div id="profileCardBody" class="profile-card-body">
-		<!-- 4 danh hiệu hiện đồng đều như 4 cái VIP -->
-		<div id="vipTopTitlesStrip" class="vip-top-titles-strip"></div>
-
 		<div class="profile-top-row">
 			<div id="avatarStageBox" class="avatar-stage frame-royal">
 				<span id="vipCrownTag" class="vip-crown-tag">♛ ULTRAVIP</span>
-				<div class="avatar-ring"><img id="avatarPreviewImg" src="" alt="Avatar" /></div>
+				<div class="avatar-ring">
+					<img id="avatarPreviewImg" src="" alt="Avatar" />
+				</div>
 				<img id="avatarWebpOverlay" class="avatar-webp-overlay" alt="" />
 			</div>
 			<div class="profile-identity">
@@ -1029,6 +2265,7 @@ flash_title()
 			</div>
 		</div>
 
+		<!-- Dải VIP / SVIP / URSVIP / ULTRAVIP -->
 		<div class="tier-switcher-row">
 			<button type="button" id="tierBtn_VIP" class="tier-btn" onclick="setVipTier('VIP')">VIP</button>
 			<button type="button" id="tierBtn_SVIP" class="tier-btn" onclick="setVipTier('SVIP')">SVIP</button>
@@ -1036,36 +2273,58 @@ flash_title()
 			<button type="button" id="tierBtn_ULTRAVIP" class="tier-btn active" onclick="setVipTier('ULTRAVIP')">ULTRAVIP</button>
 		</div>
 
-		<div class="profile-tabs-row">
-			<button type="button" id="tabBtn_titles" class="profile-tab-btn active" onclick="switchProfileTab('titles')">4 Danh hiệu</button>
-			<button type="button" id="tabBtn_frame" class="profile-tab-btn" onclick="switchProfileTab('frame')">Khung &amp; BG</button>
-			<button type="button" id="tabBtn_board" class="profile-tab-btn" onclick="switchProfileTab('board')">Tên &amp; Bảng</button>
+		<!-- 4 danh hiệu nằm 1 hàng ngang y chang VIP / SVIP / URSVIP / ULTRAVIP -->
+		<div class="tier-switcher-row titles-vip-row">
+			<button type="button" id="titleSlotBtn_0" class="tier-btn title-slot-btn active" onclick="clickTitleSlotBtn(0)">
+				<img id="titleSlotImg_0" alt="" /><span id="titleSlotLbl_0">that-tinh-bac-dau</span>
+			</button>
+			<button type="button" id="titleSlotBtn_1" class="tier-btn title-slot-btn" onclick="clickTitleSlotBtn(1)">
+				<img id="titleSlotImg_1" alt="" /><span id="titleSlotLbl_1">bach-chien-vo-song</span>
+			</button>
+			<button type="button" id="titleSlotBtn_2" class="tier-btn title-slot-btn" onclick="clickTitleSlotBtn(2)">
+				<img id="titleSlotImg_2" alt="" /><span id="titleSlotLbl_2">giau-nut-vach</span>
+			</button>
+			<button type="button" id="titleSlotBtn_3" class="tier-btn title-slot-btn" onclick="clickTitleSlotBtn(3)">
+				<img id="titleSlotImg_3" alt="" /><span id="titleSlotLbl_3">co-chut-danh-tieng</span>
+			</button>
 		</div>
 
-		<div id="tabPanel_titles" class="profile-tab-panel active">
+		<!-- Tab xuyên thấu mở chọn danh hiệu / khung nền / bảng tên -->
+		<div class="profile-tabs-row">
+			<button type="button" id="drawerTabBtn_titles" class="profile-tab-btn active" onclick="toggleProfileDrawer('titles')">Chọn 4 Danh hiệu</button>
+			<button type="button" id="drawerTabBtn_frame" class="profile-tab-btn" onclick="toggleProfileDrawer('frame')">Khung &amp; BG nền</button>
+			<button type="button" id="drawerTabBtn_board" class="profile-tab-btn" onclick="toggleProfileDrawer('board')">Tên &amp; Bảng</button>
+		</div>
+
+		<div id="drawerPanel_titles" class="profile-drawer-panel open">
 			<div class="avatar-controls-grid">
 				<div class="ctrl-box">
-					<label class="ctrl-label">Danh hiệu 1 (hiện trên VIP)</label>
+					<label class="ctrl-label" for="dhSlotSelect0">Danh hiệu 1 (.webp repo)</label>
 					<select id="dhSlotSelect0" class="ctrl-select" onchange="setDanhHieuSlot(0, this.value)"></select>
-					<label class="ctrl-label">Danh hiệu 2 (hiện trên VIP)</label>
+					<label class="ctrl-label" for="dhSlotSelect1">Danh hiệu 2 (.webp repo)</label>
 					<select id="dhSlotSelect1" class="ctrl-select" onchange="setDanhHieuSlot(1, this.value)"></select>
 				</div>
 				<div class="ctrl-box">
-					<label class="ctrl-label">Danh hiệu 3 (hiện trên VIP)</label>
+					<label class="ctrl-label" for="dhSlotSelect2">Danh hiệu 3 (.webp repo)</label>
 					<select id="dhSlotSelect2" class="ctrl-select" onchange="setDanhHieuSlot(2, this.value)"></select>
-					<label class="ctrl-label">Danh hiệu 4 (hiện trên VIP)</label>
+					<label class="ctrl-label" for="dhSlotSelect3">Danh hiệu 4 (.webp repo)</label>
 					<select id="dhSlotSelect3" class="ctrl-select" onchange="setDanhHieuSlot(3, this.value)"></select>
+				</div>
+				<div class="ctrl-box">
+					<label class="ctrl-label" for="profileDanhHieuWebpSelect">Danh hiệu đang gắn (chữ/ảnh)</label>
+					<select id="profileDanhHieuWebpSelect" class="ctrl-select" onchange="setDanhHieuWebpAsset(this.value)"></select>
 					<input type="text" id="profileDanhHieuDirInput" class="ctrl-input" placeholder="Thư mục danh hiệu (để trống = gốc repo)..." onchange="applyProfileInputs()" />
+					<button type="button" class="ctrl-mini-btn" onclick="setDanhHieuWebpAsset('')">Tắt DH .webp</button>
 				</div>
 			</div>
 		</div>
 
-		<div id="tabPanel_frame" class="profile-tab-panel">
+		<div id="drawerPanel_frame" class="profile-drawer-panel">
 			<div class="avatar-controls-grid">
 				<div class="ctrl-box">
 					<label class="ctrl-label" for="profileWebpSelect">Khung Avatar (.webp repo)</label>
 					<select id="profileWebpSelect" class="ctrl-select" onchange="setWebpFrame(this.value)"></select>
-					<input type="text" id="profileWebpDirInput" class="ctrl-input" placeholder="Thư mục khung..." onchange="applyProfileInputs()" />
+					<input type="text" id="profileWebpDirInput" class="ctrl-input" placeholder="Thư mục khung (để trống = gốc repo)..." onchange="applyProfileInputs()" />
 					<select id="profileFrameSelect" class="ctrl-select" onchange="setAvatarFrame(this.value)">
 						<option value="frame-default">Viền Aura Tròn</option>
 						<option value="frame-ring3d">Viền Nhẫn 3D</option>
@@ -1074,20 +2333,20 @@ flash_title()
 					</select>
 				</div>
 				<div class="ctrl-box">
-					<label class="ctrl-label" for="profileNameBgSelect">Background tên chọn</label>
+					<label class="ctrl-label" for="profileNameBgSelect">Background tên chọn (.gif / .webp)</label>
 					<select id="profileNameBgSelect" class="ctrl-select" onchange="setNameBgAsset(this.value)"></select>
-					<input type="text" id="profileNameBgDirInput" class="ctrl-input" placeholder="Thư mục BG tên..." onchange="applyProfileInputs()" />
+					<input type="text" id="profileNameBgDirInput" class="ctrl-input" placeholder="Thư mục BG tên (để trống = gốc repo)..." onchange="applyProfileInputs()" />
 					<button type="button" class="ctrl-mini-btn" onclick="setNameBgAsset('')">Tắt BG tên</button>
 				</div>
 			</div>
 		</div>
 
-		<div id="tabPanel_board" class="profile-tab-panel">
+		<div id="drawerPanel_board" class="profile-drawer-panel">
 			<div class="avatar-controls-grid">
 				<div class="ctrl-box">
 					<label class="ctrl-label" for="profileNameInput">Tên &amp; Chữ danh hiệu</label>
-					<input type="text" id="profileNameInput" class="ctrl-input" onchange="applyProfileInputs()" />
-					<input type="text" id="profileTitleInput" class="ctrl-input" onchange="applyProfileInputs()" />
+					<input type="text" id="profileNameInput" class="ctrl-input" placeholder="Nhập tên mới..." onchange="applyProfileInputs()" />
+					<input type="text" id="profileTitleInput" class="ctrl-input" placeholder="Nhập chữ danh hiệu..." onchange="applyProfileInputs()" />
 					<button type="button" class="ctrl-mini-btn" onclick="applyProfileInputs()">Cập nhật</button>
 					<button type="button" class="ctrl-mini-btn" onclick="addCurrentToTitleBoard()">Lưu vào bảng</button>
 				</div>
@@ -1105,7 +2364,10 @@ flash_title()
 				</div>
 			</div>
 			<div class="title-board-box">
-				<div class="title-board-header"><span>Bảng tên và danh hiệu</span><button type="button" class="ctrl-mini-btn" onclick="addCurrentToTitleBoard()">+ Thêm mục</button></div>
+				<div class="title-board-header">
+					<span>Bảng tên và danh hiệu</span>
+					<button type="button" class="ctrl-mini-btn" onclick="addCurrentToTitleBoard()">+ Thêm mục</button>
+				</div>
 				<div id="titleBoardList" class="title-board-list"></div>
 			</div>
 		</div>
@@ -1121,7 +2383,10 @@ flash_title()
 	</div>
 </div>
 
+<!-- 1 nút Menu kéo thả xuyên thấu -->
 <div id="single-menu-btn">☰ Menu</div>
+
+<!-- Thẻ Menu xuyên thấu kéo thả có Thu gọn / Mở rộng -->
 <div id="single-menu-panel">
 	<div class="drag-menu-header" id="singleMenuHeader">
 		<span>✦ MENU XUYÊN THẤU</span>
@@ -1139,10 +2404,32 @@ flash_title()
 			<button type="button" class="menu-mode-btn" id="modeLoveBtn" onclick="selectTextMode('love')">Lời yêu</button>
 			<button type="button" class="menu-mode-btn" id="modeNameBtn" onclick="selectTextMode('name')">Tạo tên</button>
 		</div>
-		<div id="customEditorWrap" class="menu-custom-box" style="display:none;"><textarea id="customTypeText" class="menu-custom-textarea" placeholder="Nhập lời nhắn tự ghi theo ý bạn..."></textarea><div class="menu-action-row" style="margin-top:6px;"><button type="button" class="menu-small-btn" onclick="applyCustomText()">Áp dụng &amp; ghi</button></div></div>
-		<div id="genControlsWrap" class="menu-custom-box" style="display:none;"><div class="menu-action-row"><button type="button" class="menu-small-btn" onclick="generateRandomThinh()">Sinh câu mới (100 câu)</button></div></div>
-		<div id="poemControlsWrap" class="menu-custom-box" style="display:none;"><div class="menu-action-row"><button type="button" class="menu-small-btn" onclick="generateRandomFunnyPoem()">Sinh thơ mới (100 bài thơ)</button></div></div>
-		<div id="loveControlsWrap" class="menu-custom-box" style="display:none;"><div class="menu-action-row"><button type="button" class="menu-small-btn" onclick="generateRandomLove100()">Sinh lời yêu mới (100 câu)</button></div></div>
+
+		<div id="customEditorWrap" class="menu-custom-box" style="display:none;">
+			<textarea id="customTypeText" class="menu-custom-textarea" placeholder="Nhập lời nhắn tự ghi theo ý bạn..."></textarea>
+			<div class="menu-action-row" style="margin-top:6px;">
+				<button type="button" class="menu-small-btn" onclick="applyCustomText()">Áp dụng &amp; ghi</button>
+			</div>
+		</div>
+
+		<div id="genControlsWrap" class="menu-custom-box" style="display:none;">
+			<div class="menu-action-row">
+				<button type="button" class="menu-small-btn" onclick="generateRandomThinh()">Sinh câu mới (100 câu)</button>
+			</div>
+		</div>
+
+		<div id="poemControlsWrap" class="menu-custom-box" style="display:none;">
+			<div class="menu-action-row">
+				<button type="button" class="menu-small-btn" onclick="generateRandomFunnyPoem()">Sinh thơ mới (100 bài thơ)</button>
+			</div>
+		</div>
+
+		<div id="loveControlsWrap" class="menu-custom-box" style="display:none;">
+			<div class="menu-action-row">
+				<button type="button" class="menu-small-btn" onclick="generateRandomLove100()">Sinh lời yêu mới (100 câu)</button>
+			</div>
+		</div>
+
 		<div id="nameControlsWrap" class="menu-custom-box" style="display:none;">
 			<input type="text" id="genNameInput" class="menu-input-field" placeholder="Nhập tên (vd: Ngọc Ly)..." />
 			<input type="text" id="genContentInput" class="menu-input-field" placeholder="Nhập nội dung / danh hiệu..." />
@@ -1156,102 +2443,698 @@ flash_title()
 			<div class="name-code-box" id="generatedNameCodeOut">[b][c][ff9000]▁[ffffff]▁[808080]⌇ [FF6600]Nội dung [C][B][FFD319]Ⓥ[EE82EE]Tên của bạn</div>
 			<div class="name-preview-box" id="generatedNamePreviewOut">▁▁⌇ Nội dung ⓋTên của bạn</div>
 		</div>
+
 		<div class="menu-hint-text" id="menuModeHint">Khung avatar VIP/SVIP/URSVIP/ULTRAVIP + Danh sách .webp + BG tên + Danh hiệu .webp đã sẵn sàng.</div>
 	</div>
 </div>
 
 <table id="content" width="100%" cellpadding="14" height="auto">
-<tr><td valign="middle" style="color:#FF0000;font-weight:bold;">
+<tr>
+<td valign="middle" style="color:#FF0000;font-weight:bold;">
+
 <div class="typewriter-frame">
 	<div class="typewriter-frame-header">
 		<span class="typewriter-badge"><span class="typewriter-dot"></span><span>AURA 3D • LỜI NHẮN TỰ GHI</span></span>
-		<div class="typewriter-tools"><button type="button" class="typewriter-copy-btn" id="mainCopyBtn" onclick="copyCurrentTypedText(this)">Copy chữ</button></div>
+		<div class="typewriter-tools">
+			<button type="button" class="typewriter-copy-btn" id="mainCopyBtn" onclick="copyCurrentTypedText(this)">Copy chữ</button>
+		</div>
 	</div>
 	<div class="typewriter-frame-body" id="typewriterScrollBox">
 		<DIV class="layermensaje aura-typing" id="ttecleado"></DIV>
-		<div class="typewriter-history-box"><div class="typewriter-history-title">Lịch sử đã ghi</div><div id="typedHistoryList"></div></div>
+		<div class="typewriter-history-box">
+			<div class="typewriter-history-title">Lịch sử đã ghi</div>
+			<div id="typedHistoryList"></div>
+		</div>
 		<SCRIPT language="javascript" type="text/javascript">
-presetMensaje =
-'<span class="preset-unified-text"><font size="3" face="Courier New">&nbsp;&nbsp;&nbsp;  Anh yêu  em... nhiều lắm ...<br></font><br>' +
-'<font size="3">Có những điều thật giản dị và dễ hiểu nhưng đôi khi trong cuộc sống, chúng ta lại phải mất cả một cuộc đời trải nghiệm mới nhận ra nó. Anh cứ  ngỡ mình đã yêu em vì  mái tóc dài, ánh mắt dịu hiền, hay nụ cười hồn nhiên.</font><br><br>' +
-'<font size="3">Rồi thời gian trôi, có lúc anh lại thấy mình yêu em vì trái tim em nhân hậu, giọng nói dịu dàng ... Anh đã ấp ủ trong lòng và cố gắng suy nghĩ thật nhiều để có thể nói cho em biết  về những điều khiến Anh yêu Em.</font><br><br>' +
-'<font size="3">....và rồi ... anh ngồi đếm từng điều một ... 1...2...3... rồi 4...5...6.... bỗng anh thấy mình thật ngốc, bởi con số đó với anh sẽ là bất tận, anh yêu em vì quá nhiều lý do, cuối cùng thì...5...4...3...2… anh nhận ra rằng anh có thể yêu em vì bất cứ điều gì với lý do thật đơn giản …<br>"BỞI VÌ ANH YÊU EM…". Có lẽ nến, mưa, thảo nguyên và cả những dấu "..." sẽ mãi tồn tại và sống mãi <br>trong cuộc đời của anh! </font><br><br>' +
-'<font size="3">  Vì trái tim anh đã thuộc về em... dẫu không thể nói hết được, nhưng<br> anh vẫn muốn làm tặng em trang web này!</font><br><br>' +
-'&nbsp;&nbsp;&nbsp;&nbsp;<font>( °·.¸ °-:-</font> <font>ßë¢äüşė</font> <font>I</font> <font>£øvë</font> <font>¥øů</font> <font> -:-° ¸.·° )</font><br>' +
-'<p align="left"> <font face="Courier New" size="3">Copyright 2010 by changtraicuibap™<br>Email:hoanghaivnn_hp@yahoo.com or Y!M: hoanghaivnn_hp</font></p></span>';
 
-mensaje = presetMensaje; line = 0; cursor = '_'; rafId = null; lastTick = 0; accChars = 0; typeCharsPerSec = 55; userScrolledUp = false; typedHistory = [];
-var gifHighlightEnabled = true, nameStyleIndex = 0;
-var nameStyleLabels = ['Mẫu 1: Viền ▁▁⌇ + Ⓥ','Mẫu 2: ✿ ♬ 亗 ★','Mẫu 3: Ｉ❤ＶＮ ▓★▓','Mẫu 4: Khung ╭─╮︱...︱╰─╯','Mẫu 5: Chữ ô vuông 🇦 🇧 🇨...'];
-var boxedLetterMap = {'A':'🇦','B':'🇧','C':'🇨','D':'🇩','E':'🇪','F':'🇫','G':'🇬','H':'🇭','I':'🇮','J':'🇯','K':'🇰','L':'🇱','M':'🇲','N':'🇳','O':'🇴','P':'🇵','Q':'🇶','R':'🇷','S':'🇸','T':'🇹','U':'🇺','V':'🇻','W':'🇼','X':'🇽','Y':'🇾','Z':'🇿'};
-function toBoxedLetters(str){ var u=String(str||'').toUpperCase(),out=[]; for(var i=0;i<u.length;i++){var ch=u.charAt(i); out.push(boxedLetterMap[ch]||(ch===' '?' ':str.charAt(i)));} return out.join(' ').replace(/\s{2,}/g,'  ').trim(); }
-function buildFormattedNameCode(n,c,idx){ var nv=(n&&n.trim())?n.trim():profileState.name,cv=(c&&c.trim())?c.trim():profileState.title;
-	if(idx===1) return '[b][c][FFCC33]✿ ♬ メ ༒ ☉ 亗 〆★ [FF6600]'+cv+' [FFD319]Ⓥ[EE82EE]'+nv;
-	if(idx===2) return '[b][c][FFFFFF]Ｉ❤ＶＮ[FF0000]▓[FFFF33]★[FF0000]▓[FF9900] ⑧⓪⁑ '+cv+' [EE82EE]'+nv;
-	if(idx===3) return '[b][c][FFCC33]╭─╮\n︱ ꚠ ︱'+cv+'┊'+nv+'[ff00ff]\n╰─╯';
-	if(idx===4) return '[b][c][ff9000]▁[ffffff]▁[808080]⌇ [FF6600]'+toBoxedLetters(cv)+' [C][B][FFD319]Ⓥ[EE82EE]'+toBoxedLetters(nv);
-	return '[b][c][ff9000]▁[ffffff]▁[808080]⌇ [FF6600]'+cv+' [C][B][FFD319]Ⓥ[EE82EE]'+nv;
-}
-function renderHexColorPreviewHtml(rawCode){ var s=String(rawCode||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\[(?:b|c)\]/gi,''); var parts=s.split(/(\[[0-9a-fA-F]{6}\])/g),out='',col='#FF0000'; for(var i=0;i<parts.length;i++){var seg=parts[i]; if(!seg)continue; if(/^\[[0-9a-fA-F]{6}\]$/.test(seg))col='#'+seg.slice(1,7); else out+='<span style="color:'+col+';font-weight:bold;">'+seg+'</span>';} return gifHighlightEnabled?'<span class="gif-112-text">'+out+'</span>':out; }
-function toggleGif112Highlight(){ gifHighlightEnabled=!gifHighlightEnabled; generateStyledName(false); }
-function generateStyledName(cycleNext,specificIndex){
-	var ni=document.getElementById('genNameInput'),ci=document.getElementById('genContentInput');
-	if(typeof specificIndex==='number') nameStyleIndex=((specificIndex%5)+5)%5; else if(cycleNext) nameStyleIndex=(nameStyleIndex+1)%5;
-	var codeStr=buildFormattedNameCode(ni?ni.value:'',ci?ci.value:'',nameStyleIndex);
-	var o=document.getElementById('generatedNameCodeOut'),p=document.getElementById('generatedNamePreviewOut'),h=document.getElementById('menuModeHint');
-	if(o)o.textContent=codeStr; if(p)p.innerHTML=renderHexColorPreviewHtml(codeStr); if(h)h.textContent=nameStyleLabels[nameStyleIndex];
-	startCustomTypewriter('<b>[ TẠO TÊN • '+escapePlainText(nameStyleLabels[nameStyleIndex])+' ]</b><br><br>'+escapePlainText(codeStr),codeStr);
-}
-function copyGeneratedNameCode(btn){ var o=document.getElementById('generatedNameCodeOut'); copyTextWithFeedback(o?o.textContent.trim():'',btn,'Copy mã tên'); }
-function escapePlainText(str){ return String(str||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\r?\n/g,'<br>'); }
-function countVisibleChars(h){ var t=document.createElement('div'); t.innerHTML=String(h||''); return (t.textContent||t.innerText||'').length; }
-function sliceHtmlByVisibleChars(h,m){ var c=document.createElement('div'); c.innerHTML=String(h||''); var rem=Math.max(0,Number(m)||0); function w(n){ if(n.nodeType===3){var v=n.nodeValue||''; if(rem<=0)n.nodeValue=''; else if(v.length>rem){n.nodeValue=v.slice(0,rem);rem=0;} else rem-=v.length;} else if(n.nodeType===1) for(var i=0;i<n.childNodes.length;i++) w(n.childNodes[i]); } for(var i=0;i<c.childNodes.length;i++) w(c.childNodes[i]); return c.innerHTML; }
-function stripHtmlToPlain(h){ var t=document.createElement('div'); t.innerHTML=String(h||''); return (t.textContent||t.innerText||'').replace(/\u00a0/g,' ').trim(); }
-function pushTypedHistory(s){ var cl=String(s||'').trim(); if(!cl||(typedHistory.length&&typedHistory[0]===cl))return; typedHistory.unshift(cl); if(typedHistory.length>15)typedHistory.pop(); renderTypedHistory(); }
-function renderTypedHistory(){ var b=document.getElementById('typedHistoryList'); if(!b)return; if(!typedHistory.length){b.innerHTML='<div class="history-item-text" style="color:#cbd5e1;">Chưa có mục mới nào được ghi.</div>';return;} b.innerHTML=typedHistory.map(function(x,i){return '<div class="history-item"><div class="history-item-text">'+escapePlainText(x)+'</div><button type="button" class="history-item-btn" onclick="copyHistoryItem('+i+',this)">Copy</button></div>';}).join(''); }
-function copyTextWithFeedback(txt,btn,lbl){ if(!txt)return; if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt); if(btn){btn.textContent='Đã copy';setTimeout(function(){btn.textContent=lbl||'Copy';},1200);} }
-function copyCurrentTypedText(btn){ var t=document.getElementById('ttecleado'); copyTextWithFeedback(t?stripHtmlToPlain(t.innerHTML):stripHtmlToPlain(mensaje),btn,'Copy chữ'); }
-function copyHistoryItem(i,btn){ copyTextWithFeedback(typedHistory[i]||'',btn,'Copy'); }
-function runTypeFrame(now){ var t=document.getElementById('ttecleado'); if(!t)return; var tot=countVisibleChars(mensaje); if(!lastTick)lastTick=now; accChars+=Math.min(0.1,(now-lastTick)/1000)*typeCharsPerSec; lastTick=now; var st=Math.floor(accChars); if(st>0){accChars-=st;line=Math.min(tot,line+st);t.innerHTML=sliceHtmlByVisibleChars(mensaje,line)+(line>=tot?'':cursor);} if(line<tot)rafId=window.requestAnimationFrame(runTypeFrame); else rafId=null; }
-function teclear(){ loadProfileFromStorage(); renderProfileUI(); if(rafId)window.cancelAnimationFrame(rafId); lastTick=0; accChars=0; renderTypedHistory(); rafId=window.requestAnimationFrame(runTypeFrame); }
-function startCustomTypewriter(h,lbl){ mensaje=h; line=0; scrollTypewriterAndMenuToTop(); pushTypedHistory(lbl||stripHtmlToPlain(h)); teclear(); }
-function toggleSingleMenu(f){ var p=document.getElementById('single-menu-panel'); if(!p)return; var o=(typeof f==='boolean')?f:(p.style.display!=='block'); p.style.display=o?'block':'none'; if(o){setMenuCollapsed(false);scrollTypewriterAndMenuToTop();} }
-function setMenuCollapsed(c){ var b=document.getElementById('singleMenuBody'),f=document.getElementById('menuFoldBtn'); if(b)b.className=c?'drag-menu-body collapsed':'drag-menu-body'; if(f)f.textContent=c?'Mở rộng':'Thu gọn'; }
-function toggleMenuCollapse(){ var b=document.getElementById('singleMenuBody'); if(b)setMenuCollapsed(b.className.indexOf('collapsed')!==-1); }
-function selectTextMode(m){
-	['preset','custom','gen','poem','love','name'].forEach(function(k){
-		var btn=document.getElementById('mode'+k.charAt(0).toUpperCase()+k.slice(1)+'Btn'); if(btn)btn.className='menu-mode-btn'+(m===k?' active':'');
-		var box=document.getElementById(k+'EditorWrap')||document.getElementById(k+'ControlsWrap'); if(box)box.style.display=(m===k)?'block':'none';
-	});
-	if(m==='preset')startCustomTypewriter(presetMensaje,'Mẫu có sẵn: Anh yêu em... nhiều lắm...');
-	if(m==='gen')generateRandomThinh(); if(m==='poem')generateRandomFunnyPoem(); if(m==='love')generateRandomLove100(); if(m==='name')generateStyledName(false);
-}
-function applyCustomText(){ var ta=document.getElementById('customTypeText'); if(ta&&ta.value.trim())startCustomTypewriter(escapePlainText(ta.value.trim()),ta.value.trim()); }
 
-var thinh100Bank = ['Gặp em xong, linh lực của anh dâng trào như vừa nuốt viên đan dược tăng 99% độ mê.','Trái đất tròn vo, nhưng điểm dừng của anh chỉ có mình em.','Tu tiên cả đời mới mong phi thăng, còn gặp em một cái là anh lên thiên đàng luôn rồi!','Em có biết vì sao Wifi nhà anh yếu không? Vì toàn bộ băng thông đang bận tải hình bóng em!','Bế quan trăm năm chưa phá được tâm ma, hóa ra tâm ma lớn nhất chính là nụ cười của em.'];
-var funnyPoem100Bank = ['Trăm năm bia đá cũng mòn,\nGặp em một cái linh hồn bay luôn!','Trà sữa thì ngọt trân châu,\nCòn anh thì chỉ mongầu có em.','Bế quan luyện kiếm bao năm,\nNhìn em cười một cái tâm rụng liền!'];
-var love100Bank = ['Thương em nhiều tới mức thấy em dỗi cũng thấy dễ thương như boss mèo đòi pate.','Bấm trúng nút này rồi là hết đường thoát khỏi vòng tay anh, kể cả có xài khinh công!','Người ta thì sợ lỡ chuyến xe buýt cuối, còn anh chỉ sợ lỡ mất một ngày làm em cười.'];
-function generateRandomThinh(){ var p=thinh100Bank[Math.floor(Math.random()*thinh100Bank.length)]; startCustomTypewriter('<b>[ THẢ THÍNH AURA ]</b><br><br>'+escapePlainText(p),p); }
-function generateRandomFunnyPoem(){ var p=funnyPoem100Bank[Math.floor(Math.random()*funnyPoem100Bank.length)]; startCustomTypewriter('<b>[ THƠ HÀI • YÊU THẢ THÍNH ]</b><br><br>'+escapePlainText(p),p); }
-function generateRandomLove100(){ var p=love100Bank[Math.floor(Math.random()*love100Bank.length)]; startCustomTypewriter('<b>[ LỜI YÊU • TỰ SINH 100 CÂU ]</b><br><br>'+escapePlainText(p),p); }
+presetMensaje= 
+
+
+'<span class="preset-unified-text"><font size="3" face="Courier New">&nbsp;&nbsp;&nbsp;  Anh yêu  em... nhiều lắm ...<br></font>'+' <br>'+ 
+
+'<font size="3">Có những điều thật giản dị và dễ hiểu nhưng đôi khi trong cuộc sống, chúng ta lại phải mất cả một cuộc đời trải nghiệm mới nhận ra nó. Anh cứ  ngỡ mình đã yêu em vì  mái tóc dài, ánh mắt dịu hiền, hay nụ cười hồn nhiên.</font>                <br>           '+
+
+'<br>           '+
+
+'<font size="3">Rồi thời gian trôi, có lúc anh lại thấy mình yêu em vì trái tim em nhân hậu, giọng nói dịu dàng ... Anh đã ấp ủ trong lòng và cố gắng suy nghĩ thật nhiều để có thể nói cho em biết  về những điều khiến Anh yêu Em.</font><br>'+
+
+'                    <br>'+
+
+'<font size="3">....và rồi ... anh ngồi đếm từng điều một ... 1...2...3... rồi 4...5...6.... bỗng anh thấy mình thật ngốc, bởi con số đó với anh sẽ là bất tận, anh yêu em vì quá nhiều lý do, cuối cùng thì...5...4...3...2… anh nhận ra rằng anh có thể yêu em vì bất cứ điều gì với lý do thật đơn giản …<br>"BỞI VÌ ANH YÊU EM…". Có lẽ nến, mưa, thảo nguyên và cả những dấu "..." sẽ mãi tồn tại và sống mãi <br>trong cuộc đời của anh! </font>  <br> <br>           '+
+
+'  <font size="3">  Vì trái tim anh đã thuộc về em... dẫu không thể nói hết được, nhưng<br> anh vẫn muốn làm tặng em trang web này!</font>'+
+'                    <br>'+
+'<br>&nbsp;&nbsp;&nbsp;&nbsp;<font>( °·.¸ °-:-</font> <font>ßë¢äüşė</font> <font>I</font> <font>£øvë</font> <font>¥øů</font> <font> -:-° ¸.·° )</font><br>'+
+
+'<p align="left"> <font face="Courier New" size="3">Copyright 2010 by changtraicuibap™<br>Email:hoanghaivnn_hp@yahoo.com or Y!M: hoanghaivnn_hp</font></p></span>'
+
+mensaje = apply111And112GifToTypedHtml(presetMensaje);
+line = 0;
+cursor = '_';
+rafId = null;
+lastTick = 0;
+accChars = 0;
+typeCharsPerSec = 55;
+userScrolledUp = false;
+typedHistory = [];
+
+function countVisibleChars(htmlStr){
+	var tmp = document.createElement('div');
+	tmp.innerHTML = String(htmlStr || '');
+	return (tmp.textContent || tmp.innerText || '').length;
+}
+
+function sliceHtmlByVisibleChars(htmlStr, maxVisible){
+	var container = document.createElement('div');
+	container.innerHTML = String(htmlStr || '');
+	var remaining = Math.max(0, Number(maxVisible) || 0);
+
+	function walk(node){
+		if (node.nodeType === 3) {
+			var txt = node.nodeValue || '';
+			if (remaining <= 0) {
+				node.nodeValue = '';
+			} else if (txt.length > remaining) {
+				node.nodeValue = txt.slice(0, remaining);
+				remaining = 0;
+			} else {
+				remaining -= txt.length;
+			}
+			return;
+		}
+		if (node.nodeType === 1) {
+			var children = Array.prototype.slice.call(node.childNodes);
+			for (var i = 0; i < children.length; i++) {
+				walk(children[i]);
+			}
+		}
+	}
+
+	var rootChildren = Array.prototype.slice.call(container.childNodes);
+	for (var i = 0; i < rootChildren.length; i++) {
+		walk(rootChildren[i]);
+	}
+	return container.innerHTML;
+}
+
+function stripHtmlToPlain(htmlStr){
+	var tmp = document.createElement('div');
+	tmp.innerHTML = String(htmlStr || '');
+	return (tmp.textContent || tmp.innerText || '').replace(/\u00a0/g, ' ').trim();
+}
+
+function pushTypedHistory(summaryText){
+	var clean = String(summaryText || '').trim();
+	if (!clean) return;
+	if (typedHistory.length > 0 && typedHistory[0] === clean) return;
+	typedHistory.unshift(clean);
+	if (typedHistory.length > 15) {
+		typedHistory.pop();
+	}
+	renderTypedHistory();
+}
+
+function renderTypedHistory(){
+	var box = document.getElementById('typedHistoryList');
+	if (!box) return;
+	if (typedHistory.length === 0) {
+		box.innerHTML = '<div class="history-item-text" style="color:#cbd5e1;">Chưa có mục mới nào được ghi.</div>';
+		return;
+	}
+	var html = '';
+	for (var i = 0; i < typedHistory.length; i++) {
+		html +=
+			'<div class="history-item">' +
+				'<div class="history-item-text">' + escapePlainText(typedHistory[i]) + '</div>' +
+				'<button type="button" class="history-item-btn" onclick="copyHistoryItem(' + i + ', this)">Copy</button>' +
+			'</div>';
+	}
+	box.innerHTML = html;
+}
+
+function copyTextWithFeedback(text, btnEl, defaultLabel){
+	if (!text) return;
+	function done(){
+		if (!btnEl) return;
+		btnEl.textContent = 'Đã copy';
+		btnEl.className = (btnEl.className.indexOf('typewriter-copy-btn') !== -1)
+			? 'typewriter-copy-btn copied'
+			: 'history-item-btn';
+		setTimeout(function(){
+			if (!btnEl) return;
+			btnEl.textContent = defaultLabel || 'Copy';
+			if (btnEl.className.indexOf('typewriter-copy-btn') !== -1) {
+				btnEl.className = 'typewriter-copy-btn';
+			}
+		}, 1200);
+	}
+
+	if (navigator.clipboard && navigator.clipboard.writeText) {
+		navigator.clipboard.writeText(text).then(done).catch(function(){
+			fallbackCopyText(text, done);
+		});
+	} else {
+		fallbackCopyText(text, done);
+	}
+}
+
+function fallbackCopyText(text, doneCb){
+	var helper = document.createElement('textarea');
+	helper.value = text;
+	helper.setAttribute('readonly', '');
+	helper.style.position = 'fixed';
+	helper.style.left = '-9999px';
+	document.body.appendChild(helper);
+	helper.select();
+	try {
+		document.execCommand('copy');
+	} catch (e) {}
+	document.body.removeChild(helper);
+	if (typeof doneCb === 'function') doneCb();
+}
+
+function copyCurrentTypedText(btnEl){
+	var target = document.getElementById('ttecleado');
+	var plain = target ? stripHtmlToPlain(target.innerHTML) : stripHtmlToPlain(mensaje);
+	copyTextWithFeedback(plain, btnEl, 'Copy chữ');
+}
+
+function copyHistoryItem(idx, btnEl){
+	var item = typedHistory[idx] || '';
+	copyTextWithFeedback(item, btnEl, 'Copy');
+}
 
 (function(){
-	function makeDraggable(h,t,onTap){ if(!h||!t)return; var d=false,m=false,sx=0,sy=0,ol=0,ot=0;
-		function pt(e){ var x=e.touches?e.touches[0]:(e.changedTouches?e.changedTouches[0]:e); return {x:x.clientX,y:x.clientY}; }
-		h.addEventListener('mousedown',function(e){if(e.target.tagName==='BUTTON')return;var p=pt(e),r=t.getBoundingClientRect();d=true;m=false;sx=p.x;sy=p.y;ol=r.left;ot=r.top;t.style.left=ol+'px';t.style.top=ot+'px';t.style.right='auto';t.style.bottom='auto';});
-		window.addEventListener('mousemove',function(e){if(!d)return;var p=pt(e),dx=p.x-sx,dy=p.y-sy;if(Math.abs(dx)>5||Math.abs(dy)>5)m=true;t.style.left=Math.max(6,ol+dx)+'px';t.style.top=Math.max(6,ot+dy)+'px';});
-		window.addEventListener('mouseup',function(){if(!d)return;d=false;if(!m&&onTap)onTap();});
-		h.addEventListener('touchstart',function(e){if(e.target.tagName==='BUTTON')return;var p=pt(e),r=t.getBoundingClientRect();d=true;m=false;sx=p.x;sy=p.y;ol=r.left;ot=r.top;t.style.left=ol+'px';t.style.top=ot+'px';t.style.right='auto';t.style.bottom='auto';},{passive:true});
-		window.addEventListener('touchmove',function(e){if(!d)return;var p=pt(e),dx=p.x-sx,dy=p.y-sy;if(Math.abs(dx)>5||Math.abs(dy)>5)m=true;t.style.left=Math.max(6,ol+dx)+'px';t.style.top=Math.max(6,ot+dy)+'px';},{passive:false});
-		window.addEventListener('touchend',function(){if(!d)return;d=false;if(!m&&onTap)onTap();},{passive:true});
-	}
-	makeDraggable(document.getElementById('single-menu-btn'),document.getElementById('single-menu-btn'),function(){toggleSingleMenu();});
-	makeDraggable(document.getElementById('singleMenuHeader'),document.getElementById('single-menu-panel'),null);
+	var box = document.getElementById('typewriterScrollBox');
+	if (!box) return;
+	box.addEventListener('scroll', function(){
+		var nearBottom = (box.scrollHeight - box.scrollTop - box.clientHeight) < 32;
+		userScrolledUp = !nearBottom;
+	}, { passive: true });
 })();
-		</SCRIPT>
+
+function runTypeFrame(now){
+	var target = document.getElementById('ttecleado');
+	if (!target) return;
+
+	var totalVisible = countVisibleChars(mensaje);
+	if (!lastTick) lastTick = now;
+	var dt = Math.min(0.1, (now - lastTick) / 1000);
+	lastTick = now;
+
+	accChars += dt * typeCharsPerSec;
+	var stepCount = Math.floor(accChars);
+	if (stepCount > 0) {
+		accChars -= stepCount;
+		line = Math.min(totalVisible, line + stepCount);
+		var partialHtml = sliceHtmlByVisibleChars(mensaje, line);
+		var activeCursor = (line >= totalVisible) ? '' : cursor;
+		target.innerHTML = partialHtml + activeCursor;
+	}
+
+	if (line < totalVisible) {
+		rafId = window.requestAnimationFrame(runTypeFrame);
+	} else {
+		rafId = null;
+	}
+}
+
+function teclear(){
+	loadProfileFromStorage();
+	renderProfileUI();
+	if (rafId) {
+		window.cancelAnimationFrame(rafId);
+		rafId = null;
+	}
+	lastTick = 0;
+	accChars = 0;
+	renderTypedHistory();
+	rafId = window.requestAnimationFrame(runTypeFrame);
+}
+
+function startCustomTypewriter(newHtml, historyLabel){
+	mensaje = apply111And112GifToTypedHtml(newHtml);
+	line = 0;
+	cursor = '_';
+	userScrolledUp = true;
+	scrollTypewriterAndMenuToTop();
+	pushTypedHistory(historyLabel || stripHtmlToPlain(newHtml));
+	teclear();
+}
+
+function escapePlainText(str){
+	return String(str || '')
+		.replace(/&/g, '&amp;')
+		.replace(/</g, '&lt;')
+		.replace(/>/g, '&gt;')
+		.replace(/\r?\n/g, '<br>');
+}
+
+function toggleSingleMenu(forceState){
+	var panel = document.getElementById('single-menu-panel');
+	if (!panel) return;
+	var nextOpen = (typeof forceState === 'boolean') ? forceState : (panel.style.display !== 'block');
+	panel.style.display = nextOpen ? 'block' : 'none';
+	if (nextOpen) {
+		setMenuCollapsed(false);
+		scrollTypewriterAndMenuToTop();
+	}
+}
+
+function setMenuCollapsed(collapsed){
+	var bodyEl = document.getElementById('singleMenuBody');
+	var foldBtn = document.getElementById('menuFoldBtn');
+	if (bodyEl) {
+		bodyEl.className = collapsed ? 'drag-menu-body collapsed' : 'drag-menu-body';
+	}
+	if (foldBtn) {
+		foldBtn.textContent = collapsed ? 'Mở rộng' : 'Thu gọn';
+	}
+}
+
+function toggleMenuCollapse(){
+	var bodyEl = document.getElementById('singleMenuBody');
+	if (!bodyEl) return;
+	var isCollapsed = bodyEl.className.indexOf('collapsed') !== -1;
+	setMenuCollapsed(!isCollapsed);
+}
+
+function setActiveModeButton(mode){
+	var bPreset = document.getElementById('modePresetBtn');
+	var bCustom = document.getElementById('modeCustomBtn');
+	var bGen = document.getElementById('modeGenBtn');
+	var bPoem = document.getElementById('modePoemBtn');
+	var bLove = document.getElementById('modeLoveBtn');
+	var bName = document.getElementById('modeNameBtn');
+	var customBox = document.getElementById('customEditorWrap');
+	var genBox = document.getElementById('genControlsWrap');
+	var poemBox = document.getElementById('poemControlsWrap');
+	var loveBox = document.getElementById('loveControlsWrap');
+	var nameBox = document.getElementById('nameControlsWrap');
+
+	if (bPreset) bPreset.className = (mode === 'preset') ? 'menu-mode-btn active' : 'menu-mode-btn';
+	if (bCustom) bCustom.className = (mode === 'custom') ? 'menu-mode-btn active' : 'menu-mode-btn';
+	if (bGen) bGen.className = (mode === 'gen') ? 'menu-mode-btn active' : 'menu-mode-btn';
+	if (bPoem) bPoem.className = (mode === 'poem') ? 'menu-mode-btn active' : 'menu-mode-btn';
+	if (bLove) bLove.className = (mode === 'love') ? 'menu-mode-btn active' : 'menu-mode-btn';
+	if (bName) bName.className = (mode === 'name') ? 'menu-mode-btn active' : 'menu-mode-btn';
+
+	if (customBox) customBox.style.display = (mode === 'custom') ? 'block' : 'none';
+	if (genBox) genBox.style.display = (mode === 'gen') ? 'block' : 'none';
+	if (poemBox) poemBox.style.display = (mode === 'poem') ? 'block' : 'none';
+	if (loveBox) loveBox.style.display = (mode === 'love') ? 'block' : 'none';
+	if (nameBox) nameBox.style.display = (mode === 'name') ? 'block' : 'none';
+}
+
+function selectTextMode(mode){
+	setActiveModeButton(mode);
+	scrollTypewriterAndMenuToTop();
+	var hint = document.getElementById('menuModeHint');
+
+	if (mode === 'preset') {
+		if (hint) hint.textContent = 'Đang chạy mẫu chữ có sẵn (đồng nhất màu aura).';
+		startCustomTypewriter(presetMensaje, 'Mẫu có sẵn: Anh yêu em... nhiều lắm...');
+	} else if (mode === 'custom') {
+		if (hint) hint.textContent = 'Nhập câu chữ theo ý bạn rồi bấm "Áp dụng & ghi".';
+	} else if (mode === 'gen') {
+		if (hint) hint.textContent = 'Kho 100 câu thả thính chất • chống lặp • copy ngay ở khung chữ.';
+		generateRandomThinh();
+	} else if (mode === 'poem') {
+		if (hint) hint.textContent = 'Kho 100 bài thơ hài hước yêu thả thính • tự sinh không trùng.';
+		generateRandomFunnyPoem();
+	} else if (mode === 'love') {
+		if (hint) hint.textContent = 'Kho 100 câu lời yêu hài hước tự sinh • chống lặp liên tục.';
+		generateRandomLove100();
+	} else if (mode === 'name') {
+		if (hint) hint.textContent = '5 mẫu tên đầy đủ + ghép chữ 🇦🇧🇨... • xem trước + copy nhanh.';
+		generateStyledName(false);
+	}
+}
+
+function applyCustomText(){
+	var ta = document.getElementById('customTypeText');
+	var raw = ta ? ta.value.trim() : '';
+	if (!raw) return;
+	startCustomTypewriter(escapePlainText(raw), raw);
+}
+
+var thinh100Bank = [
+	'Gặp em xong, linh lực của anh dâng trào như vừa nuốt viên đan dược tăng 99% độ mê.',
+	'Trái đất tròn vo, nhưng điểm dừng của anh chỉ có mình em.',
+	'Tu tiên cả đời mới mong phi thăng, còn gặp em một cái là anh lên thiên đàng luôn rồi!',
+	'Em có biết vì sao Wifi nhà anh yếu không? Vì toàn bộ băng thông đang bận tải hình bóng em!',
+	'Bế quan trăm năm chưa phá được tâm ma, hóa ra tâm ma lớn nhất chính là nụ cười của em.',
+	'Người ta thì thích trà sữa trân châu, còn anh chỉ thích trân quý em suốt đời.',
+	'Ngự kiếm phi hành qua ngàn dặm mây xanh, hạ cánh chuẩn xác ngay tim em.',
+	'Cười lên một cái đi em, lôi kiếp trên trời thấy em cười cũng phải dịu lại mấy phần.',
+	'Anh không giỏi tính toán, nhưng cứ cộng em vào cuộc đời là ra toàn hạnh phúc.',
+	'Đan điền có thể cạn linh khí, chứ tình cảm anh dành cho em thì chưa bao giờ vơi.',
+	'Mượn em một chiếc lá bùa hộ mệnh để giữ em khỏi mấy tên tán tỉnh khác.',
+	'Giữa giang hồ hiểm ác, anh chẳng cần thần binh lợi khí, chỉ cần em đứng sau lưng cười.',
+	'Hôm nay trời hơi se lạnh, hợp để em tựa vai anh và cùng nghe một bản tình ca.',
+	'Thần thức quét khắp tam giới, chẳng thấy linh thú nào đáng yêu bằng lúc em dỗi.',
+	'Anh thương em giống như ăn lẩu không cần chấm thêm gì vì vốn đã đậm đà sẵn rồi.',
+	'Một chiêu khinh công lướt nhẹ qua phố, chỉ để mang đồ ăn vặt tới dỗ em.',
+	'Nếu thương em là một nhiệm vụ phụ, thì anh xin bỏ hết nhiệm vụ chính để cày cùng em.',
+	'Ánh mắt em lướt qua một cái, đạo tâm tu luyện bao năm của anh rung chuyển dữ dội.',
+	'Không cần bản đồ kho báu, vì em chính là báu vật lớn nhất mà anh tìm thấy.',
+	'Đừng hỏi vì sao anh hay cười ngẩn ngơ, tại trong đầu toàn cảnh em xuất hiện.',
+	'Kiếm pháp của anh có thể chưa sắc bén, nhưng độ chung thủy với em thì đạt cảnh giới vô song.',
+	'Em là nắng sớm hay mây chiều? Dù là gì thì cũng làm sáng bừng cả ngày của anh.',
+	'Lôi kiếp đánh xuống anh còn đứng vững, chứ em nhắn ừ một chữ là anh rụng tim!',
+	'Có những ngày chẳng cần làm gì cả, chỉ cần nhắn tin với em là đủ vui.',
+	'Linh căn của anh hệ Thủy, nhưng gặp em xong tự nhiên bốc hỏa vì ngại!',
+	'Anh thích mùa đông, vì mùa đông có lý do chính đáng để nắm tay em thật chặt.',
+	'Vạn kiếm quy tông cũng không bằng một ánh nhìn dịu dàng của em.',
+	'Em có thể bớt đáng yêu một chút được không? Pin điện thoại anh sắp tụt vì ngắm ảnh em rồi!',
+	'Đạo hữu ơi, dừng bước một nhịp, cho ta hỏi đường vào trái tim nàng.',
+	'Giữa hàng triệu người qua đường, anh vẫn nhận ra em đầu tiên bằng cả nhịp tim.',
+	'Thương em không cần lý do, như hơi thở mỗi ngày anh chẳng bao giờ phải nhắc mình.',
+	'Tông môn có thể đổi chủ, nhưng vị trí đạo lữ số một trong lòng anh vẫn mãi là em.',
+	'Hôm nay anh lỡ tay làm rơi mất sự tập trung, rơi thẳng vào đôi mắt em!',
+	'Càng ngày càng thấy em giống ngọc quý, càng ngắm càng mê, càng giữ càng trân trọng.',
+	'Tiên giới có tiên tử, nhưng trong mắt anh thì em là duy nhất.',
+	'Nếu em là giấc mơ đẹp, thì anh xin ngủ quên mãi mãi không cần báo thức.',
+	'Tốc độ thích em của anh nhanh hơn cả phi kiếm xé gió!',
+	'Một lời chào của em đủ làm tan biến cả ngày dài mệt mỏi của anh.',
+	'Trận pháp vây hãm anh khó nhất, chính là nụ cười mỉm chi của em.',
+	'Anh chẳng hứa điều gì quá xa xôi, chỉ hứa luôn có mặt khi em cần.',
+	'Em cười một cái là cả bầu trời bình yên, còn anh thì đứng hình mất vài giây.',
+	'Linh thú gặp em còn phải ngoan ngoãn, huống chi là trái tim anh.',
+	'Thích em từ những điều nhỏ nhất, từ cách em nói chuyện đến lúc em im lặng.',
+	'Cửu thiên huyền nữ xuống trần cũng khó sánh bằng nét duyên thầm của em.',
+	'Đời này anh chẳng tham lam gì nhiều, chỉ tham được ở bên em lâu thật lâu.',
+	'Hôm nay ăn gì cũng ngon, nhưng ngon nhất vẫn là nghe giọng em.',
+	'Tu vi có thể chậm tiến, nhưng độ thương em thì tăng vù vù mỗi ngày.',
+	'Gió thổi mây trôi, còn anh thì trôi thẳng vào lòng em mất rồi.',
+	'Có những câu chuyện kể hoài không chán, nhất là chuyện về chúng mình.',
+	'Bí kíp tối thượng của anh là luôn nhường em và luôn thương em!',
+	'Em là dấu chấm hết cho những ngày buồn tẻ của anh.',
+	'Chạm nhẹ vào tay em thôi, linh khí trong người đã cuộn sóng.',
+	'Anh không phải nhà thơ, nhưng trước mặt em tự nhiên biết làm thơ.',
+	'Thiên địa bao la, nhưng góc ấm áp nhất của anh là cạnh em.',
+	'Gặp em là duyên, giữ được em là phước, thương em là bản năng của anh.',
+	'Trăng thanh gió mát, chỉ thiếu mỗi người cùng đi dạo là em.',
+	'Bí mật lớn nhất của anh là anh thương em nhiều hơn những gì anh nói ra.',
+	'Một tin nhắn của em có sức sát thương làm tan chảy mọi lạnh giá.',
+	'Dẫu có nghịch thiên cải mệnh, anh vẫn chọn con đường có em.',
+	'Ngồi yên một chỗ mà lòng cứ rộn ràng, hóa ra là đang nhớ em.',
+	'Em là bản nhạc hay nhất mà anh muốn nghe lặp lại cả đời.',
+	'Đan dược chữa bách bệnh, còn nụ cười của em chữa lành tâm hồn anh.',
+	'Chẳng cần phép thuật cao siêu, chỉ cần em gật đầu là mọi thứ đều hóa kỳ diệu.',
+	'Mỗi lần em xuất hiện, khung hình cuộc sống của anh đều rực rỡ hẳn lên.',
+	'Sông có thể cạn, núi có thể mòn, nhưng anh thương em thì không bao giờ đổi.',
+	'Ánh đèn đường lung linh, nhưng chẳng sáng bằng lúc em mỉm cười.',
+	'Khinh công nhẹ bước mây ngàn, vẫn thua tốc độ anh chạy tới bên em.',
+	'Em là điều bất ngờ ngọt ngào nhất mà năm tháng tặng cho anh.',
+	'Chỉ cần em vui, nắng mưa gì đối với anh cũng thành thơ.',
+	'Trái tim anh vốn nhỏ bé, nhưng đủ chỗ chứa cả thế giới của em.',
+	'Lời ngọt ngào nhất anh từng học, chính là tên của em.',
+	'Mây bay ngang trời, còn anh đứng đây chờ một cái gật đầu của em.',
+	'Đạo tâm kiên cố mấy cũng hóa mềm mại khi thấy em khẽ cau mày.',
+	'Hạnh phúc đôi khi đơn giản lắm, chỉ là em đang đọc dòng này và mỉm cười.',
+	'Dù đi xa tới đâu, điểm quay về của anh vẫn là nơi có em.',
+	'Em là tia nắng ấm len qua ô cửa sổ những ngày mưa.',
+	'Ngự kiếm xuyên tầng mây, chỉ để hỏi em hôm nay ăn cơm chưa.',
+	'Càng ở gần em, anh càng thấy mình may mắn.',
+	'Một ánh mắt trao nhau, đủ làm cả buổi chiều hóa mật ngọt.',
+	'Không cần lời hoa mỹ, chỉ cần thật lòng là đủ thương nhau.',
+	'Em là nét vẽ đẹp nhất trên bức tranh thanh xuân của anh.',
+	'Thần thức có thể đi xa, nhưng tâm anh luôn neo lại bên em.',
+	'Có em bên cạnh, mọi thử thách đều trở nên nhẹ nhàng hơn.',
+	'Anh thích cách em làm mọi thứ trở nên đáng yêu một cách tự nhiên.',
+	'Giữa bộn bề cuộc sống, em là khoảng lặng bình yên nhất.',
+	'Một cái ôm nhẹ cũng đủ nạp đầy năng lượng cho anh.',
+	'Tiên duyên định sẵn, anh chỉ việc bước tới nắm tay em.',
+	'Em là lý do khiến anh muốn trở thành phiên bản tốt hơn mỗi ngày.',
+	'Từng giây trôi qua cùng em đều là kỷ niệm đáng nhớ.',
+	'Chẳng cần phép màu nào khác, em chính là phép màu của anh.',
+	'Dù gió lay cành, lòng anh vẫn vững vàng hướng về em.',
+	'Nụ cười của em là món quà vô giá đối với anh.',
+	'Kiếm khách giang hồ say rượu, còn anh say ánh mắt em từ lâu.',
+	'Chỉ cần em còn ở đó, anh vẫn luôn đủ dũng khí bước tiếp.',
+	'Thương em là hành trình dài nhất mà anh chẳng bao giờ muốn kết thúc.',
+	'Mỗi ngày trôi qua, anh lại phát hiện thêm một lý do để thương em.',
+	'Linh khí hội tụ vạn phương, nhưng phúc khí lớn nhất vẫn là có em.',
+	'Em là câu trả lời đẹp nhất cho mọi câu hỏi của anh.',
+	'Chúc em hôm nay thật nhiều niềm vui và luôn cười rạng rỡ nhé!',
+	'Trăm câu thả thính cũng chỉ quy về một điều: Anh thương em rất nhiều!'
+];
+
+var funnyPoem100Bank = [
+	'Trăm năm bia đá cũng mòn,\nGặp em một cái linh hồn bay luôn!',
+	'Trà sữa thì ngọt trân châu,\nCòn anh thì chỉ mongầu có em.',
+	'Bế quan luyện kiếm bao năm,\nNhìn em cười một cái tâm rụng liền!',
+	'Hôm nay trời đẹp mây xanh,\nCho anh xin phép làm anh của nàng.',
+	'Ăn no rồi lại nằm dài,\nNhớ em một cái bấm hoài không thôi.',
+	'Ngự kiếm lướt gió xuyên mây,\nHạ cánh thẳng xuống vòng tay của nàng.',
+	'Mì tôm thì thiếu trứng gà,\nCòn anh thì thiếu người mà anh thương.',
+	'Giang hồ hiểm ác lắm thay,\nGặp em cười khẽ quên ngay đường về.',
+	'Pin đầy thì chạy tới trăm,\nThương em thì chạy quanh năm chẳng ngừng.',
+	'Thả thính thì chẳng cần mồi,\nChỉ cần em khẽ mỉm cười là xong.',
+	'Lôi kiếp đánh xuống ầm ầm,\nEm dỗi một cái anh nằm im re.',
+	'Cà phê đắng ngắt đầu môi,\nNhìn em cười cái thấy đời nở hoa.',
+	'Đạo tâm kiên cố vững vàng,\nGặp em cái hóa dịu dàng như mây.',
+	'Ví em là bát phở bò,\nThì anh xin nhận làm tô nước dùng.',
+	'Gió chiều nhè nhẹ thổi qua,\nThương em nhiều quá hóa ra... ngẩn ngơ.',
+	'Đan dược tăng lực đủ đầy,\nKhông bằng một cái nắm tay của nàng.',
+	'Sáng ra mở mắt ngáp dài,\nTrong đầu toàn cảnh hai ta dạo chiều.',
+	'Trái đất quay đều quanh trục,\nCòn anh quay cuồng vì khúc cười em.',
+	'Linh thú hung dữ cỡ nào,\nGặp em cũng phải chào mào ngoan ngoãn.',
+	'Bánh tráng trộn đủ vị chua cay,\nThương em thì ngọt cả ngày lẫn đêm.',
+	'Tu tiên mong đạt phi thăng,\nGặp em một cái lên tầng mây xanh.',
+	'Đường dài vạn dặm gian nan,\nBên em một bước hóa ngàn bình yên.',
+	'Hôm nay nắng nhẹ dịu dàng,\nThích em nhiều quá chẳng màng thời gian.',
+	'Kiếm khách ngang dọc giang hồ,\nGặp em cái hóa ngây ngô mất rồi.',
+	'Đói bụng thì nhớ đồ ăn,\nNhớ em thì nhớ... ngập tràn cả ngày.',
+	'Trăng lên lấp ló sau rèm,\nĐêm nay có kẻ nhớ em mất rồi.',
+	'Linh khí cuồn cuộn quanh thân,\nGặp em cái hóa bần thần ngẩn ngơ.',
+	'Trà đào cam sả mát lành,\nThương em nhiều lắm đạo huynh biết chưa.',
+	'Chạy deadline đến rụng rời,\nNhắn em một chữ thấy đời tươi ngay.',
+	'Tông môn tranh đoạt hào quang,\nAnh chỉ cần một góc hàng cạnh em.',
+	'Mưa rơi lất phất bên hiên,\nThương em nhiều quá thành tiên mất rồi.',
+	'Cơm nguội hâm lại vẫn ngon,\nThương em năm tháng vẫn còn nguyên si.',
+	'Khinh công lướt nhẹ ngàn xa,\nBay về phía có nụ hoa của mình.',
+	'Đèn khuya le lói ánh vàng,\nNgồi gõ vài chữ gửi nàng thương yêu.',
+	'Thích em không cần lý do,\nGiống như ăn vặt chẳng lo tăng cân.',
+	'Thần thức quét khắp tam giới,\nChẳng ai đáng yêu bằng người này đây.',
+	'Gió xuân nhè nhẹ đưa hương,\nCho anh xin ké chút thương của nàng.',
+	'Wifi chập chờn lúc lên lúc xuống,\nTình anh dành cho em luôn ổn định.',
+	'Bí kíp võ công thất truyền,\nKhông bằng một cái nhìn hiền của em.',
+	'Sáng nay trời đổ cơn mưa,\nHỏi em đã ăn sáng chưa thế này?',
+	'Đá cứng thì mặc đá cứng,\nGặp em cười cái anh đứng hình luôn.',
+	'Trà sữa giảm đường bớt béo,\nThương em thì cứ tăng vèo từng ngày.',
+	'Ngồi yên lặng lẽ một mình,\nBỗng dưng mỉm cười vì hình bóng ai.',
+	'Lôi đình vang dội chín tầng,\nEm cười một cái bâng khuâng cả chiều.',
+	'Ăn vặt thì thích đủ món,\nCòn người thương thì chỉ chọn một người.',
+	'Trời xanh mây trắng nắng vàng,\nThích em nhiều quá chẳng màng xa xôi.',
+	'Đạo lữ tương lai ơi nào,\nCùng anh dạo phố ngắm sao đêm này.',
+	'Sách vở thì nhiều trang giấy,\nThương em thì chẳng ngày nào ngơi.',
+	'Gió lay cành lá xạc xào,\nLòng anh xao xuyến biết bao nhiêu lời.',
+	'Mì cay bảy cấp độ nóng,\nKhông bằng một ánh mắt trông của nàng.',
+	'Tiên cảnh bồng lai xa xôi,\nBên em một phút bằng ngồi cõi tiên.',
+	'Chiều tà nắng nhạt dần buông,\nNhớ em một chút lòng vương vấn hoài.',
+	'Bình yên chẳng ở nơi đâu,\nỞ ngay chỗ có ngườiầu thương ta.',
+	'Kiếm sắc chém đứt sương mù,\nKhông chém nổi mối tình thu dành nàng.',
+	'Hôm nay vui vẻ thật nhiều,\nCười tươi lên nhé người yêu tương lai.',
+	'Trà chanh chém gió vỉa hè,\nThương em thì cứ âm thầm vỗ về.',
+	'Linh hồn phiêu lãng mây ngàn,\nNeo đậu bến đỗ dịu dàng tên em.',
+	'Sáng sớm sương đọng đầu cành,\nChúc em một ngày an lành, xinh tươi.',
+	'Trái tim nhỏ bé mong manh,\nChứa trọn hình bóng của anh với nàng.',
+	'Đường xa mặc kệ đường xa,\nChỉ cần có em là nhà của anh.',
+	'Nắng chiều rải mật vàng ươm,\nThương em nhiều quá hóa thương mất rồi.',
+	'Trận pháp giăng kín muôn trùng,\nPhá sao nổi nét cười dung của nàng.',
+	'Ăn xong lại muốn đi chơi,\nỞ bên em mãi chẳng rời nửa bước.',
+	'Gió thu hiu hắt qua thềm,\nThương em dịu nhẹ êm đềm từng ngày.',
+	'Linh thạch lấp lánh ánh màu,\nKhông bằng ánh mắt nhìn nhau lúc này.',
+	'Đêm khuya sương xuống lạnh lùng,\nCó người đang gửi ngàn thương tới nàng.',
+	'Thích em giản dị vậy thôi,\nMột câu chào hỏi đủ trôi muộn phiền.',
+	'Mây trôi lững lờ ngang trời,\nAnh đứng đây đợi một lời thương yêu.',
+	'Cà phê sữa đá đậm đà,\nThương em sâu đậm như là biển khơi.',
+	'Tu vi luyện mãi chưa xong,\nVì mải nhung nhớ người trong mộng rồi.',
+	'Nụ cười rạng rỡ ban mai,\nLàm cho cả phố hôm nay bừng màu.',
+	'Đường đời lắm lúc chông chênh,\nCó em bên cạnh là thành bình yên.',
+	'Linh thú ngơ ngác nhìn theo,\nVì người thương bước dáng kiều dịu êm.',
+	'Hôm nay ăn uống thật ngon,\nNhớ chia cho tớ phần còn lại nha!',
+	'Gió ngàn vi vút thổi qua,\nGửi theo nỗi nhớ thiết tha tới nàng.',
+	'Ánh mắt trao nhau một giây,\nLàm cho cả buổi chiều nay ngọt ngào.',
+	'Thiên địa rộng lớn bao la,\nNhưng mà chỉ có em là... nhất thôi!',
+	'Mưa rơi tí tách ngoài sân,\nThương em thêm một lần... rồi lại thêm.',
+	'Tâm hồn thư thái an nhiên,\nKhi nghe giọng nói dịu hiền của em.',
+	'Trà sữa trân châu đường đen,\nThương em thì chẳng bao giờ phai nhòa.',
+	'Ngự kiếm vượt ngàn non cao,\nChỉ mong thấy được nụ cười nào của em.',
+	'Đời này chẳng thiếu gì đâu,\nChỉ là thiếu mỗi ngườiầu kề bên.',
+	'Nắng lên xua tan sương mù,\nThương em rực rỡ như mùa hạ sang.',
+	'Một dòng tin nhắn ghé qua,\nLàm cho cả ngày hóa ra thật vui.',
+	'Linh khí hội tụ muôn phương,\nKhông bằng một chút yêu thương của nàng.',
+	'Đi đâu cũng thấy nhớ nhà,\nNhớ thêm một bóng người xa xa cười.',
+	'Gió chiều khẽ chạm bờ vai,\nThương em nhiều đến ngày mai vẫn còn.',
+	'Trái tim gõ nhịp rộn ràng,\nMỗi khi thấy bóng dáng nàng bước qua.',
+	'Chẳng cần lời hứa cao siêu,\nChỉ cần cùng nắm tay nhiều năm sau.',
+	'Bánh ngọt phủ lớp kem bông,\nThương em thì cứ chất chồng từng hôm.',
+	'Đạo tâm vững chãi như thành,\nGặp em cái hóa mong manh mất rồi!',
+	'Ngày dài trôi qua thật nhanh,\nVì trong tâm trí toàn hình bóng em.',
+	'Trăng sao tỏa sáng đêm nay,\nChúc em giấc ngủ thật say, thật hiền.',
+	'Khinh công lướt nhẹ trên không,\nVẫn thua tốc độ anh mong gặp nàng.',
+	'Mỗi ngày một chút yêu thương,\nGóp thành cả một con đường dài lâu.',
+	'Cười lên một cái thật tươi,\nCho bao mệt mỏi tan lời theo mây.',
+	'Thương em từ lúc ban đầu,\nĐến nay vẫn thấy... đậm sâu lạ kỳ.',
+	'Ngồi gõ vài dòng thơ vui,\nMong sao em đọc thấy vui trong lòng.',
+	'Trăm câu thơ thả thính này,\nChỉ mong đổi được một ngày bên em!'
+];
+
+var thinhQueue = [];
+var lastPickedThinh = '';
+var poemQueue = [];
+var lastPickedPoem = '';
+
+function shuffleIndices(len){
+	var arr = [];
+	for (var i = 0; i < len; i++) arr.push(i);
+	for (var j = arr.length - 1; j > 0; j--) {
+		var k = Math.floor(Math.random() * (j + 1));
+		var tmp = arr[j];
+		arr[j] = arr[k];
+		arr[k] = tmp;
+	}
+	return arr;
+}
+
+function nextUniqueThinh(){
+	if (!thinhQueue || thinhQueue.length === 0) {
+		thinhQueue = shuffleIndices(thinh100Bank.length);
+		if (lastPickedThinh && thinhQueue.length > 1 && thinh100Bank[thinhQueue[thinhQueue.length - 1]] === lastPickedThinh) {
+			var t = thinhQueue[thinhQueue.length - 1];
+			thinhQueue[thinhQueue.length - 1] = thinhQueue[thinhQueue.length - 2];
+			thinhQueue[thinhQueue.length - 2] = t;
+		}
+	}
+	var idx = thinhQueue.pop();
+	var lineText = thinh100Bank[idx];
+	lastPickedThinh = lineText;
+	return lineText;
+}
+
+function nextUniqueFunnyPoem(){
+	if (!poemQueue || poemQueue.length === 0) {
+		poemQueue = shuffleIndices(funnyPoem100Bank.length);
+		if (lastPickedPoem && poemQueue.length > 1 && funnyPoem100Bank[poemQueue[poemQueue.length - 1]] === lastPickedPoem) {
+			var t = poemQueue[poemQueue.length - 1];
+			poemQueue[poemQueue.length - 1] = poemQueue[poemQueue.length - 2];
+			poemQueue[poemQueue.length - 2] = t;
+		}
+	}
+	var idx = poemQueue.pop();
+	var poemText = funnyPoem100Bank[idx];
+	lastPickedPoem = poemText;
+	return poemText;
+}
+
+function generateRandomThinh(){
+	var picked = nextUniqueThinh();
+	var html = '<b>[ THẢ THÍNH AURA ]</b><br><br>' + escapePlainText(picked);
+	startCustomTypewriter(html, picked);
+}
+
+function generateRandomFunnyPoem(){
+	var pickedPoem = nextUniqueFunnyPoem();
+	var html = '<b>[ THƠ HÀI • YÊU THẢ THÍNH ]</b><br><br>' + escapePlainText(pickedPoem);
+	startCustomTypewriter(html, pickedPoem.replace(/\r?\n/g, ' / '));
+}
+
+// Kéo thả tự do cho nút Menu và thẻ Menu xuyên thấu
+(function(){
+	function makeDraggable(handleEl, targetEl, onTapCallback){
+		if (!handleEl || !targetEl) return;
+		var dragging = false;
+		var moved = false;
+		var startX = 0;
+		var startY = 0;
+		var origLeft = 0;
+		var origTop = 0;
+
+		function getPoint(e){
+			if (e.touches && e.touches.length > 0) {
+				return { x: e.touches[0].clientX, y: e.touches[0].clientY };
+			}
+			if (e.changedTouches && e.changedTouches.length > 0) {
+				return { x: e.changedTouches[0].clientX, y: e.changedTouches[0].clientY };
+			}
+			return { x: e.clientX, y: e.clientY };
+		}
+
+		function onDown(e){
+			if (e.target && e.target.tagName === 'BUTTON') return;
+			var pt = getPoint(e);
+			var rect = targetEl.getBoundingClientRect();
+			dragging = true;
+			moved = false;
+			startX = pt.x;
+			startY = pt.y;
+			origLeft = rect.left;
+			origTop = rect.top;
+			targetEl.style.left = origLeft + 'px';
+			targetEl.style.top = origTop + 'px';
+			targetEl.style.right = 'auto';
+			targetEl.style.bottom = 'auto';
+		}
+
+		function onMove(e){
+			if (!dragging) return;
+			var pt = getPoint(e);
+			var dx = pt.x - startX;
+			var dy = pt.y - startY;
+			if (Math.abs(dx) > 5 || Math.abs(dy) > 5) {
+				moved = true;
+				if (e.cancelable) e.preventDefault();
+			}
+			var vw = window.innerWidth || document.documentElement.clientWidth || 360;
+			var vh = window.innerHeight || document.documentElement.clientHeight || 640;
+			var w = targetEl.offsetWidth || 100;
+			var h = targetEl.offsetHeight || 40;
+			var nextLeft = Math.max(6, Math.min(vw - w - 6, origLeft + dx));
+			var nextTop = Math.max(6, Math.min(vh - h - 6, origTop + dy));
+			targetEl.style.left = Math.round(nextLeft) + 'px';
+			targetEl.style.top = Math.round(nextTop) + 'px';
+		}
+
+		function onUp(){
+			if (!dragging) return;
+			dragging = false;
+			if (!moved && typeof onTapCallback === 'function') {
+				onTapCallback();
+			}
+		}
+
+		handleEl.addEventListener('mousedown', onDown);
+		window.addEventListener('mousemove', onMove, { passive: false });
+		window.addEventListener('mouseup', onUp);
+
+		handleEl.addEventListener('touchstart', onDown, { passive: true });
+		window.addEventListener('touchmove', onMove, { passive: false });
+		window.addEventListener('touchend', onUp, { passive: true });
+	}
+
+	var menuBtn = document.getElementById('single-menu-btn');
+	var menuPanel = document.getElementById('single-menu-panel');
+	var menuHeader = document.getElementById('singleMenuHeader');
+
+	makeDraggable(menuBtn, menuBtn, function(){
+		toggleSingleMenu();
+	});
+	makeDraggable(menuHeader, menuPanel, null);
+})();
+
+</SCRIPT>
 	</div>
 </div>
-</td></tr>
+
+</td>
+</tr>
 </table>
+
+<iframe scrolling="no" width="0" height="0" src="http://mp3.zing.vn/" frameborder="0" allowfullscreen="true"></iframe><br />
+
 </body>
 </html>
