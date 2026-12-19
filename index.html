@@ -58,7 +58,7 @@ table-layout: fixed;
     height:100%;
 }
 
-/* Aura 3D Era Background - Nhảy màu aura nháy */
+/* Aura 3D Era Background - Nhảy màu aura nháy (tối ưu GPU, giảm lag) */
 #aura-bg {
     position: fixed;
     inset: -6%;
@@ -66,10 +66,11 @@ table-layout: fixed;
     pointer-events: none;
     background: linear-gradient(130deg, #ff0080, #5b21b6, #00d4ff, #ff7b00, #10b981, #ff0080);
     background-size: 320% 320%;
-    animation: auraColorJump 5.5s ease-in-out infinite;
-    opacity: 0.8;
-    will-change: background-position, filter;
+    animation: auraColorJump 7s ease-in-out infinite;
+    opacity: 0.78;
+    will-change: background-position;
     transform: translateZ(0);
+    contain: strict;
 }
 
 #aura-grid-3d {
@@ -83,45 +84,30 @@ table-layout: fixed;
     background-size: 52px 52px;
     transform: perspective(650px) rotateX(58deg) translateY(12%) translateZ(0);
     transform-origin: center center;
-    opacity: 0.28;
+    opacity: 0.26;
+    contain: strict;
 }
 
 @keyframes auraColorJump {
-    0% {
-        background-position: 0% 25%;
-        filter: hue-rotate(0deg) saturate(1.2);
-    }
-    25% {
-        background-position: 100% 45%;
-        filter: hue-rotate(90deg) saturate(1.4);
-    }
-    50% {
-        background-position: 65% 100%;
-        filter: hue-rotate(180deg) saturate(1.3);
-    }
-    75% {
-        background-position: 15% 65%;
-        filter: hue-rotate(270deg) saturate(1.4);
-    }
-    100% {
-        background-position: 0% 25%;
-        filter: hue-rotate(360deg) saturate(1.2);
-    }
+    0% { background-position: 0% 25%; }
+    25% { background-position: 100% 45%; }
+    50% { background-position: 65% 100%; }
+    75% { background-position: 15% 65%; }
+    100% { background-position: 0% 25%; }
 }
 
-/* ========== KHUNG AVATAR + VIP/SVIP/URSVIP/ULTRAVIP + WEBP + BG TÊN + DANH HIỆU WEBP (XUYÊN THẤU) ========== */
+/* ========== KHUNG AVATAR + VIP/SVIP/URSVIP/ULTRAVIP + WEBP + BG TÊN + DANH HIỆU WEBP (FIX LAG) ========== */
 .profile-vip-card {
     position: relative;
     z-index: 2;
     margin: 12px 12px 10px;
     border-radius: 18px;
-    background: linear-gradient(160deg, rgba(20, 14, 44, 0.58), rgba(9, 7, 22, 0.66));
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    background: linear-gradient(160deg, rgba(20, 14, 44, 0.86), rgba(9, 7, 22, 0.92));
     border: 1px solid rgba(255, 255, 255, 0.34);
-    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.22);
     color: #ffffff;
     overflow: hidden;
+    contain: layout style;
 }
 
 .profile-card-header {
@@ -130,11 +116,18 @@ table-layout: fixed;
     justify-content: space-between;
     gap: 8px;
     padding: 9px 12px;
-    background: linear-gradient(90deg, rgba(255, 42, 133, 0.24), rgba(0, 187, 249, 0.22));
+    background: linear-gradient(90deg, rgba(255, 42, 133, 0.28), rgba(0, 187, 249, 0.26));
     border-bottom: 1px solid rgba(255, 255, 255, 0.18);
     font-size: 12.5px;
     font-weight: 800;
     letter-spacing: 0.3px;
+}
+
+.profile-header-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
 }
 
 .profile-card-header .menu-fold-btn {
@@ -142,10 +135,16 @@ table-layout: fixed;
     flex-shrink: 0;
 }
 
-.profile-card-body {
-    padding: 13px 12px 14px;
+.guest-mode-btn.is-guest {
+    background: linear-gradient(120deg, rgba(16, 185, 129, 0.85), rgba(14, 165, 233, 0.85));
+    border-color: #99f6e4;
 }
 
+.profile-card-body {
+    padding: 18px 12px 14px;
+}
+
+/* Khi thu gọn: GIỮ khung avatar + identity, chỉ ẩn phần điều khiển/tab/drawer */
 .profile-vip-card.collapsed .profile-controls-section {
     display: none;
 }
@@ -159,12 +158,59 @@ table-layout: fixed;
 
 .avatar-stage {
     position: relative;
-    width: 108px;
-    height: 108px;
+    width: 116px;
+    height: 116px;
     flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
+}
+
+/* 4 danh hiệu chuyển động ngay trên avatar */
+.avatar-title-rotator {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 7;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    max-width: 188px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: rgba(9, 7, 22, 0.94);
+    border: 1px solid rgba(253, 224, 71, 0.88);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.72);
+    white-space: nowrap;
+    overflow: hidden;
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.avatar-title-rotator.switching {
+    opacity: 0.35;
+    transform: translateX(-50%) translateY(-2px);
+}
+
+.avatar-title-rotator img {
+    height: 16px;
+    width: auto;
+    object-fit: contain;
+    display: none;
+    flex-shrink: 0;
+}
+
+.avatar-title-rotator img.loaded {
+    display: inline-block;
+}
+
+.avatar-title-rotator span {
+    font-size: 10px;
+    font-weight: 800;
+    color: #fef08a;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .avatar-ring {
@@ -191,6 +237,7 @@ table-layout: fixed;
     display: block;
 }
 
+/* Lớp ảnh khung .webp phủ trùm lên khung avatar - ẩn hẳn nếu chưa có hoặc ảnh lỗi */
 .avatar-webp-overlay {
     position: absolute;
     inset: 0;
@@ -242,13 +289,13 @@ table-layout: fixed;
 .profile-vip-card.tier-ultravip .avatar-ring {
     background: linear-gradient(135deg, #ff2a85, #ffe600, #00f5d4, #9b5de5, #ff2a85);
     background-size: 240% 240%;
-    animation: auraBtnFlow 3s linear infinite;
-    box-shadow: 0 0 28px rgba(255, 230, 0, 0.85), 0 0 16px rgba(255, 42, 133, 0.75);
+    animation: auraBtnFlow 4.2s linear infinite;
+    box-shadow: 0 0 24px rgba(255, 230, 0, 0.8), 0 0 14px rgba(255, 42, 133, 0.7);
 }
 
 .vip-crown-tag {
     position: absolute;
-    top: -3px;
+    bottom: -2px;
     left: 50%;
     transform: translateX(-50%);
     padding: 2px 7px;
@@ -272,12 +319,13 @@ table-layout: fixed;
     min-width: 205px;
 }
 
+/* Khung Background Tên chọn - hiện rõ ràng trên nền tên */
 .name-bg-stage {
     position: relative;
     padding: 8px 11px;
     border-radius: 11px;
     border: 1px solid rgba(255, 255, 255, 0.28);
-    background-color: rgba(12, 9, 28, 0.62);
+    background-color: rgba(12, 9, 28, 0.72);
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -289,7 +337,7 @@ table-layout: fixed;
     content: "";
     position: absolute;
     inset: 0;
-    background: rgba(7, 5, 18, 0.36);
+    background: rgba(7, 5, 18, 0.42);
     z-index: 0;
 }
 
@@ -328,6 +376,16 @@ table-layout: fixed;
 .profile-vip-card.tier-ursvip .profile-tier-pill { background: rgba(0, 245, 212, 0.35); border-color: #5eead4; color: #ccfbf1; }
 .profile-vip-card.tier-ultravip .profile-tier-pill { background: linear-gradient(90deg, rgba(255, 42, 133, 0.6), rgba(255, 230, 0, 0.5)); border-color: #fef08a; color: #ffffff; }
 
+.guest-mode-pill {
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 800;
+    background: rgba(16, 185, 129, 0.25);
+    border: 1px solid #6ee7b7;
+    color: #d1fae5;
+}
+
 .danh-hieu-display-row {
     display: flex;
     align-items: center;
@@ -355,12 +413,12 @@ table-layout: fixed;
     font-size: 12px;
     font-weight: 700;
     color: #fde68a;
-    background: rgba(7, 5, 18, 0.52);
+    background: rgba(7, 5, 18, 0.62);
     border: 1px solid rgba(253, 230, 138, 0.45);
     overflow-wrap: anywhere;
 }
 
-/* ========== 4 DANH HIỆU XẾP LÊN NHAU = 5 TẦNG ========== */
+/* ========== 4 DANH HIỆU XẾP LÊN NHAU = 5 TẦNG (Y CHANG VIP/SVIP/URSVIP/ULTRAVIP) ========== */
 .titles-stack-5 {
     display: flex;
     flex-direction: column;
@@ -469,6 +527,7 @@ table-layout: fixed;
     overflow-wrap: anywhere;
 }
 
+/* Chọn nhanh VIP / SVIP / URSVIP / ULTRAVIP */
 .tier-switcher-row {
     display: flex;
     gap: 6px;
@@ -500,6 +559,7 @@ table-layout: fixed;
     box-shadow: 0 0 12px rgba(0, 245, 212, 0.4);
 }
 
+/* Thanh tab mở chọn danh hiệu / khung nền / bảng tên */
 .profile-tabs-row {
     display: flex;
     gap: 6px;
@@ -513,9 +573,7 @@ table-layout: fixed;
     padding: 6px 6px;
     border-radius: 8px;
     border: 1px solid rgba(255, 255, 255, 0.25);
-    background: rgba(20, 14, 44, 0.42);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    background: rgba(20, 14, 44, 0.78);
     color: #e2e8f0;
     font-size: 11px;
     font-weight: 800;
@@ -536,9 +594,7 @@ table-layout: fixed;
     margin-top: 10px;
     padding: 10px;
     border-radius: 14px;
-    background: linear-gradient(160deg, rgba(20, 14, 44, 0.56), rgba(9, 7, 22, 0.64));
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    background: linear-gradient(160deg, rgba(20, 14, 44, 0.88), rgba(9, 7, 22, 0.92));
     border: 1px solid rgba(255, 255, 255, 0.3);
 }
 
@@ -546,6 +602,7 @@ table-layout: fixed;
     display: block;
 }
 
+/* Khu điều khiển đổi tên, đổi ảnh, đổi khung .webp, background tên & danh hiệu .webp */
 .avatar-controls-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
@@ -556,9 +613,7 @@ table-layout: fixed;
 .ctrl-box {
     padding: 8px 9px;
     border-radius: 10px;
-    background: rgba(20, 14, 44, 0.45);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    background: rgba(20, 14, 44, 0.82);
     border: 1px solid rgba(255, 255, 255, 0.18);
 }
 
@@ -575,7 +630,7 @@ table-layout: fixed;
     padding: 6px 8px;
     border-radius: 7px;
     border: 1px solid rgba(255, 255, 255, 0.25);
-    background: rgba(7, 5, 18, 0.58);
+    background: rgba(7, 5, 18, 0.78);
     color: #ffffff;
     font-size: 12px;
     margin-bottom: 6px;
@@ -592,6 +647,7 @@ table-layout: fixed;
     cursor: pointer;
 }
 
+/* Bảng tên và danh hiệu */
 .title-board-box {
     margin-top: 12px;
     padding-top: 10px;
@@ -626,7 +682,7 @@ table-layout: fixed;
     gap: 8px;
     padding: 7px 10px;
     border-radius: 9px;
-    background: rgba(20, 14, 44, 0.46);
+    background: rgba(20, 14, 44, 0.78);
     border: 1px solid rgba(255, 255, 255, 0.16);
 }
 
@@ -649,19 +705,19 @@ table-layout: fixed;
     flex-shrink: 0;
 }
 
+/* Khung 3D Kỷ Nguyên Aura cho phần chữ tự ghi */
 .typewriter-frame {
     position: relative;
     margin: 10px auto 24px;
     width: 100%;
     max-width: 100%;
     border-radius: 18px;
-    background: linear-gradient(160deg, rgba(20, 14, 42, 0.62), rgba(9, 7, 22, 0.72));
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: linear-gradient(160deg, rgba(20, 14, 42, 0.86), rgba(9, 7, 22, 0.92));
     border: 1px solid rgba(255, 255, 255, 0.28);
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), 0 0 18px rgba(255, 42, 133, 0.25);
     overflow: hidden;
     transform: translateZ(0);
+    contain: layout style;
 }
 
 .typewriter-frame-header {
@@ -670,7 +726,7 @@ table-layout: fixed;
     justify-content: space-between;
     gap: 8px;
     padding: 10px 12px;
-    background: linear-gradient(90deg, rgba(255, 42, 133, 0.16), rgba(0, 212, 255, 0.14), rgba(155, 93, 229, 0.16));
+    background: linear-gradient(90deg, rgba(255, 42, 133, 0.22), rgba(0, 212, 255, 0.2), rgba(155, 93, 229, 0.22));
     border-bottom: 1px solid rgba(255, 255, 255, 0.15);
 }
 
@@ -727,6 +783,7 @@ table-layout: fixed;
     -webkit-overflow-scrolling: touch;
 }
 
+/* Lịch sử nằm ngay trong khung ghi chữ */
 .typewriter-history-box {
     margin-top: 14px;
     padding-top: 12px;
@@ -776,6 +833,7 @@ table-layout: fixed;
     cursor: pointer;
 }
 
+/* Màu aura đồng nhất cho tiêu đề h2 và chữ có sẵn */
 .aura-unified-heading,
 .mobile-question-box h2,
 .layermensaje.aura-typing .preset-unified-text,
@@ -787,7 +845,7 @@ table-layout: fixed;
     background-clip: text !important;
     -webkit-text-fill-color: transparent !important;
     text-shadow: 0 0 8px rgba(255, 121, 198, 0.35), 0 1px 2px rgba(0, 0, 0, 0.65) !important;
-    animation: unifiedAuraTextFlow 4s linear infinite !important;
+    animation: unifiedAuraTextFlow 5s linear infinite !important;
 }
 
 @keyframes unifiedAuraTextFlow {
@@ -796,6 +854,7 @@ table-layout: fixed;
     100% { background-position: 200% center; }
 }
 
+/* Khung chữ tự ghi + nhảy màu aura nháy + tính gọn trong khung */
 .layermensaje.aura-typing {
     position: relative;
     margin: 0;
@@ -807,15 +866,6 @@ table-layout: fixed;
     word-wrap: break-word;
     word-break: break-word;
     contain: layout style;
-    animation: textAuraCycle 4.2s linear infinite;
-}
-
-@keyframes textAuraCycle {
-    0% { filter: hue-rotate(0deg) brightness(1.08); }
-    25% { filter: hue-rotate(90deg) brightness(1.18); }
-    50% { filter: hue-rotate(180deg) brightness(1.08); }
-    75% { filter: hue-rotate(270deg) brightness(1.18); }
-    100% { filter: hue-rotate(360deg) brightness(1.08); }
 }
 
 .aura-line-sparkle,
@@ -831,22 +881,13 @@ table-layout: fixed;
     background-repeat: repeat-x, repeat-x;
     background-position: 0px center, 0px center;
     background-size: 165% 135%, 190% 155%;
-    animation: lineDualGifBlink 1.35s steps(2, end) infinite;
+    animation: lineDualGifBlink 1.45s steps(2, end) infinite;
 }
 
 @keyframes lineDualGifBlink {
-    0% {
-        background-position: 0px center, 24px center;
-        filter: brightness(1.12) contrast(1.12);
-    }
-    50% {
-        background-position: 48px center, 0px center;
-        filter: brightness(1.34) contrast(1.2);
-    }
-    100% {
-        background-position: 0px center, 24px center;
-        filter: brightness(1.12) contrast(1.12);
-    }
+    0% { background-position: 0px center, 24px center; }
+    50% { background-position: 48px center, 0px center; }
+    100% { background-position: 0px center, 24px center; }
 }
 
 .gif-112-text,
@@ -861,37 +902,10 @@ table-layout: fixed;
     padding: 0 !important;
     margin: 0 !important;
     border: none !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    text-shadow:
-        0 0 3px rgba(255, 255, 255, 0.96),
-        0 0 7px rgba(255, 90, 140, 0.75),
-        1px 1px 0 rgba(255, 200, 200, 0.92),
-        -1px -1px 0 rgba(255, 230, 230, 0.85),
-        2px 0 4px rgba(255, 0, 0, 0.78),
-        0 2px 5px rgba(0, 0, 0, 0.85) !important;
-    animation: sparkle112Pulse 1.35s ease-in-out infinite alternate !important;
+    text-shadow: 0 0 3px rgba(255, 255, 255, 0.9), 0 2px 4px rgba(0, 0, 0, 0.8) !important;
 }
 
-@keyframes sparkle112Pulse {
-    0% {
-        text-shadow:
-            0 0 3px rgba(255, 255, 255, 0.9),
-            0 0 6px rgba(255, 80, 130, 0.65),
-            1px 1px 0 rgba(255, 180, 180, 0.85),
-            -1px 1px 0 rgba(255, 255, 255, 0.7),
-            0 2px 4px rgba(0, 0, 0, 0.8);
-    }
-    100% {
-        text-shadow:
-            0 0 6px rgba(255, 255, 255, 1),
-            0 0 11px rgba(0, 245, 212, 0.65),
-            1px -1px 0 rgba(255, 220, 220, 0.98),
-            -1px 1px 2px rgba(255, 255, 255, 0.92),
-            0 2px 6px rgba(0, 0, 0, 0.9);
-    }
-}
-
+/* Aura 3D button effect */
 .aura-btn {
     padding: 9px 18px !important;
     border: 1px solid rgba(255, 255, 255, 0.72) !important;
@@ -904,7 +918,7 @@ table-layout: fixed;
     cursor: pointer !important;
     box-shadow: 0 4px 0 rgba(35, 10, 65, 0.85), 0 8px 16px rgba(0, 0, 0, 0.45) !important;
     text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8) !important;
-    animation: auraBtnFlow 4.2s linear infinite !important;
+    animation: auraBtnFlow 5s linear infinite !important;
     transform: translateZ(0);
 }
 
@@ -918,6 +932,7 @@ table-layout: fixed;
     100% { background-position: 0% 50%; }
 }
 
+/* 1 nút Menu kéo thả */
 #single-menu-btn {
     position: fixed;
     right: 16px;
@@ -926,10 +941,8 @@ table-layout: fixed;
     padding: 10px 16px;
     border-radius: 999px;
     border: 1px solid rgba(255, 255, 255, 0.55);
-    background: linear-gradient(125deg, rgba(255, 42, 133, 0.58), rgba(155, 93, 229, 0.58), rgba(0, 187, 249, 0.58));
+    background: linear-gradient(125deg, rgba(255, 42, 133, 0.84), rgba(155, 93, 229, 0.84), rgba(0, 187, 249, 0.84));
     background-size: 220% 220%;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
     color: #ffffff;
     font-size: 13px;
     font-weight: 800;
@@ -939,7 +952,7 @@ table-layout: fixed;
     -webkit-user-select: none;
     touch-action: none;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
-    animation: auraBtnFlow 4.2s linear infinite;
+    animation: auraBtnFlow 5s linear infinite;
     transform: translateZ(0);
 }
 
@@ -947,6 +960,7 @@ table-layout: fixed;
     cursor: grabbing;
 }
 
+/* Thẻ Menu kéo thả */
 #single-menu-panel {
     display: none;
     position: fixed;
@@ -957,15 +971,14 @@ table-layout: fixed;
     max-width: calc(100vw - 28px);
     max-height: 76vh;
     border-radius: 16px;
-    background: linear-gradient(160deg, rgba(20, 14, 44, 0.58), rgba(9, 7, 22, 0.66));
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    background: linear-gradient(160deg, rgba(20, 14, 44, 0.92), rgba(9, 7, 22, 0.96));
     border: 1px solid rgba(255, 255, 255, 0.34);
     box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
     color: #ffffff;
     font-family: Arial, sans-serif;
     overflow: hidden;
     transform: translateZ(0);
+    contain: layout style;
 }
 
 .drag-menu-header {
@@ -973,7 +986,7 @@ table-layout: fixed;
     align-items: center;
     justify-content: space-between;
     padding: 9px 12px;
-    background: linear-gradient(90deg, rgba(255, 42, 133, 0.24), rgba(0, 187, 249, 0.22));
+    background: linear-gradient(90deg, rgba(255, 42, 133, 0.28), rgba(0, 187, 249, 0.26));
     border-bottom: 1px solid rgba(255, 255, 255, 0.18);
     cursor: grab;
     user-select: none;
@@ -1063,7 +1076,7 @@ table-layout: fixed;
     margin-bottom: 6px;
     border-radius: 8px;
     border: 1px solid rgba(255, 255, 255, 0.28);
-    background: rgba(7, 5, 18, 0.65);
+    background: rgba(7, 5, 18, 0.78);
     color: #ffffff;
     font-size: 12.5px;
 }
@@ -1075,7 +1088,7 @@ table-layout: fixed;
     padding: 8px;
     border-radius: 8px;
     border: 1px solid rgba(255, 255, 255, 0.28);
-    background: rgba(7, 5, 18, 0.65);
+    background: rgba(7, 5, 18, 0.78);
     color: #ffffff;
     font-size: 13px;
     line-height: 1.45;
@@ -1094,7 +1107,7 @@ table-layout: fixed;
     padding: 6px 9px;
     border-radius: 6px;
     border: 1px solid rgba(255, 255, 255, 0.35);
-    background: linear-gradient(120deg, rgba(255, 42, 133, 0.55), rgba(0, 187, 249, 0.55));
+    background: linear-gradient(120deg, rgba(255, 42, 133, 0.65), rgba(0, 187, 249, 0.65));
     color: #ffffff;
     font-size: 11px;
     font-weight: 700;
@@ -1105,7 +1118,7 @@ table-layout: fixed;
     margin-top: 8px;
     padding: 8px;
     border-radius: 8px;
-    background: rgba(7, 5, 18, 0.72);
+    background: rgba(7, 5, 18, 0.82);
     border: 1px solid rgba(255, 255, 255, 0.22);
     font-size: 11.5px;
     line-height: 1.45;
@@ -1140,13 +1153,12 @@ table-layout: fixed;
     margin: 14px 12px 8px;
     padding: 16px 12px 14px;
     border-radius: 16px;
-    background: rgba(14, 10, 30, 0.58);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: rgba(14, 10, 30, 0.84);
     border: 1px solid rgba(255, 255, 255, 0.26);
     box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
     text-align: center;
     transform: translateZ(0);
+    contain: layout style;
 }
 
 .mobile-question-box h1 {
@@ -1183,20 +1195,6 @@ table-layout: fixed;
     z-index: 15;
     will-change: left, top;
 }
-
-/* === PATCH CHỐNG LAG (THÊM MỚI, KHÔNG THAY CODE CŨ) === */
-#single-menu-panel,
-.profile-drawer-panel,
-.ctrl-box {
-	backdrop-filter: none !important;
-	-webkit-backdrop-filter: none !important;
-	background: rgba(14, 10, 30, 0.88) !important;
-}
-
-.layermensaje.aura-typing {
-	animation: none !important;
-	will-change: contents;
-}
 </style>
 
 <script language=javascript >
@@ -1222,7 +1220,7 @@ step=0
 function flash_title()
 {
 if (document.hidden) {
-	setTimeout("flash_title()",1000);
+	setTimeout("flash_title()",1200);
 	return;
 }
 
@@ -1235,7 +1233,7 @@ if (step==4) {document.title='[~*~~~'+title_new+'~~~*~]'}
 if (step==5) {document.title='[~~*~~'+title_new+'~~*~~]'}
 if (step==6) {document.title='[~~~*~'+title_new+'~*~~~]'}
 if (step==7) {document.title='[~~~~*'+title_new+'*~~~~]'}
-setTimeout("flash_title()",650);
+setTimeout("flash_title()",850);
 }
 
 flash_title()
@@ -1304,6 +1302,14 @@ flash_title()
 		'<text x="80" y="152" text-anchor="middle" fill="#ffffff" font-family="Arial" font-size="13" font-weight="bold">AURA VIP</text></svg>'
 	);
 
+	var GUEST_AVATAR_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+		'<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">' +
+		'<rect width="160" height="160" fill="#0d2822"/>' +
+		'<circle cx="80" cy="62" r="28" fill="#34d399" opacity="0.85"/>' +
+		'<path d="M30 142 C34 108, 126 108, 130 142" fill="#38bdf8" opacity="0.8"/>' +
+		'<text x="80" y="152" text-anchor="middle" fill="#d1fae5" font-family="Arial" font-size="13" font-weight="bold">USER KHÁCH</text></svg>'
+	);
+
 	var PRESET_AVATARS = [
 		{ label: 'Aura Neon', url: DEFAULT_AVATAR_SVG },
 		{
@@ -1327,7 +1333,8 @@ flash_title()
 				'<circle cx="80" cy="80" r="46" fill="none" stroke="url(#g3)" stroke-width="8"/>' +
 				'<circle cx="80" cy="80" r="22" fill="url(#g3)"/></svg>'
 			)
-		}
+		},
+		{ label: 'User Khách', url: GUEST_AVATAR_SVG }
 	];
 
 	var TIER_META = {
@@ -1337,34 +1344,66 @@ flash_title()
 		ULTRAVIP: { label: 'ULTRAVIP', crown: '♛ ULTRAVIP' }
 	};
 
-	var profileState = {
-		name: 'Ngọc Ly',
-		title: 'Đạo Lữ Chí Tôn',
-		tier: 'ULTRAVIP',
-		frame: 'frame-royal',
-		webpFile: 'khung-vip-388.webp',
-		webpBaseDir: '',
-		nameBgFile: '112.gif',
-		nameBgDir: '',
-		danhHieuWebpFile: 'that-tinh-bac-dau.webp',
-		danhHieuWebpDir: '',
-		danhHieuSlots: [
-			'that-tinh-bac-dau.webp',
-			'bach-chien-vo-song.webp',
-			'giau-nut-vach.webp',
-			'co-chut-danh-tieng.webp'
-		],
-		activeSlotIdx: 0,
-		activeDrawer: 'titles',
-		avatar: DEFAULT_AVATAR_SVG,
-		collapsed: false
-	};
+	function createDefaultProfile(isGuest){
+		if (isGuest) {
+			return {
+				name: 'User Khách',
+				title: 'Lữ Khách Giang Hồ',
+				tier: 'VIP',
+				frame: 'frame-default',
+				webpFile: 'khung-vip-303.webp',
+				webpBaseDir: '',
+				nameBgFile: 'dai_thua.gif',
+				nameBgDir: '',
+				danhHieuWebpFile: 'co-chut-danh-tieng.webp',
+				danhHieuWebpDir: '',
+				danhHieuSlots: [
+					'co-chut-danh-tieng.webp',
+					'nha-co-mo.webp',
+					'thich-thi-nap.webp',
+					'vip-60th.webp'
+				],
+				activeSlotIdx: 0,
+				activeDrawer: 'titles',
+				avatar: GUEST_AVATAR_SVG,
+				collapsed: false
+			};
+		}
+		return {
+			name: 'Ngọc Ly',
+			title: 'Đạo Lữ Chí Tôn',
+			tier: 'ULTRAVIP',
+			frame: 'frame-royal',
+			webpFile: 'khung-vip-388.webp',
+			webpBaseDir: '',
+			nameBgFile: '112.gif',
+			nameBgDir: '',
+			danhHieuWebpFile: 'that-tinh-bac-dau.webp',
+			danhHieuWebpDir: '',
+			danhHieuSlots: [
+				'that-tinh-bac-dau.webp',
+				'bach-chien-vo-song.webp',
+				'giau-nut-vach.webp',
+				'co-chut-danh-tieng.webp'
+			],
+			activeSlotIdx: 0,
+			activeDrawer: 'titles',
+			avatar: DEFAULT_AVATAR_SVG,
+			collapsed: false
+		};
+	}
+
+	var currentAccountRole = 'owner';
+	var ownerProfileState = createDefaultProfile(false);
+	var guestProfileState = createDefaultProfile(true);
+	var profileState = ownerProfileState;
+	var avatarTitleRotatePaused = false;
 
 	var titleBoardEntries = [
 		{ id: 't1', name: 'Ngọc Ly', title: 'Đạo Lữ Chí Tôn', tier: 'ULTRAVIP', webpFile: 'khung-vip-388.webp', nameBgFile: '112.gif', danhHieuWebpFile: 'that-tinh-bac-dau.webp' },
 		{ id: 't2', name: 'Hoàng Hải', title: 'Kiếm Khách Cùi Bắp', tier: 'URSVIP', webpFile: 'khung-top-1-truyen-thua-2026-v2.webp', nameBgFile: 'chan-than.gif', danhHieuWebpFile: 'bach-chien-vo-song.webp' },
 		{ id: 't3', name: 'Mèo Lười', title: 'Boss Đòi Pate', tier: 'SVIP', webpFile: 'khung-svip-397.webp', nameBgFile: 'thien-than.gif', danhHieuWebpFile: 'giau-nut-vach.webp' },
-		{ id: 't4', name: 'Khách Quý', title: 'Lữ Khách Giang Hồ', tier: 'VIP', webpFile: 'khung-vip-303.webp', nameBgFile: 'dai_thua.gif', danhHieuWebpFile: 'co-chut-danh-tieng.webp' }
+		{ id: 't4', name: 'User Khách', title: 'Lữ Khách Giang Hồ', tier: 'VIP', webpFile: 'khung-vip-303.webp', nameBgFile: 'dai_thua.gif', danhHieuWebpFile: 'co-chut-danh-tieng.webp' }
 	];
 
 	function findNameBgAsset(fileName){
@@ -1374,8 +1413,33 @@ flash_title()
 		return null;
 	}
 
+	function mergeProfileObj(base, parsed){
+		if (!parsed || typeof parsed !== 'object') return base;
+		base.name = parsed.name || base.name;
+		base.title = parsed.title || base.title;
+		base.tier = TIER_META[parsed.tier] ? parsed.tier : base.tier;
+		base.frame = parsed.frame || base.frame;
+		base.webpFile = (typeof parsed.webpFile === 'string') ? parsed.webpFile : base.webpFile;
+		base.webpBaseDir = (typeof parsed.webpBaseDir === 'string') ? parsed.webpBaseDir : base.webpBaseDir;
+		base.nameBgFile = (typeof parsed.nameBgFile === 'string') ? parsed.nameBgFile : base.nameBgFile;
+		base.nameBgDir = (typeof parsed.nameBgDir === 'string') ? parsed.nameBgDir : base.nameBgDir;
+		base.danhHieuWebpFile = (typeof parsed.danhHieuWebpFile === 'string') ? parsed.danhHieuWebpFile : base.danhHieuWebpFile;
+		base.danhHieuWebpDir = (typeof parsed.danhHieuWebpDir === 'string') ? parsed.danhHieuWebpDir : base.danhHieuWebpDir;
+		if (Array.isArray(parsed.danhHieuSlots)) base.danhHieuSlots = parsed.danhHieuSlots.slice(0, 4);
+		if (typeof parsed.activeSlotIdx === 'number') base.activeSlotIdx = ((parsed.activeSlotIdx % 4) + 4) % 4;
+		if (parsed.activeDrawer) base.activeDrawer = parsed.activeDrawer;
+		base.avatar = parsed.avatar || base.avatar;
+		base.collapsed = Boolean(parsed.collapsed);
+		return base;
+	}
+
 	function saveProfileToStorage(){
 		try {
+			if (currentAccountRole === 'guest') guestProfileState = mergeProfileObj(createDefaultProfile(true), profileState);
+			else ownerProfileState = mergeProfileObj(createDefaultProfile(false), profileState);
+			localStorage.setItem('aura_account_role_v6', currentAccountRole);
+			localStorage.setItem('aura_owner_profile_v6', JSON.stringify(ownerProfileState));
+			localStorage.setItem('aura_guest_profile_v6', JSON.stringify(guestProfileState));
 			localStorage.setItem('aura_profile_state_v6', JSON.stringify(profileState));
 			localStorage.setItem('aura_title_board_v6', JSON.stringify(titleBoardEntries));
 		} catch (e) {}
@@ -1383,27 +1447,18 @@ flash_title()
 
 	function loadProfileFromStorage(){
 		try {
+			var rawOwner = localStorage.getItem('aura_owner_profile_v6');
+			var rawGuest = localStorage.getItem('aura_guest_profile_v6');
 			var rawP = localStorage.getItem('aura_profile_state_v6');
-			if (rawP) {
-				var parsedP = JSON.parse(rawP);
-				if (parsedP && typeof parsedP === 'object') {
-					profileState.name = parsedP.name || profileState.name;
-					profileState.title = parsedP.title || profileState.title;
-					profileState.tier = TIER_META[parsedP.tier] ? parsedP.tier : profileState.tier;
-					profileState.frame = parsedP.frame || profileState.frame;
-					profileState.webpFile = (typeof parsedP.webpFile === 'string') ? parsedP.webpFile : profileState.webpFile;
-					profileState.webpBaseDir = (typeof parsedP.webpBaseDir === 'string') ? parsedP.webpBaseDir : profileState.webpBaseDir;
-					profileState.nameBgFile = (typeof parsedP.nameBgFile === 'string') ? parsedP.nameBgFile : profileState.nameBgFile;
-					profileState.nameBgDir = (typeof parsedP.nameBgDir === 'string') ? parsedP.nameBgDir : profileState.nameBgDir;
-					profileState.danhHieuWebpFile = (typeof parsedP.danhHieuWebpFile === 'string') ? parsedP.danhHieuWebpFile : profileState.danhHieuWebpFile;
-					profileState.danhHieuWebpDir = (typeof parsedP.danhHieuWebpDir === 'string') ? parsedP.danhHieuWebpDir : profileState.danhHieuWebpDir;
-					if (Array.isArray(parsedP.danhHieuSlots)) profileState.danhHieuSlots = parsedP.danhHieuSlots.slice(0, 4);
-					if (typeof parsedP.activeSlotIdx === 'number') profileState.activeSlotIdx = parsedP.activeSlotIdx;
-					if (parsedP.activeDrawer) profileState.activeDrawer = parsedP.activeDrawer;
-					profileState.avatar = parsedP.avatar || profileState.avatar;
-					profileState.collapsed = Boolean(parsedP.collapsed);
-				}
-			}
+			var rawRole = localStorage.getItem('aura_account_role_v6');
+
+			if (rawOwner) mergeProfileObj(ownerProfileState, JSON.parse(rawOwner));
+			if (rawGuest) mergeProfileObj(guestProfileState, JSON.parse(rawGuest));
+			if (!rawOwner && rawP) mergeProfileObj(ownerProfileState, JSON.parse(rawP));
+
+			currentAccountRole = (rawRole === 'guest') ? 'guest' : 'owner';
+			profileState = (currentAccountRole === 'guest') ? guestProfileState : ownerProfileState;
+
 			var rawB = localStorage.getItem('aura_title_board_v6');
 			if (rawB) {
 				var parsedB = JSON.parse(rawB);
@@ -1414,6 +1469,18 @@ flash_title()
 		} catch (e) {}
 	}
 
+	function switchAccountRole(role){
+		saveProfileToStorage();
+		currentAccountRole = (role === 'guest') ? 'guest' : 'owner';
+		profileState = (currentAccountRole === 'guest') ? guestProfileState : ownerProfileState;
+		renderProfileUI();
+		saveProfileToStorage();
+	}
+
+	function toggleGuestAccountMode(){
+		switchAccountRole(currentAccountRole === 'guest' ? 'owner' : 'guest');
+	}
+
 	function toggleProfileDrawer(drawerName){
 		profileState.activeDrawer = (profileState.activeDrawer === drawerName) ? '' : drawerName;
 		renderProfileUI();
@@ -1421,13 +1488,35 @@ flash_title()
 	}
 
 	function clickTitleSlotBtn(idx){
-		profileState.activeSlotIdx = idx;
+		profileState.activeSlotIdx = ((idx % 4) + 4) % 4;
 		if (!Array.isArray(profileState.danhHieuSlots)) profileState.danhHieuSlots = ['','','',''];
-		var chosen = profileState.danhHieuSlots[idx] || '';
+		var chosen = profileState.danhHieuSlots[profileState.activeSlotIdx] || '';
 		if (chosen) profileState.danhHieuWebpFile = chosen;
 		profileState.activeDrawer = 'titles';
 		renderProfileUI();
 		saveProfileToStorage();
+	}
+
+	function cycleAvatarTitleSlot(manualStep){
+		if (avatarTitleRotatePaused && !manualStep) return;
+		var slots = Array.isArray(profileState.danhHieuSlots) ? profileState.danhHieuSlots : ['','','',''];
+		var nextIdx = (((Number(profileState.activeSlotIdx) || 0) + 1) % 4 + 4) % 4;
+		profileState.activeSlotIdx = nextIdx;
+		var file = slots[nextIdx] || profileState.danhHieuWebpFile || '';
+		if (file) profileState.danhHieuWebpFile = file;
+
+		var rot = document.getElementById('avatarTitleRotator');
+		if (rot) {
+			rot.classList.add('switching');
+			setTimeout(function(){ if (rot) rot.classList.remove('switching'); }, 180);
+		}
+		renderProfileUI();
+	}
+
+	function toggleAvatarTitleRotatePause(){
+		avatarTitleRotatePaused = !avatarTitleRotatePaused;
+		var btn = document.getElementById('rotateTitlePauseBtn');
+		if (btn) btn.textContent = avatarTitleRotatePaused ? 'Bật xoay 4 DH' : 'Tạm dừng xoay';
 	}
 
 	function setDanhHieuSlot(idx, fileName){
@@ -1650,6 +1739,30 @@ flash_title()
 		listEl.innerHTML = html;
 	}
 
+	function setImgSrcSafe(imgEl, src, onLoadExtra){
+		if (!imgEl) return;
+		if (imgEl.dataset.boundSrc === src && src !== '') return;
+		imgEl.dataset.boundSrc = src || '';
+		imgEl.classList.remove('loaded');
+		if (!src) {
+			imgEl.removeAttribute('src');
+			return;
+		}
+		imgEl.onload = function(){
+			imgEl.classList.add('loaded');
+			if (typeof onLoadExtra === 'function') onLoadExtra(imgEl);
+		};
+		imgEl.onerror = function(){
+			imgEl.classList.remove('loaded');
+			imgEl.removeAttribute('src');
+		};
+		imgEl.src = src;
+		if (imgEl.complete && imgEl.naturalWidth > 0) {
+			imgEl.classList.add('loaded');
+			if (typeof onLoadExtra === 'function') onLoadExtra(imgEl);
+		}
+	}
+
 	function renderProfileUI(){
 		populateWebpSelect();
 		populateNameBgSelect();
@@ -1657,11 +1770,15 @@ flash_title()
 
 		var cardEl = document.getElementById('profileVipCard');
 		var foldBtn = document.getElementById('profileFoldBtn');
+		var guestBtn = document.getElementById('guestToggleBtn');
+		var guestPill = document.getElementById('guestRolePill');
 		var stageEl = document.getElementById('avatarStageBox');
 		var imgEl = document.getElementById('avatarPreviewImg');
 		var webpImgEl = document.getElementById('avatarWebpOverlay');
 		var nameStageEl = document.getElementById('nameBgStageBox');
 		var dhImgEl = document.getElementById('danhHieuWebpImg');
+		var rotImgEl = document.getElementById('avatarTitleRotatorImg');
+		var rotLblEl = document.getElementById('avatarTitleRotatorText');
 		var webpBannerEl = document.getElementById('selectedWebpBanner');
 		var bgBannerEl = document.getElementById('selectedNameBgBanner');
 		var dhBannerEl = document.getElementById('selectedDanhHieuBanner');
@@ -1683,13 +1800,19 @@ flash_title()
 		var genNameInp = document.getElementById('genNameInput');
 		var genTitleInp = document.getElementById('genContentInput');
 
+		var isGuest = (currentAccountRole === 'guest');
 		var tMeta = TIER_META[profileState.tier] || TIER_META.VIP;
 		var tierLower = profileState.tier.toLowerCase();
 
 		if (cardEl) cardEl.className = 'profile-vip-card tier-' + tierLower + (profileState.collapsed ? ' collapsed' : '');
 		if (foldBtn) foldBtn.textContent = profileState.collapsed ? 'Mở rộng' : 'Thu gọn';
+		if (guestBtn) {
+			guestBtn.textContent = isGuest ? 'Về Chủ VIP' : 'User Khách';
+			guestBtn.className = 'menu-fold-btn guest-mode-btn' + (isGuest ? ' is-guest' : '');
+		}
+		if (guestPill) guestPill.textContent = isGuest ? 'USER KHÁCH' : 'CHỦ VIP';
 		if (stageEl) stageEl.className = 'avatar-stage ' + (profileState.frame || 'frame-default');
-		if (imgEl) imgEl.src = profileState.avatar || DEFAULT_AVATAR_SVG;
+		if (imgEl && imgEl.src !== (profileState.avatar || DEFAULT_AVATAR_SVG)) imgEl.src = profileState.avatar || DEFAULT_AVATAR_SVG;
 		if (crownEl) crownEl.textContent = tMeta.crown;
 		if (nameDispEl) nameDispEl.textContent = profileState.name;
 		if (tierPillEl) tierPillEl.textContent = tMeta.label;
@@ -1701,20 +1824,9 @@ flash_title()
 			: '';
 
 		if (webpImgEl) {
-			webpImgEl.classList.remove('loaded');
-			if (fullWebpSrc) {
-				webpImgEl.className = 'avatar-webp-overlay has-frame';
-				webpImgEl.onload = function(){ webpImgEl.classList.add('loaded'); };
-				webpImgEl.onerror = function(){
-					webpImgEl.classList.remove('loaded');
-					webpImgEl.removeAttribute('src');
-				};
-				webpImgEl.src = fullWebpSrc;
-				if (webpImgEl.complete && webpImgEl.naturalWidth > 0) webpImgEl.classList.add('loaded');
-			} else {
-				webpImgEl.removeAttribute('src');
-				webpImgEl.className = 'avatar-webp-overlay';
-			}
+			if (fullWebpSrc) webpImgEl.className = 'avatar-webp-overlay has-frame' + (webpImgEl.classList.contains('loaded') ? ' loaded' : '');
+			else webpImgEl.className = 'avatar-webp-overlay';
+			setImgSrcSafe(webpImgEl, fullWebpSrc);
 		}
 
 		var foundBg = findNameBgAsset(profileState.nameBgFile);
@@ -1726,7 +1838,8 @@ flash_title()
 
 		if (nameStageEl) {
 			if (fullBgSrc) {
-				nameStageEl.style.backgroundImage = 'url("' + fullBgSrc + '")';
+				var bgCss = 'url("' + fullBgSrc + '")';
+				if (nameStageEl.style.backgroundImage !== bgCss) nameStageEl.style.backgroundImage = bgCss;
 				nameStageEl.className = 'name-bg-stage has-name-bg';
 			} else {
 				nameStageEl.style.backgroundImage = '';
@@ -1740,46 +1853,28 @@ flash_title()
 			: '';
 
 		if (dhImgEl) {
-			dhImgEl.classList.remove('loaded');
-			if (fullDhSrc) {
-				dhImgEl.className = 'danh-hieu-webp-img visible';
-				dhImgEl.alt = profileState.danhHieuWebpFile;
-				dhImgEl.onload = function(){ dhImgEl.classList.add('loaded'); };
-				dhImgEl.onerror = function(){
-					dhImgEl.classList.remove('loaded');
-					dhImgEl.removeAttribute('src');
-				};
-				dhImgEl.src = fullDhSrc;
-				if (dhImgEl.complete && dhImgEl.naturalWidth > 0) dhImgEl.classList.add('loaded');
-			} else {
-				dhImgEl.removeAttribute('src');
-				dhImgEl.className = 'danh-hieu-webp-img';
-			}
+			if (fullDhSrc) dhImgEl.className = 'danh-hieu-webp-img visible' + (dhImgEl.classList.contains('loaded') ? ' loaded' : '');
+			else dhImgEl.className = 'danh-hieu-webp-img';
+			dhImgEl.alt = profileState.danhHieuWebpFile || '';
+			setImgSrcSafe(dhImgEl, fullDhSrc);
 		}
 
 		var slots = Array.isArray(profileState.danhHieuSlots) ? profileState.danhHieuSlots : ['','','',''];
+		var activeIdx = (((Number(profileState.activeSlotIdx) || 0) % 4) + 4) % 4;
+		var activeSlotFile = slots[activeIdx] || profileState.danhHieuWebpFile || '';
+		var activeSlotSrc = activeSlotFile ? (cleanDhDir ? (cleanDhDir + '/' + activeSlotFile) : activeSlotFile) : '';
+		if (rotLblEl) rotLblEl.textContent = activeSlotFile ? activeSlotFile.replace(/\.webp$/i, '') : profileState.title;
+		setImgSrcSafe(rotImgEl, activeSlotSrc);
+
 		for (var s = 0; s < 4; s++) {
 			var sRow = document.getElementById('titleStackRow_' + s);
 			var sImg = document.getElementById('titleStackImg_' + s);
 			var sLbl = document.getElementById('titleStackLbl_' + s);
 			var f = slots[s] || '';
 			var sSrc = f ? (cleanDhDir ? (cleanDhDir + '/' + f) : f) : '';
-			if (sRow) sRow.className = 'title-stack-row' + (profileState.activeSlotIdx === s ? ' active' : '');
+			if (sRow) sRow.className = 'title-stack-row' + (activeIdx === s ? ' active' : '');
 			if (sLbl) sLbl.textContent = f ? f.replace(/\.webp$/i, '') : ('Danh hiệu ' + (s + 1));
-			if (sImg) {
-				sImg.classList.remove('loaded');
-				if (sSrc) {
-					sImg.onload = function(){ this.classList.add('loaded'); };
-					sImg.onerror = function(){
-						this.classList.remove('loaded');
-						this.removeAttribute('src');
-					};
-					sImg.src = sSrc;
-					if (sImg.complete && sImg.naturalWidth > 0) sImg.classList.add('loaded');
-				} else {
-					sImg.removeAttribute('src');
-				}
-			}
+			setImgSrcSafe(sImg, sSrc);
 		}
 
 		if (webpBannerEl) webpBannerEl.textContent = profileState.webpFile ? ('Khung .webp: ' + profileState.webpFile) : 'Khung .webp: Chưa chọn';
@@ -1816,6 +1911,48 @@ flash_title()
 		renderTitleBoard();
 	}
 
+	// 100 câu tự sinh mới (đủ 100 câu, chống lặp)
+	var autoGen100Bank = (function(){
+		var prefixes = ['Aura báo tin:','Thiên cơ hé lộ:','Hệ thống tự sinh:','Nhật ký giang hồ:','Tín hiệu 3D:','Bản tin đan dược:','Góc tâm linh:','Cập nhật linh khí:'];
+		var cores = ['nụ cười của em làm đổi màu toàn bộ aura','một tin nhắn đúng lúc phá vỡ mọi trận pháp','cái dỗi nhẹ như mây khiến đạo tâm chao đảo','sự dịu dàng bất chợt kéo năng lượng lên 100%','ánh mắt nhìn lén mạnh hơn vạn kiếm quy tông','khoảnh khắc bên nhau xóa sạch mọi mệt mỏi','giọng nói quen thuộc làm tan mọi lôi kiếp','sự chân thành giản dị giữ chặt tim anh'];
+		var suffixes = ['— chấm 100/100 điểm.','— không cần đan dược vẫn phi thăng.','— lưu vào sổ tay VIP.','— bật chế độ thương tối đa.'];
+		var out = [];
+		for (var i = 1; i <= 100; i++) {
+			out.push(
+				'#' + i + ' ' +
+				prefixes[i % prefixes.length] + ' ' +
+				cores[(i * 3) % cores.length] + ' ' +
+				suffixes[(i * 5) % suffixes.length]
+			);
+		}
+		return out;
+	})();
+
+	var autoGenQueue = [];
+	var lastPickedAutoGen = '';
+
+	function nextUniqueAutoGen100(){
+		if (!autoGenQueue || autoGenQueue.length === 0) {
+			autoGenQueue = shuffleIndices(autoGen100Bank.length);
+			if (lastPickedAutoGen && autoGenQueue.length > 1 && autoGen100Bank[autoGenQueue[autoGenQueue.length - 1]] === lastPickedAutoGen) {
+				var t = autoGenQueue[autoGenQueue.length - 1];
+				autoGenQueue[autoGenQueue.length - 1] = autoGenQueue[autoGenQueue.length - 2];
+				autoGenQueue[autoGenQueue.length - 2] = t;
+			}
+		}
+		var idx = autoGenQueue.pop();
+		var lineText = autoGen100Bank[idx];
+		lastPickedAutoGen = lineText;
+		return lineText;
+	}
+
+	function generateRandomAutoGen100(){
+		var picked = nextUniqueAutoGen100();
+		var html = '<b>[ 100 CÂU TỰ SINH MỚI ]</b><br><br>' + escapePlainText(picked);
+		startCustomTypewriter(html, picked);
+	}
+
+	// 100 câu lời yêu hài hước tự sinh (đủ 100 câu)
 	var love100Bank = [
 		'Thương em nhiều tới mức thấy em dỗi cũng thấy dễ thương như boss mèo đòi pate.',
 		'Bấm trúng nút này rồi là hết đường thoát khỏi vòng tay anh, kể cả có xài khinh công!',
@@ -2056,7 +2193,7 @@ flash_title()
 		if (outEl) outEl.textContent = codeStr;
 		if (prevEl) prevEl.innerHTML = renderHexColorPreviewHtml(codeStr);
 
-		var gifStatus = gifHighlightEnabled ? ' • Chữ có sẵn h2 đồng nhất aura • Hạt zoom to hơn' : ' • Đang tắt hiệu ứng GIF';
+		var gifStatus = gifHighlightEnabled ? ' • Chữ có sẵn h2 đồng nhất aura • Fix lag' : ' • Đang tắt hiệu ứng GIF';
 		if (hintEl) hintEl.textContent = nameStyleLabels[nameStyleIndex] + gifStatus;
 
 		var html = '<b>[ TẠO TÊN • ' + escapePlainText(nameStyleLabels[nameStyleIndex]) + ' ]</b><br><br>' + escapePlainText(codeStr);
@@ -2102,15 +2239,23 @@ flash_title()
 <div id="aura-bg"></div>
 <div id="aura-grid-3d"></div>
 
+<!-- Khung Avatar + Hạng VIP/SVIP/URSVIP/ULTRAVIP + 4 Danh hiệu xếp lên nhau = 5 tầng + Khung .webp + BG tên -->
 <div id="profileVipCard" class="profile-vip-card tier-ultravip">
 	<div class="profile-card-header">
 		<span>✦ HỒ SƠ VIP • KHUNG .WEBP, BG &amp; DANH HIỆU</span>
-		<button type="button" class="menu-fold-btn" id="profileFoldBtn" onclick="toggleProfileCardCollapse()">Thu gọn</button>
+		<div class="profile-header-actions">
+			<button type="button" class="menu-fold-btn guest-mode-btn" id="guestToggleBtn" onclick="toggleGuestAccountMode()">User Khách</button>
+			<button type="button" class="menu-fold-btn" id="profileFoldBtn" onclick="toggleProfileCardCollapse()">Thu gọn</button>
+		</div>
 	</div>
 
 	<div id="profileCardBody" class="profile-card-body">
 		<div class="profile-top-row">
 			<div id="avatarStageBox" class="avatar-stage frame-royal">
+				<div id="avatarTitleRotator" class="avatar-title-rotator" onclick="cycleAvatarTitleSlot(true)" title="Bấm để chuyển nhanh 4 danh hiệu">
+					<img id="avatarTitleRotatorImg" alt="" />
+					<span id="avatarTitleRotatorText">that-tinh-bac-dau</span>
+				</div>
 				<span id="vipCrownTag" class="vip-crown-tag">♛ ULTRAVIP</span>
 				<div class="avatar-ring">
 					<img id="avatarPreviewImg" src="" alt="Avatar" />
@@ -2122,6 +2267,7 @@ flash_title()
 					<div class="profile-name-line">
 						<span id="profileDisplayName" class="profile-display-name">Ngọc Ly</span>
 						<span id="profileTierPill" class="profile-tier-pill">ULTRAVIP</span>
+						<span id="guestRolePill" class="guest-mode-pill">CHỦ VIP</span>
 					</div>
 					<div class="danh-hieu-display-row">
 						<img id="danhHieuWebpImg" class="danh-hieu-webp-img" alt="" />
@@ -2129,6 +2275,7 @@ flash_title()
 					</div>
 				</div>
 
+				<!-- 4 danh hiệu xếp lên nhau = 5 tầng (đồng bộ kiểu VIP/SVIP/URSVIP/ULTRAVIP) -->
 				<div class="titles-stack-5">
 					<button type="button" id="titleStackRow_0" class="title-stack-row active" onclick="clickTitleSlotBtn(0)">
 						<span class="title-stack-left"><img id="titleStackImg_0" alt="" /><span id="titleStackLbl_0" class="title-stack-name">that-tinh-bac-dau</span></span>
@@ -2190,6 +2337,7 @@ flash_title()
 						<label class="ctrl-label" for="profileDanhHieuWebpSelect">Danh hiệu đang gắn (chữ/ảnh)</label>
 						<select id="profileDanhHieuWebpSelect" class="ctrl-select" onchange="setDanhHieuWebpAsset(this.value)"></select>
 						<input type="text" id="profileDanhHieuDirInput" class="ctrl-input" placeholder="Thư mục danh hiệu (để trống = gốc repo)..." onchange="applyProfileInputs()" />
+						<button type="button" class="ctrl-mini-btn" id="rotateTitlePauseBtn" onclick="toggleAvatarTitleRotatePause()">Tạm dừng xoay</button>
 						<button type="button" class="ctrl-mini-btn" onclick="setDanhHieuWebpAsset('')">Tắt DH .webp</button>
 					</div>
 				</div>
@@ -2227,7 +2375,7 @@ flash_title()
 						<button type="button" class="ctrl-mini-btn" onclick="addCurrentToTitleBoard()">Lưu vào bảng</button>
 					</div>
 					<div class="ctrl-box">
-						<label class="ctrl-label" for="profileAvatarFile">Đổi ảnh &amp; Hạng</label>
+						<label class="ctrl-label" for="profileAvatarFile">Đổi ảnh, Hạng &amp; Tài khoản</label>
 						<input type="file" id="profileAvatarFile" accept="image/*" class="ctrl-input" onchange="handleAvatarFileUpload(this)" />
 						<input type="text" id="profileAvatarUrlInput" class="ctrl-input" placeholder="Hoặc dán link ảnh..." onchange="applyProfileInputs()" />
 						<select id="profileTierSelect" class="ctrl-select" onchange="setVipTier(this.value)">
@@ -2237,6 +2385,8 @@ flash_title()
 							<option value="ULTRAVIP" selected>Hạng ULTRAVIP</option>
 						</select>
 						<button type="button" class="ctrl-mini-btn" onclick="cyclePresetAvatar()">Ảnh mẫu</button>
+						<button type="button" class="ctrl-mini-btn" onclick="switchAccountRole('owner')">Chủ VIP</button>
+						<button type="button" class="ctrl-mini-btn" onclick="switchAccountRole('guest')">User Khách</button>
 					</div>
 				</div>
 				<div class="title-board-box">
@@ -2253,7 +2403,7 @@ flash_title()
 
 <div class="mobile-question-box">
 	<h1>Em Có Yêu Anh Không ?</h1>
-	<h2 class="aura-unified-heading">Chữ có sẵn đồng nhất màu aura • Hạt lấp lánh zoom to hơn</h2>
+	<h2 class="aura-unified-heading">4 danh hiệu chuyển trên avatar • User Khách • Fix lag • 100 câu tự sinh mới</h2>
 	<div class="mobile-btn-group">
 		<div id="lbYesBtnWrap"><INPUT class="aura-btn" onclick=dongy() type=button value="Yes :X "></div>
 		<div id="lbNo"><INPUT class="aura-btn" ontouchstart=move() onmousemove=move() type=button value="Hix, còn lâu "></div>
@@ -2275,6 +2425,7 @@ flash_title()
 			<button type="button" class="menu-mode-btn active" id="modePresetBtn" onclick="selectTextMode('preset')">Có sẵn</button>
 			<button type="button" class="menu-mode-btn" id="modeCustomBtn" onclick="selectTextMode('custom')">Tự nhập</button>
 			<button type="button" class="menu-mode-btn" id="modeGenBtn" onclick="selectTextMode('gen')">Tự sinh</button>
+			<button type="button" class="menu-mode-btn" id="modeAutoGenBtn" onclick="selectTextMode('autogen')">100 tự sinh</button>
 			<button type="button" class="menu-mode-btn" id="modePoemBtn" onclick="selectTextMode('poem')">Thơ hài</button>
 			<button type="button" class="menu-mode-btn" id="modeLoveBtn" onclick="selectTextMode('love')">Lời yêu</button>
 			<button type="button" class="menu-mode-btn" id="modeNameBtn" onclick="selectTextMode('name')">Tạo tên</button>
@@ -2290,6 +2441,12 @@ flash_title()
 		<div id="genControlsWrap" class="menu-custom-box" style="display:none;">
 			<div class="menu-action-row">
 				<button type="button" class="menu-small-btn" onclick="generateRandomThinh()">Sinh câu mới (100 câu)</button>
+			</div>
+		</div>
+
+		<div id="autoGenControlsWrap" class="menu-custom-box" style="display:none;">
+			<div class="menu-action-row">
+				<button type="button" class="menu-small-btn" onclick="generateRandomAutoGen100()">Sinh câu mới (100 câu tự sinh mới)</button>
 			</div>
 		</div>
 
@@ -2319,7 +2476,7 @@ flash_title()
 			<div class="name-preview-box" id="generatedNamePreviewOut">▁▁⌇ Nội dung ⓋTên của bạn</div>
 		</div>
 
-		<div class="menu-hint-text" id="menuModeHint">Khung avatar VIP/SVIP/URSVIP/ULTRAVIP + Danh sách .webp + BG tên + Danh hiệu .webp đã sẵn sàng.</div>
+		<div class="menu-hint-text" id="menuModeHint">Khung avatar VIP/SVIP/URSVIP/ULTRAVIP + 4 danh hiệu xoay trên avatar + User Khách + Fix lag + 100 câu tự sinh mới.</div>
 	</div>
 </div>
 
@@ -2359,7 +2516,7 @@ cursor = '_';
 rafId = null;
 lastTick = 0;
 accChars = 0;
-typeCharsPerSec = 55;
+typeCharsPerSec = 75;
 userScrolledUp = false;
 typedHistory = [];
 
@@ -2481,6 +2638,7 @@ function copyHistoryItem(idx, btnEl){
 })();
 
 function runTypeFrame(now){
+	if (document.hidden) { rafId = null; return; }
 	var target = document.getElementById('ttecleado');
 	if (!target) return;
 	var totalVisible = countVisibleChars(mensaje);
@@ -2501,6 +2659,13 @@ function runTypeFrame(now){
 	if (line < totalVisible) rafId = window.requestAnimationFrame(runTypeFrame);
 	else rafId = null;
 }
+
+document.addEventListener('visibilitychange', function(){
+	if (!document.hidden && !rafId && line < countVisibleChars(mensaje)) {
+		lastTick = 0;
+		rafId = window.requestAnimationFrame(runTypeFrame);
+	}
+});
 
 function teclear(){
 	loadProfileFromStorage();
@@ -2559,11 +2724,13 @@ function setActiveModeButton(mode){
 	var bPreset = document.getElementById('modePresetBtn');
 	var bCustom = document.getElementById('modeCustomBtn');
 	var bGen = document.getElementById('modeGenBtn');
+	var bAutoGen = document.getElementById('modeAutoGenBtn');
 	var bPoem = document.getElementById('modePoemBtn');
 	var bLove = document.getElementById('modeLoveBtn');
 	var bName = document.getElementById('modeNameBtn');
 	var customBox = document.getElementById('customEditorWrap');
 	var genBox = document.getElementById('genControlsWrap');
+	var autoGenBox = document.getElementById('autoGenControlsWrap');
 	var poemBox = document.getElementById('poemControlsWrap');
 	var loveBox = document.getElementById('loveControlsWrap');
 	var nameBox = document.getElementById('nameControlsWrap');
@@ -2571,12 +2738,14 @@ function setActiveModeButton(mode){
 	if (bPreset) bPreset.className = (mode === 'preset') ? 'menu-mode-btn active' : 'menu-mode-btn';
 	if (bCustom) bCustom.className = (mode === 'custom') ? 'menu-mode-btn active' : 'menu-mode-btn';
 	if (bGen) bGen.className = (mode === 'gen') ? 'menu-mode-btn active' : 'menu-mode-btn';
+	if (bAutoGen) bAutoGen.className = (mode === 'autogen') ? 'menu-mode-btn active' : 'menu-mode-btn';
 	if (bPoem) bPoem.className = (mode === 'poem') ? 'menu-mode-btn active' : 'menu-mode-btn';
 	if (bLove) bLove.className = (mode === 'love') ? 'menu-mode-btn active' : 'menu-mode-btn';
 	if (bName) bName.className = (mode === 'name') ? 'menu-mode-btn active' : 'menu-mode-btn';
 
 	if (customBox) customBox.style.display = (mode === 'custom') ? 'block' : 'none';
 	if (genBox) genBox.style.display = (mode === 'gen') ? 'block' : 'none';
+	if (autoGenBox) autoGenBox.style.display = (mode === 'autogen') ? 'block' : 'none';
 	if (poemBox) poemBox.style.display = (mode === 'poem') ? 'block' : 'none';
 	if (loveBox) loveBox.style.display = (mode === 'love') ? 'block' : 'none';
 	if (nameBox) nameBox.style.display = (mode === 'name') ? 'block' : 'none';
@@ -2595,6 +2764,9 @@ function selectTextMode(mode){
 	} else if (mode === 'gen') {
 		if (hint) hint.textContent = 'Kho 100 câu thả thính chất • chống lặp • copy ngay ở khung chữ.';
 		generateRandomThinh();
+	} else if (mode === 'autogen') {
+		if (hint) hint.textContent = 'Kho 100 câu tự sinh mới • chống lặp • chuyển nhanh trong menu.';
+		generateRandomAutoGen100();
 	} else if (mode === 'poem') {
 		if (hint) hint.textContent = 'Kho 100 bài thơ hài hước yêu thả thính • tự sinh không trùng.';
 		generateRandomFunnyPoem();
@@ -2614,6 +2786,7 @@ function applyCustomText(){
 	startCustomTypewriter(escapePlainText(raw), raw);
 }
 
+// 100 câu thả thính (đủ 100 câu)
 var thinh100Bank = [
 	'Gặp em xong, linh lực của anh dâng trào như vừa nuốt viên đan dược tăng 99% độ mê.',
 	'Trái đất tròn vo, nhưng điểm dừng của anh chỉ có mình em.',
@@ -2717,6 +2890,7 @@ var thinh100Bank = [
 	'Trăm câu thả thính cũng chỉ quy về một điều: Anh thương em rất nhiều!'
 ];
 
+// 100 bài thơ hài (đủ 100 bài)
 var funnyPoem100Bank = [
 	'Trăm năm bia đá cũng mòn,\nGặp em một cái linh hồn bay luôn!',
 	'Trà sữa thì ngọt trân châu,\nCòn anh thì chỉ mong có em.',
@@ -2948,77 +3122,10 @@ function generateRandomFunnyPoem(){
 
 	makeDraggable(menuBtn, menuBtn, function(){ toggleSingleMenu(); });
 	makeDraggable(menuHeader, menuPanel, null);
-})();
-
-/* === PATCH CHỐNG LAG (THÊM MỚI, KHÔNG THAY CODE CŨ) === */
-(function(){
-	var _cachedTotal = 0;
-	var _cachedHtmlRef = '';
-
-	function getCachedTotal(){
-		if (_cachedHtmlRef !== mensaje || !_cachedTotal) {
-			_cachedHtmlRef = mensaje;
-			_cachedTotal = countVisibleChars(mensaje);
-		}
-		return _cachedTotal;
-	}
-
-	function syncRotatorLight(){
-		var slots = Array.isArray(profileState.danhHieuSlots) ? profileState.danhHieuSlots : ['','','',''];
-		var idx = ((Number(profileState.activeSlotIdx) || 0) % 4 + 4) % 4;
-		var nextIdx = (idx + 1) % 4;
-		profileState.activeSlotIdx = nextIdx;
-		var file = slots[nextIdx] || profileState.danhHieuWebpFile || '';
-		if (file) profileState.danhHieuWebpFile = file;
-		var badge = document.getElementById('profileTitleBadge');
-		if (badge) badge.textContent = '✦ ' + (file ? file.replace(/\.webp$/i, '') : profileState.title);
-		var dhImg = document.getElementById('danhHieuWebpImg');
-		if (dhImg && file) {
-			var dir = String(profileState.danhHieuWebpDir || '').replace(/\/+$/, '');
-			dhImg.src = dir ? (dir + '/' + file) : file;
-		}
-	}
-
-	window.runTypeFrame = function(now){
-		var target = document.getElementById('ttecleado');
-		if (!target) return;
-		var totalVisible = getCachedTotal();
-		if (!lastTick) lastTick = now;
-		var dt = Math.min(0.1, (now - lastTick) / 1000);
-		lastTick = now;
-
-		accChars += dt * 130;
-		var stepCount = Math.floor(accChars);
-		if (stepCount > 0) {
-			accChars -= stepCount;
-			line = Math.min(totalVisible, line + stepCount);
-			var partialHtml = sliceHtmlByVisibleChars(mensaje, line);
-			var activeCursor = (line >= totalVisible) ? '' : cursor;
-			target.innerHTML = partialHtml + activeCursor;
-		}
-
-		if (line < totalVisible) rafId = window.requestAnimationFrame(window.runTypeFrame);
-		else rafId = null;
-	};
-
-	window.startCustomTypewriter = function(newHtml, historyLabel){
-		mensaje = apply111And112GifToTypedHtml(newHtml);
-		_cachedHtmlRef = mensaje;
-		_cachedTotal = countVisibleChars(mensaje);
-		line = 0;
-		cursor = '_';
-		lastTick = 0;
-		accChars = 0;
-		userScrolledUp = true;
-		scrollTypewriterAndMenuToTop();
-		pushTypedHistory(historyLabel || stripHtmlToPlain(newHtml));
-		if (rafId) { window.cancelAnimationFrame(rafId); rafId = null; }
-		rafId = window.requestAnimationFrame(window.runTypeFrame);
-	};
 
 	setInterval(function(){
-		if (!document.hidden) syncRotatorLight();
-	}, 1000);
+		if (!document.hidden) cycleAvatarTitleSlot(false);
+	}, 2600);
 })();
 </SCRIPT>
 	</div>
