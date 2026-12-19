@@ -363,12 +363,13 @@ table-layout: fixed;
     overflow-wrap: anywhere;
 }
 
-/* ========== 4 DANH HIỆU XẾP LÊN NHAU = 5 TẦNG (NẰM TRÊN ULTRAVIPS) ========== */
+/* ========== 4 DANH HIỆU XẾP LÊN NHAU = 5 TẦNG (NẰM TRÊN AVATAR ULTRAVIP) ========== */
 .titles-stack-5 {
     display: flex;
     flex-direction: column;
     gap: 7px;
-    margin-top: 10px;
+    margin-top: 0;
+    margin-bottom: 12px;
 }
 
 .title-stack-row {
@@ -2103,7 +2104,7 @@ flash_title()
 <div id="aura-bg"></div>
 <div id="aura-grid-3d"></div>
 
-<!-- Khung Avatar + Hạng VIP/SVIP/URSVIP/ULTRAVIP + 4 Danh hiệu xếp lên nhau = 5 tầng (nằm trên ULTRAVIPS) -->
+<!-- Khung Avatar + 4 Danh hiệu xếp lên trên chỗ avatar ULTRAVIP -->
 <div id="profileVipCard" class="profile-vip-card tier-ultravip">
 	<div class="profile-card-header">
 		<span>✦ HỒ SƠ VIP • KHUNG .WEBP, BG &amp; DANH HIỆU</span>
@@ -2111,6 +2112,30 @@ flash_title()
 	</div>
 
 	<div id="profileCardBody" class="profile-card-body">
+		<!-- 4 danh hiệu xếp lên nhau = 5 tầng nằm ngay trên chỗ avatar ULTRAVIP -->
+		<div class="titles-stack-5">
+			<button type="button" id="titleStackRow_0" class="title-stack-row" onclick="clickTitleSlotBtn(0)">
+				<span class="title-stack-left"><img id="titleStackImg_0" alt="" /><span id="titleStackLbl_0" class="title-stack-name">mi-nguyet-yeu-ho</span></span>
+				<span class="title-stack-tier">VIP</span>
+			</button>
+			<button type="button" id="titleStackRow_1" class="title-stack-row" onclick="clickTitleSlotBtn(1)">
+				<span class="title-stack-left"><img id="titleStackImg_1" alt="" /><span id="titleStackLbl_1" class="title-stack-name">bach-chien-vo-song</span></span>
+				<span class="title-stack-tier">SVIP</span>
+			</button>
+			<button type="button" id="titleStackRow_2" class="title-stack-row" onclick="clickTitleSlotBtn(2)">
+				<span class="title-stack-left"><img id="titleStackImg_2" alt="" /><span id="titleStackLbl_2" class="title-stack-name">thich-thi-nap</span></span>
+				<span class="title-stack-tier">URSVIP</span>
+			</button>
+			<button type="button" id="titleStackRow_3" class="title-stack-row active" onclick="clickTitleSlotBtn(3)">
+				<span class="title-stack-left"><img id="titleStackImg_3" alt="" /><span id="titleStackLbl_3" class="title-stack-name">co-chut-danh-tieng</span></span>
+				<span class="title-stack-tier">ULTRAVIP</span>
+			</button>
+			<div class="title-stack-row active" style="cursor:default;">
+				<span class="title-stack-left"><span class="title-stack-name">✦ Tầng 5 • Tổng hợp danh hiệu VIP</span></span>
+				<span class="title-stack-tier">5/5</span>
+			</div>
+		</div>
+
 		<div class="profile-top-row">
 			<div id="avatarStageBox" class="avatar-stage frame-royal">
 				<span id="vipCrownTag" class="vip-crown-tag">♛ ULTRAVIP</span>
@@ -2134,30 +2159,6 @@ flash_title()
 		</div>
 
 		<div class="profile-controls-section">
-			<!-- 4 danh hiệu xếp lên nhau = 5 tầng (đúng vị trí nằm trên ULTRAVIPS như ảnh) -->
-			<div class="titles-stack-5">
-				<button type="button" id="titleStackRow_0" class="title-stack-row" onclick="clickTitleSlotBtn(0)">
-					<span class="title-stack-left"><img id="titleStackImg_0" alt="" /><span id="titleStackLbl_0" class="title-stack-name">mi-nguyet-yeu-ho</span></span>
-					<span class="title-stack-tier">VIP</span>
-				</button>
-				<button type="button" id="titleStackRow_1" class="title-stack-row" onclick="clickTitleSlotBtn(1)">
-					<span class="title-stack-left"><img id="titleStackImg_1" alt="" /><span id="titleStackLbl_1" class="title-stack-name">bach-chien-vo-song</span></span>
-					<span class="title-stack-tier">SVIP</span>
-				</button>
-				<button type="button" id="titleStackRow_2" class="title-stack-row" onclick="clickTitleSlotBtn(2)">
-					<span class="title-stack-left"><img id="titleStackImg_2" alt="" /><span id="titleStackLbl_2" class="title-stack-name">thich-thi-nap</span></span>
-					<span class="title-stack-tier">URSVIP</span>
-				</button>
-				<button type="button" id="titleStackRow_3" class="title-stack-row active" onclick="clickTitleSlotBtn(3)">
-					<span class="title-stack-left"><img id="titleStackImg_3" alt="" /><span id="titleStackLbl_3" class="title-stack-name">co-chut-danh-tieng</span></span>
-					<span class="title-stack-tier">ULTRAVIP</span>
-				</button>
-				<div class="title-stack-row active" style="cursor:default;">
-					<span class="title-stack-left"><span class="title-stack-name">✦ Tầng 5 • Tổng hợp danh hiệu VIP</span></span>
-					<span class="title-stack-tier">5/5</span>
-				</div>
-			</div>
-
 			<span id="selectedWebpBanner" class="selected-asset-banner">Khung .webp: khung-vip-388.webp</span>
 			<span id="selectedNameBgBanner" class="selected-bg-banner">Background tên: 112.gif</span>
 			<span id="selectedDanhHieuBanner" class="selected-title-banner">Danh hiệu .webp: co-chut-danh-tieng.webp</span>
