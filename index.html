@@ -293,12 +293,16 @@ body.page-hidden .avatar-ring {
 
 .avatar-stage {
     position: relative;
-    width: 116px;
-    height: 116px;
+    width: 136px;
+    min-height: 132px;
+    height: auto;
+    padding-bottom: 24px;
     flex-shrink: 0;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
+    overflow: visible;
 }
 
 /* 4 danh hiệu chuyển động ngay trên avatar */
@@ -376,9 +380,11 @@ body.page-hidden .avatar-ring {
 
 .avatar-webp-overlay {
     position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 116px;
+    height: 116px;
     object-fit: contain;
     pointer-events: none;
     z-index: 4;
@@ -411,16 +417,21 @@ body.page-hidden .avatar-ring {
 }
 
 .vip-crown-tag {
-    position: absolute;
-    bottom: -2px;
-    left: 50%;
-    transform: translateX(-50%);
-    padding: 2px 7px;
+    position: relative;
+    margin-top: 8px;
+    display: inline-block;
+    width: max-content;
+    max-width: min(260px, 84vw);
+    padding: 3px 10px;
     border-radius: 999px;
-    font-size: 10px;
+    font-size: 10.5px;
     font-weight: 900;
-    letter-spacing: 0.5px;
-    white-space: nowrap;
+    letter-spacing: 0.35px;
+    white-space: normal;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    text-align: center;
+    line-height: 1.3;
     color: #ffffff;
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
     background: #ffe66d;
@@ -2673,11 +2684,11 @@ flash_title()
 					<img id="avatarTitleRotatorImg" alt="" />
 					<span id="avatarTitleRotatorText">that-tinh-bac-dau</span>
 				</div>
-				<span id="vipCrownTag" class="vip-crown-tag aura-badge-glow" onclick="openInlineRename('vip')" title="Bấm để đổi tên icon VIP">ULTRAVIP • Chủ VIP</span>
 				<div class="avatar-ring">
 					<img id="avatarPreviewImg" src="" alt="Avatar" />
 				</div>
 				<img id="avatarWebpOverlay" class="avatar-webp-overlay" alt="" />
+				<span id="vipCrownTag" class="vip-crown-tag aura-badge-glow" onclick="openInlineRename('vip')" title="Bấm để đổi tên icon VIP">ULTRAVIP • Chủ VIP</span>
 			</div>
 			<div class="profile-identity">
 				<div id="nameBgStageBox" class="name-bg-stage aura-sweep-shine">
