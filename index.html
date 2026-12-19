@@ -146,7 +146,6 @@ table-layout: fixed;
     padding: 13px 12px 14px;
 }
 
-/* Khi thu gọn: GIỮ khung avatar + identity, chỉ ẩn phần điều khiển/tab/drawer */
 .profile-vip-card.collapsed .profile-controls-section {
     display: none;
 }
@@ -192,7 +191,6 @@ table-layout: fixed;
     display: block;
 }
 
-/* Lớp ảnh khung .webp phủ trùm lên khung avatar - ẩn hẳn nếu chưa có hoặc ảnh lỗi */
 .avatar-webp-overlay {
     position: absolute;
     inset: 0;
@@ -274,7 +272,6 @@ table-layout: fixed;
     min-width: 205px;
 }
 
-/* Khung Background Tên chọn - hiện rõ ràng trên nền tên */
 .name-bg-stage {
     position: relative;
     padding: 8px 11px;
@@ -363,7 +360,7 @@ table-layout: fixed;
     overflow-wrap: anywhere;
 }
 
-/* ========== 4 DANH HIỆU XẾP LÊN NHAU = 5 TẦNG (Y CHANG VIP/SVIP/URSVIP/ULTRAVIP) ========== */
+/* ========== 4 DANH HIỆU XẾP LÊN NHAU = 5 TẦNG ========== */
 .titles-stack-5 {
     display: flex;
     flex-direction: column;
@@ -472,7 +469,6 @@ table-layout: fixed;
     overflow-wrap: anywhere;
 }
 
-/* Chọn nhanh VIP / SVIP / URSVIP / ULTRAVIP */
 .tier-switcher-row {
     display: flex;
     gap: 6px;
@@ -504,7 +500,6 @@ table-layout: fixed;
     box-shadow: 0 0 12px rgba(0, 245, 212, 0.4);
 }
 
-/* Thanh tab xuyên thấu mở chọn danh hiệu / khung nền / bảng tên */
 .profile-tabs-row {
     display: flex;
     gap: 6px;
@@ -551,7 +546,6 @@ table-layout: fixed;
     display: block;
 }
 
-/* Khu điều khiển đổi tên, đổi ảnh, đổi khung .webp, background tên & danh hiệu .webp */
 .avatar-controls-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
@@ -598,7 +592,6 @@ table-layout: fixed;
     cursor: pointer;
 }
 
-/* Bảng tên và danh hiệu */
 .title-board-box {
     margin-top: 12px;
     padding-top: 10px;
@@ -656,7 +649,6 @@ table-layout: fixed;
     flex-shrink: 0;
 }
 
-/* Khung 3D Kỷ Nguyên Aura cho phần chữ tự ghi */
 .typewriter-frame {
     position: relative;
     margin: 10px auto 24px;
@@ -735,7 +727,6 @@ table-layout: fixed;
     -webkit-overflow-scrolling: touch;
 }
 
-/* Lịch sử nằm ngay trong khung ghi chữ */
 .typewriter-history-box {
     margin-top: 14px;
     padding-top: 12px;
@@ -785,7 +776,6 @@ table-layout: fixed;
     cursor: pointer;
 }
 
-/* Màu aura đồng nhất cho tiêu đề h2 và chữ có sẵn */
 .aura-unified-heading,
 .mobile-question-box h2,
 .layermensaje.aura-typing .preset-unified-text,
@@ -806,7 +796,6 @@ table-layout: fixed;
     100% { background-position: 200% center; }
 }
 
-/* Khung chữ tự ghi + nhảy màu aura nháy + tính gọn trong khung */
 .layermensaje.aura-typing {
     position: relative;
     margin: 0;
@@ -903,7 +892,6 @@ table-layout: fixed;
     }
 }
 
-/* Aura 3D button effect */
 .aura-btn {
     padding: 9px 18px !important;
     border: 1px solid rgba(255, 255, 255, 0.72) !important;
@@ -930,7 +918,6 @@ table-layout: fixed;
     100% { background-position: 0% 50%; }
 }
 
-/* 1 nút Menu kéo thả xuyên thấu */
 #single-menu-btn {
     position: fixed;
     right: 16px;
@@ -960,7 +947,6 @@ table-layout: fixed;
     cursor: grabbing;
 }
 
-/* Thẻ Menu xuyên thấu kéo thả */
 #single-menu-panel {
     display: none;
     position: fixed;
@@ -1196,6 +1182,20 @@ table-layout: fixed;
     display: inline-block;
     z-index: 15;
     will-change: left, top;
+}
+
+/* === PATCH CHỐNG LAG (THÊM MỚI, KHÔNG THAY CODE CŨ) === */
+#single-menu-panel,
+.profile-drawer-panel,
+.ctrl-box {
+	backdrop-filter: none !important;
+	-webkit-backdrop-filter: none !important;
+	background: rgba(14, 10, 30, 0.88) !important;
+}
+
+.layermensaje.aura-typing {
+	animation: none !important;
+	will-change: contents;
 }
 </style>
 
@@ -1816,7 +1816,6 @@ flash_title()
 		renderTitleBoard();
 	}
 
-	// 100 câu lời yêu hài hước tự sinh (đủ 100 câu)
 	var love100Bank = [
 		'Thương em nhiều tới mức thấy em dỗi cũng thấy dễ thương như boss mèo đòi pate.',
 		'Bấm trúng nút này rồi là hết đường thoát khỏi vòng tay anh, kể cả có xài khinh công!',
@@ -2103,7 +2102,6 @@ flash_title()
 <div id="aura-bg"></div>
 <div id="aura-grid-3d"></div>
 
-<!-- Khung Avatar + Hạng VIP/SVIP/URSVIP/ULTRAVIP + 4 Danh hiệu xếp lên nhau = 5 tầng + Khung .webp + BG tên -->
 <div id="profileVipCard" class="profile-vip-card tier-ultravip">
 	<div class="profile-card-header">
 		<span>✦ HỒ SƠ VIP • KHUNG .WEBP, BG &amp; DANH HIỆU</span>
@@ -2131,7 +2129,6 @@ flash_title()
 					</div>
 				</div>
 
-				<!-- 4 danh hiệu xếp lên nhau = 5 tầng (đồng bộ kiểu VIP/SVIP/URSVIP/ULTRAVIP) -->
 				<div class="titles-stack-5">
 					<button type="button" id="titleStackRow_0" class="title-stack-row active" onclick="clickTitleSlotBtn(0)">
 						<span class="title-stack-left"><img id="titleStackImg_0" alt="" /><span id="titleStackLbl_0" class="title-stack-name">that-tinh-bac-dau</span></span>
@@ -2617,7 +2614,6 @@ function applyCustomText(){
 	startCustomTypewriter(escapePlainText(raw), raw);
 }
 
-// 100 câu thả thính (đủ 100 câu)
 var thinh100Bank = [
 	'Gặp em xong, linh lực của anh dâng trào như vừa nuốt viên đan dược tăng 99% độ mê.',
 	'Trái đất tròn vo, nhưng điểm dừng của anh chỉ có mình em.',
@@ -2721,7 +2717,6 @@ var thinh100Bank = [
 	'Trăm câu thả thính cũng chỉ quy về một điều: Anh thương em rất nhiều!'
 ];
 
-// 100 bài thơ hài (đủ 100 bài)
 var funnyPoem100Bank = [
 	'Trăm năm bia đá cũng mòn,\nGặp em một cái linh hồn bay luôn!',
 	'Trà sữa thì ngọt trân châu,\nCòn anh thì chỉ mong có em.',
@@ -2953,6 +2948,77 @@ function generateRandomFunnyPoem(){
 
 	makeDraggable(menuBtn, menuBtn, function(){ toggleSingleMenu(); });
 	makeDraggable(menuHeader, menuPanel, null);
+})();
+
+/* === PATCH CHỐNG LAG (THÊM MỚI, KHÔNG THAY CODE CŨ) === */
+(function(){
+	var _cachedTotal = 0;
+	var _cachedHtmlRef = '';
+
+	function getCachedTotal(){
+		if (_cachedHtmlRef !== mensaje || !_cachedTotal) {
+			_cachedHtmlRef = mensaje;
+			_cachedTotal = countVisibleChars(mensaje);
+		}
+		return _cachedTotal;
+	}
+
+	function syncRotatorLight(){
+		var slots = Array.isArray(profileState.danhHieuSlots) ? profileState.danhHieuSlots : ['','','',''];
+		var idx = ((Number(profileState.activeSlotIdx) || 0) % 4 + 4) % 4;
+		var nextIdx = (idx + 1) % 4;
+		profileState.activeSlotIdx = nextIdx;
+		var file = slots[nextIdx] || profileState.danhHieuWebpFile || '';
+		if (file) profileState.danhHieuWebpFile = file;
+		var badge = document.getElementById('profileTitleBadge');
+		if (badge) badge.textContent = '✦ ' + (file ? file.replace(/\.webp$/i, '') : profileState.title);
+		var dhImg = document.getElementById('danhHieuWebpImg');
+		if (dhImg && file) {
+			var dir = String(profileState.danhHieuWebpDir || '').replace(/\/+$/, '');
+			dhImg.src = dir ? (dir + '/' + file) : file;
+		}
+	}
+
+	window.runTypeFrame = function(now){
+		var target = document.getElementById('ttecleado');
+		if (!target) return;
+		var totalVisible = getCachedTotal();
+		if (!lastTick) lastTick = now;
+		var dt = Math.min(0.1, (now - lastTick) / 1000);
+		lastTick = now;
+
+		accChars += dt * 130;
+		var stepCount = Math.floor(accChars);
+		if (stepCount > 0) {
+			accChars -= stepCount;
+			line = Math.min(totalVisible, line + stepCount);
+			var partialHtml = sliceHtmlByVisibleChars(mensaje, line);
+			var activeCursor = (line >= totalVisible) ? '' : cursor;
+			target.innerHTML = partialHtml + activeCursor;
+		}
+
+		if (line < totalVisible) rafId = window.requestAnimationFrame(window.runTypeFrame);
+		else rafId = null;
+	};
+
+	window.startCustomTypewriter = function(newHtml, historyLabel){
+		mensaje = apply111And112GifToTypedHtml(newHtml);
+		_cachedHtmlRef = mensaje;
+		_cachedTotal = countVisibleChars(mensaje);
+		line = 0;
+		cursor = '_';
+		lastTick = 0;
+		accChars = 0;
+		userScrolledUp = true;
+		scrollTypewriterAndMenuToTop();
+		pushTypedHistory(historyLabel || stripHtmlToPlain(newHtml));
+		if (rafId) { window.cancelAnimationFrame(rafId); rafId = null; }
+		rafId = window.requestAnimationFrame(window.runTypeFrame);
+	};
+
+	setInterval(function(){
+		if (!document.hidden) syncRotatorLight();
+	}, 1000);
 })();
 </SCRIPT>
 	</div>
