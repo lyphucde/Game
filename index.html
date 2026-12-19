@@ -124,7 +124,7 @@ table-layout: fixed;
     will-change: transform;
 }
 
-/* Bảng màu aura nháy riêng cho từng hạng VIP */
+/* Bảng màu aura nháy riêng cho từng hạng VIP (áp dụng cả card lẫn tag/row) */
 .tier-vip, .tier-tag-vip {
     --tier-c1: #00e5ff;
     --tier-c2: #38bdf8;
@@ -165,6 +165,7 @@ table-layout: fixed;
     --tier-glow2: rgba(255, 234, 0, 0.78);
 }
 
+/* Huy hiệu & danh hiệu nháy màu thật theo từng hạng VIP + quét ánh quang */
 .aura-badge-glow {
     position: relative;
     overflow: hidden;
@@ -188,6 +189,7 @@ table-layout: fixed;
     animation: auraSweepPass 2.2s ease-in-out infinite;
 }
 
+/* Chữ tên & danh hiệu nháy màu riêng theo từng hạng VIP + ánh quang */
 .aura-text-shine {
     background: linear-gradient(95deg, #ffffff, var(--tier-c2), var(--tier-c3), var(--tier-c1), #ffffff) !important;
     background-size: 280% auto !important;
@@ -229,6 +231,7 @@ body.page-hidden .avatar-ring {
     100% { transform: skewX(-18deg) translate3d(380%, 0, 0); }
 }
 
+/* ========== KHUNG AVATAR + VIP/SVIP/URSVIP/ULTRAVIP + WEBP + BG TÊN + DANH HIỆU WEBP (FIX LAG) ========== */
 .profile-vip-card {
     position: relative;
     z-index: 2;
@@ -298,6 +301,7 @@ body.page-hidden .avatar-ring {
     justify-content: center;
 }
 
+/* 4 danh hiệu chuyển động ngay trên avatar */
 .avatar-title-rotator {
     position: absolute;
     top: -15px;
@@ -406,13 +410,12 @@ body.page-hidden .avatar-ring {
     box-shadow: 0 0 24px var(--tier-glow, rgba(255, 215, 0, 0.7));
 }
 
-/* Nút icon VIP / User Khách / Chủ VIP bấm được trực tiếp */
-button.vip-crown-tag {
+.vip-crown-tag {
     position: absolute;
     bottom: -2px;
     left: 50%;
     transform: translateX(-50%);
-    padding: 2px 8px;
+    padding: 2px 7px;
     border-radius: 999px;
     font-size: 10px;
     font-weight: 900;
@@ -421,7 +424,6 @@ button.vip-crown-tag {
     color: #ffffff;
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
     background: #ffe66d;
-    border: 1px solid rgba(255, 255, 255, 0.65);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
     z-index: 5;
     cursor: pointer;
@@ -471,23 +473,24 @@ button.vip-crown-tag {
     font-weight: 900;
     color: #ffffff;
     overflow-wrap: anywhere;
+    cursor: pointer;
 }
 
-button.profile-tier-pill {
-    padding: 2px 10px;
+.profile-tier-pill {
+    padding: 2px 9px;
     border-radius: 999px;
     font-size: 11px;
     font-weight: 900;
     letter-spacing: 0.4px;
     color: #ffffff;
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
-    border: 1px solid rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.4);
     background: rgba(255, 255, 255, 0.14);
     cursor: pointer;
 }
 
-button.guest-mode-pill {
-    padding: 2px 9px;
+.guest-mode-pill {
+    padding: 2px 8px;
     border-radius: 999px;
     font-size: 10.5px;
     font-weight: 900;
@@ -498,30 +501,35 @@ button.guest-mode-pill {
     cursor: pointer;
 }
 
+.icon-rename-bar {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+}
+
+.icon-rename-btn {
+    padding: 4px 9px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.36);
+    background: rgba(12, 9, 28, 0.82);
+    color: #fef08a;
+    font-size: 10.5px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+/* Thanh sửa tên & danh hiệu riêng cho Chủ VIP / User Khách / Từng hạng VIP */
 .quick-edit-strip {
-    display: none;
+    display: flex;
     gap: 6px;
     flex-wrap: wrap;
     margin-top: 8px;
     padding: 8px;
     border-radius: 11px;
-    background: rgba(12, 9, 28, 0.85);
-    border: 1px solid rgba(0, 245, 212, 0.55);
-}
-
-.quick-edit-strip.open {
-    display: flex;
-}
-
-.quick-edit-target-badge {
-    width: 100%;
-    font-size: 11px;
-    font-weight: 800;
-    color: #99f6e4;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px;
+    background: rgba(12, 9, 28, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.22);
 }
 
 .quick-edit-input {
@@ -566,8 +574,10 @@ button.guest-mode-pill {
     background: rgba(7, 5, 18, 0.62);
     border: 1px solid rgba(253, 230, 138, 0.45);
     overflow-wrap: anywhere;
+    cursor: pointer;
 }
 
+/* ========== 4 DANH HIỆU XẾP LÊN NHAU = 5 TẦNG (MỖI TẦNG 1 MÀU AURA VIP RIÊNG) ========== */
 .titles-stack-5 {
     display: flex;
     flex-direction: column;
@@ -1522,9 +1532,9 @@ flash_title()
 			};
 		}
 		return {
-			roleName: 'Ngọc Ly',
+			roleName: 'Chủ VIP',
 			tier: 'ULTRAVIP',
-			tierNames: { VIP: 'VIP Ngọc Ly', SVIP: 'SVIP Ngọc Ly', URSVIP: 'URSVIP Ngọc Ly', ULTRAVIP: 'Ngọc Ly' },
+			tierNames: { VIP: 'VIP', SVIP: 'SVIP', URSVIP: 'URSVIP', ULTRAVIP: 'Chủ VIP' },
 			tierTitles: { VIP: 'Danh Hiệu VIP', SVIP: 'Danh Hiệu SVIP', URSVIP: 'Danh Hiệu URSVIP', ULTRAVIP: 'Đạo Lữ Chí Tôn' },
 			tierFrames: {
 				VIP: 'khung-vip-303.webp',
@@ -1558,11 +1568,9 @@ flash_title()
 	var profileState = ownerProfileState;
 	var avatarTitleRotatePaused = false;
 	var auraSweepEnabled = true;
-	var quickEditOpen = true;
-	var quickEditFocusMode = 'tier'; // 'tier' | 'role' | 'guest' | 'owner'
 
 	var titleBoardEntries = [
-		{ id: 't1', name: 'Ngọc Ly', title: 'Đạo Lữ Chí Tôn', tier: 'ULTRAVIP', webpFile: 'khung-vip-388.webp', nameBgFile: '112.gif', danhHieuWebpFile: 'that-tinh-bac-dau.webp' },
+		{ id: 't1', name: 'Chủ VIP', title: 'Đạo Lữ Chí Tôn', tier: 'ULTRAVIP', webpFile: 'khung-vip-388.webp', nameBgFile: '112.gif', danhHieuWebpFile: 'that-tinh-bac-dau.webp' },
 		{ id: 't2', name: 'Hoàng Hải', title: 'Kiếm Khách Cùi Bắp', tier: 'URSVIP', webpFile: 'khung-top-1-truyen-thua-2026-v2.webp', nameBgFile: 'chan-than.gif', danhHieuWebpFile: 'bach-chien-vo-song.webp' },
 		{ id: 't3', name: 'Mèo Lười', title: 'Boss Đòi Pate', tier: 'SVIP', webpFile: 'khung-svip-397.webp', nameBgFile: 'thien-than.gif', danhHieuWebpFile: 'giau-nut-vach.webp' },
 		{ id: 't4', name: 'User Khách', title: 'Lữ Khách Giang Hồ', tier: 'VIP', webpFile: 'khung-vip-303.webp', nameBgFile: 'dai_thua.gif', danhHieuWebpFile: 'co-chut-danh-tieng.webp' }
@@ -1628,9 +1636,9 @@ flash_title()
 
 	function loadProfileFromStorage(){
 		try {
-			var rawOwner = localStorage.getItem('aura_owner_profile_v9') || localStorage.getItem('aura_owner_profile_v8') || localStorage.getItem('aura_owner_profile_v7');
-			var rawGuest = localStorage.getItem('aura_guest_profile_v9') || localStorage.getItem('aura_guest_profile_v8') || localStorage.getItem('aura_guest_profile_v7');
-			var rawRole = localStorage.getItem('aura_account_role_v9') || localStorage.getItem('aura_account_role_v8') || localStorage.getItem('aura_account_role_v7');
+			var rawOwner = localStorage.getItem('aura_owner_profile_v9') || localStorage.getItem('aura_owner_profile_v8');
+			var rawGuest = localStorage.getItem('aura_guest_profile_v9') || localStorage.getItem('aura_guest_profile_v8');
+			var rawRole = localStorage.getItem('aura_account_role_v9') || localStorage.getItem('aura_account_role_v8');
 
 			if (rawOwner) mergeProfileObj(ownerProfileState, JSON.parse(rawOwner));
 			if (rawGuest) mergeProfileObj(guestProfileState, JSON.parse(rawGuest));
@@ -1638,7 +1646,7 @@ flash_title()
 			currentAccountRole = (rawRole === 'guest') ? 'guest' : 'owner';
 			profileState = (currentAccountRole === 'guest') ? guestProfileState : ownerProfileState;
 
-			var rawB = localStorage.getItem('aura_title_board_v9') || localStorage.getItem('aura_title_board_v8') || localStorage.getItem('aura_title_board_v7');
+			var rawB = localStorage.getItem('aura_title_board_v9') || localStorage.getItem('aura_title_board_v8');
 			if (rawB) {
 				var parsedB = JSON.parse(rawB);
 				if (Array.isArray(parsedB) && parsedB.length > 0) {
@@ -1648,49 +1656,111 @@ flash_title()
 		} catch (e) {}
 	}
 
-	function switchAccountRole(role, openEdit){
+	function switchAccountRole(role){
 		saveProfileToStorage();
 		currentAccountRole = (role === 'guest') ? 'guest' : 'owner';
 		profileState = (currentAccountRole === 'guest') ? guestProfileState : ownerProfileState;
-		if (openEdit) {
-			quickEditOpen = true;
-			quickEditFocusMode = (currentAccountRole === 'guest') ? 'guest' : 'owner';
-		}
 		renderProfileUI();
 		saveProfileToStorage();
-		if (openEdit) {
-			var inp = (currentAccountRole === 'guest')
-				? document.getElementById('quickRoleNameInput')
-				: document.getElementById('quickRoleNameInput');
-			if (inp) { inp.focus(); inp.select(); }
-		}
 	}
 
 	function toggleGuestAccountMode(){
-		switchAccountRole(currentAccountRole === 'guest' ? 'owner' : 'guest', true);
+		switchAccountRole(currentAccountRole === 'guest' ? 'owner' : 'guest');
 	}
 
-	// Bấm thẳng nút/icon VIP (vương miện hoặc pill VIP) -> mở & focus ô sửa tên VIP hiện tại
-	function openQuickEditForVipIcon(){
-		quickEditOpen = true;
-		quickEditFocusMode = 'tier';
-		renderProfileUI();
-		var inp = document.getElementById('quickTierNameInput');
-		if (inp) { inp.focus(); inp.select(); }
+	/* Đổi tên trực tiếp khi bấm icon/nút VIP, User Khách, Chủ VIP */
+	function renameIconTarget(targetKind, tierOverride){
+		var targetTier = tierOverride || profileState.tier || 'VIP';
+		if (!TIER_META[targetTier]) targetTier = 'VIP';
+
+		if (targetKind === 'vip') {
+			if (!ownerProfileState.tierNames) ownerProfileState.tierNames = {};
+			if (!guestProfileState.tierNames) guestProfileState.tierNames = {};
+			var curVipName = (currentAccountRole === 'guest')
+				? (guestProfileState.tierNames[targetTier] || guestProfileState.roleName || targetTier)
+				: (ownerProfileState.tierNames[targetTier] || ownerProfileState.roleName || targetTier);
+			var nextVipName = window.prompt('Nhập tên mới cho icon ' + targetTier + ':', curVipName);
+			if (nextVipName === null) return;
+			nextVipName = nextVipName.trim();
+			if (!nextVipName) return;
+
+			if (currentAccountRole === 'guest') {
+				guestProfileState.tierNames[targetTier] = nextVipName;
+				guestProfileState.tier = targetTier;
+				profileState = guestProfileState;
+			} else {
+				ownerProfileState.tierNames[targetTier] = nextVipName;
+				ownerProfileState.tier = targetTier;
+				profileState = ownerProfileState;
+			}
+			syncNameInputsToGenerator(nextVipName);
+			renderProfileUI();
+			saveProfileToStorage();
+			return;
+		}
+
+		if (targetKind === 'guest') {
+			var curGuestName = guestProfileState.roleName || 'User Khách';
+			var nextGuestName = window.prompt('Nhập tên mới cho icon User Khách:', curGuestName);
+			if (nextGuestName === null) return;
+			nextGuestName = nextGuestName.trim();
+			if (!nextGuestName) return;
+
+			guestProfileState.roleName = nextGuestName;
+			if (!guestProfileState.tierNames) guestProfileState.tierNames = {};
+			guestProfileState.tierNames[guestProfileState.tier || 'VIP'] = nextGuestName;
+			currentAccountRole = 'guest';
+			profileState = guestProfileState;
+			syncNameInputsToGenerator(nextGuestName);
+			renderProfileUI();
+			saveProfileToStorage();
+			return;
+		}
+
+		if (targetKind === 'owner') {
+			var curOwnerName = ownerProfileState.roleName || 'Chủ VIP';
+			var nextOwnerName = window.prompt('Nhập tên mới cho icon Chủ VIP:', curOwnerName);
+			if (nextOwnerName === null) return;
+			nextOwnerName = nextOwnerName.trim();
+			if (!nextOwnerName) return;
+
+			ownerProfileState.roleName = nextOwnerName;
+			if (!ownerProfileState.tierNames) ownerProfileState.tierNames = {};
+			ownerProfileState.tierNames[ownerProfileState.tier || 'ULTRAVIP'] = nextOwnerName;
+			currentAccountRole = 'owner';
+			profileState = ownerProfileState;
+			syncNameInputsToGenerator(nextOwnerName);
+			renderProfileUI();
+			saveProfileToStorage();
+			return;
+		}
+
+		if (targetKind === 'title') {
+			var curTitle = getActiveDisplayTitle(profileState);
+			var nextTitle = window.prompt('Nhập danh hiệu mới cho ' + targetTier + ':', curTitle);
+			if (nextTitle === null) return;
+			nextTitle = nextTitle.trim();
+			if (!nextTitle) return;
+			if (!profileState.tierTitles) profileState.tierTitles = {};
+			profileState.tierTitles[targetTier] = nextTitle;
+			var genTitleInp = document.getElementById('genContentInput');
+			if (genTitleInp) genTitleInp.value = nextTitle;
+			renderProfileUI();
+			saveProfileToStorage();
+		}
 	}
 
-	// Bấm thẳng nút/icon Chủ VIP / User Khách -> chuyển vai nếu cần + mở & focus ô sửa tên vai
-	function openQuickEditForRoleIcon(){
-		quickEditOpen = true;
-		quickEditFocusMode = 'role';
-		renderProfileUI();
-		var inp = document.getElementById('quickRoleNameInput');
-		if (inp) { inp.focus(); inp.select(); }
-	}
-
-	function toggleQuickEditStrip(){
-		quickEditOpen = !quickEditOpen;
-		renderProfileUI();
+	function syncNameInputsToGenerator(nameVal){
+		var genNameInp = document.getElementById('genNameInput');
+		if (genNameInp) genNameInp.value = nameVal;
+		var outEl = document.getElementById('generatedNameCodeOut');
+		var prevEl = document.getElementById('generatedNamePreviewOut');
+		var genContentInp = document.getElementById('genContentInput');
+		if (outEl && prevEl && typeof buildFormattedNameCode === 'function') {
+			var codeStr = buildFormattedNameCode(nameVal, genContentInp ? genContentInp.value : '', nameStyleIndex);
+			outEl.textContent = codeStr;
+			prevEl.innerHTML = renderHexColorPreviewHtml(codeStr);
+		}
 	}
 
 	function saveQuickRoleName(){
@@ -1717,18 +1787,9 @@ flash_title()
 		if (newTitle) {
 			profileState.tierTitles[tKey] = newTitle;
 		}
-
-		// Đồng bộ tên mới vào ô Tạo tên nếu người dùng chưa tự gõ khác
-		var genNameInp = document.getElementById('genNameInput');
-		if (genNameInp && !genNameInp.dataset.userEdited) {
-			genNameInp.value = getActiveDisplayName(profileState);
-		}
-
+		syncNameInputsToGenerator(getActiveDisplayName(profileState));
 		renderProfileUI();
 		saveProfileToStorage();
-		if (document.getElementById('generatedNameCodeOut')) {
-			generateStyledName(false);
-		}
 	}
 
 	function toggleAuraSweepShine(){
@@ -2074,8 +2135,6 @@ flash_title()
 		var tierPillEl = document.getElementById('profileTierPill');
 		var titleBadgeEl = document.getElementById('profileTitleBadge');
 
-		var quickStripEl = document.getElementById('quickEditStrip');
-		var quickTargetLbl = document.getElementById('quickEditTargetLabel');
 		var quickTierNameInp = document.getElementById('quickTierNameInput');
 		var quickNameInp = document.getElementById('quickRoleNameInput');
 		var quickTitleInp = document.getElementById('quickRoleTitleInput');
@@ -2097,6 +2156,8 @@ flash_title()
 		var tierLower = profileState.tier.toLowerCase();
 		var displayName = getActiveDisplayName(profileState);
 		var displayTitle = getActiveDisplayTitle(profileState);
+		var ownerLabel = ownerProfileState.roleName || 'Chủ VIP';
+		var guestLabel = guestProfileState.roleName || 'User Khách';
 
 		if (cardEl) {
 			cardEl.className = 'profile-vip-card tier-' + tierLower +
@@ -2105,22 +2166,22 @@ flash_title()
 		}
 		if (foldBtn) foldBtn.textContent = profileState.collapsed ? 'Mở rộng' : 'Thu gọn';
 		if (guestBtn) {
-			guestBtn.textContent = isGuest ? 'Về Chủ VIP' : 'User Khách';
+			guestBtn.textContent = isGuest ? ('Đổi: ' + guestLabel) : ('Đổi: ' + ownerLabel);
 			guestBtn.className = 'menu-fold-btn guest-mode-btn' + (isGuest ? ' is-guest' : '');
 		}
 		if (guestPill) {
-			guestPill.textContent = isGuest ? '✎ USER KHÁCH' : '✎ CHỦ VIP';
+			guestPill.textContent = isGuest ? guestLabel : ownerLabel;
 			guestPill.className = 'guest-mode-pill' + (auraSweepEnabled ? ' aura-badge-glow' : '');
 		}
 		if (crownEl) {
-			crownEl.textContent = tMeta.crown + ' ✎';
+			crownEl.textContent = tMeta.crown + ' • ' + displayName;
 			crownEl.className = 'vip-crown-tag tier-tag-' + tierLower + (auraSweepEnabled ? ' aura-badge-glow' : '');
 		}
 		if (rotEl) {
 			rotEl.className = 'avatar-title-rotator tier-tag-' + tierLower + (auraSweepEnabled ? ' aura-badge-glow' : '');
 		}
 		if (tierPillEl) {
-			tierPillEl.textContent = tMeta.label + ' ✎';
+			tierPillEl.textContent = tMeta.label;
 			tierPillEl.className = 'profile-tier-pill tier-tag-' + tierLower + (auraSweepEnabled ? ' aura-badge-glow' : '');
 		}
 		if (nameDispEl) {
@@ -2132,13 +2193,12 @@ flash_title()
 			titleBadgeEl.className = 'profile-title-badge tier-' + tierLower + (auraSweepEnabled ? ' aura-text-shine' : '');
 		}
 
-		if (quickStripEl) quickStripEl.className = 'quick-edit-strip' + (quickEditOpen ? ' open' : '');
-		if (quickTargetLbl) {
-			var modeText = (quickEditFocusMode === 'role')
-				? ('Đang sửa tên vai: ' + (isGuest ? 'User Khách' : 'Chủ VIP'))
-				: ('Đang sửa tên hạng ' + profileState.tier + ' (' + (isGuest ? 'User Khách' : 'Chủ VIP') + ')');
-			quickTargetLbl.firstChild && (quickTargetLbl.firstChild.nodeValue = modeText + ' ');
-		}
+		var rVipBtn = document.getElementById('renameVipIconBtn');
+		var rGuestBtn = document.getElementById('renameGuestIconBtn');
+		var rOwnerBtn = document.getElementById('renameOwnerIconBtn');
+		if (rVipBtn) rVipBtn.textContent = '✎ Tên ' + tMeta.label;
+		if (rGuestBtn) rGuestBtn.textContent = '✎ Khách: ' + guestLabel;
+		if (rOwnerBtn) rOwnerBtn.textContent = '✎ Chủ VIP: ' + ownerLabel;
 
 		if (stageEl) stageEl.className = 'avatar-stage tier-' + tierLower + ' ' + (profileState.frame || 'frame-default');
 		if (imgEl && imgEl.src !== (profileState.avatar || DEFAULT_AVATAR_SVG)) imgEl.src = profileState.avatar || DEFAULT_AVATAR_SVG;
@@ -2231,8 +2291,8 @@ flash_title()
 		if (bgDirInp && document.activeElement !== bgDirInp) bgDirInp.value = profileState.nameBgDir || '';
 		if (dhSel) dhSel.value = profileState.danhHieuWebpFile || '';
 		if (dhDirInp && document.activeElement !== dhDirInp) dhDirInp.value = profileState.danhHieuWebpDir || '';
-		if (genNameInp && !genNameInp.dataset.userEdited) genNameInp.value = displayName;
-		if (genTitleInp && !genTitleInp.dataset.userEdited) genTitleInp.value = displayTitle;
+		if (genNameInp && !genNameInp.value) genNameInp.placeholder = 'Nhập tên (vd: ' + displayName + ')...';
+		if (genTitleInp && !genTitleInp.value) genTitleInp.placeholder = 'Danh hiệu (vd: ' + displayTitle + ')...';
 
 		var tiers = ['VIP', 'SVIP', 'URSVIP', 'ULTRAVIP'];
 		for (var i = 0; i < tiers.length; i++) {
@@ -2586,7 +2646,7 @@ flash_title()
 		<span>✦ HỒ SƠ VIP • KHUNG .WEBP, BG &amp; DANH HIỆU</span>
 		<div class="profile-header-actions">
 			<button type="button" class="menu-fold-btn" id="sweepToggleBtn" onclick="toggleAuraSweepShine()">Quang: BẬT</button>
-			<button type="button" class="menu-fold-btn guest-mode-btn" id="guestToggleBtn" onclick="toggleGuestAccountMode()">User Khách</button>
+			<button type="button" class="menu-fold-btn guest-mode-btn" id="guestToggleBtn" onclick="toggleGuestAccountMode()">Đổi: Chủ VIP</button>
 			<button type="button" class="menu-fold-btn" id="profileFoldBtn" onclick="toggleProfileCardCollapse()">Thu gọn</button>
 		</div>
 	</div>
@@ -2598,7 +2658,7 @@ flash_title()
 					<img id="avatarTitleRotatorImg" alt="" />
 					<span id="avatarTitleRotatorText">that-tinh-bac-dau</span>
 				</div>
-				<button type="button" id="vipCrownTag" class="vip-crown-tag aura-badge-glow" onclick="openQuickEditForVipIcon()" title="Bấm để đổi tên VIP">♛ ULTRAVIP ✎</button>
+				<span id="vipCrownTag" class="vip-crown-tag aura-badge-glow" onclick="renameIconTarget('vip')" title="Bấm để đổi tên icon VIP">♛ ULTRAVIP • Chủ VIP</span>
 				<div class="avatar-ring">
 					<img id="avatarPreviewImg" src="" alt="Avatar" />
 				</div>
@@ -2607,25 +2667,26 @@ flash_title()
 			<div class="profile-identity">
 				<div id="nameBgStageBox" class="name-bg-stage aura-sweep-shine">
 					<div class="profile-name-line">
-						<span id="profileDisplayName" class="profile-display-name aura-text-shine">Ngọc Ly</span>
-						<button type="button" id="profileTierPill" class="profile-tier-pill aura-badge-glow" onclick="openQuickEditForVipIcon()" title="Bấm để đổi tên VIP">ULTRAVIP ✎</button>
-						<button type="button" id="guestRolePill" class="guest-mode-pill aura-badge-glow" onclick="openQuickEditForRoleIcon()" title="Bấm để đổi tên Chủ VIP / User Khách">✎ CHỦ VIP</button>
+						<span id="profileDisplayName" class="profile-display-name aura-text-shine" onclick="renameIconTarget('vip')" title="Bấm để đổi tên VIP">Chủ VIP</span>
+						<span id="profileTierPill" class="profile-tier-pill aura-badge-glow" onclick="renameIconTarget('vip')" title="Bấm để đổi tên icon VIP">ULTRAVIP</span>
+						<span id="guestRolePill" class="guest-mode-pill aura-badge-glow" onclick="renameIconTarget(currentAccountRole === 'guest' ? 'guest' : 'owner')" title="Bấm để đổi tên Chủ VIP / User Khách">Chủ VIP</span>
 					</div>
 					<div class="danh-hieu-display-row">
 						<img id="danhHieuWebpImg" class="danh-hieu-webp-img" alt="" />
-						<span id="profileTitleBadge" class="profile-title-badge aura-text-shine">✦ Đạo Lữ Chí Tôn</span>
+						<span id="profileTitleBadge" class="profile-title-badge aura-text-shine" onclick="renameIconTarget('title')" title="Bấm để đổi danh hiệu">✦ Đạo Lữ Chí Tôn</span>
+					</div>
+					<div class="icon-rename-bar">
+						<button type="button" id="renameVipIconBtn" class="icon-rename-btn" onclick="renameIconTarget('vip')">✎ Tên ULTRAVIP</button>
+						<button type="button" id="renameGuestIconBtn" class="icon-rename-btn" onclick="renameIconTarget('guest')">✎ Khách: User Khách</button>
+						<button type="button" id="renameOwnerIconBtn" class="icon-rename-btn" onclick="renameIconTarget('owner')">✎ Chủ VIP: Chủ VIP</button>
 					</div>
 				</div>
 
 				<!-- Sửa tên riêng cho Hạng VIP + Chủ VIP/Khách + Đổi danh hiệu -->
-				<div id="quickEditStrip" class="quick-edit-strip open">
-					<div id="quickEditTargetLabel" class="quick-edit-target-badge">
-						<span>Đang sửa tên hạng ULTRAVIP (Chủ VIP)</span>
-						<button type="button" class="ctrl-mini-btn" style="margin:0;" onclick="toggleQuickEditStrip()">Ẩn</button>
-					</div>
-					<input type="text" id="quickTierNameInput" class="quick-edit-input" placeholder="Tên VIP..." onkeydown="if(event.key==='Enter'){saveQuickRoleName();}" />
-					<input type="text" id="quickRoleNameInput" class="quick-edit-input" placeholder="Tên Chủ VIP / Khách..." onkeydown="if(event.key==='Enter'){saveQuickRoleName();}" />
-					<input type="text" id="quickRoleTitleInput" class="quick-edit-input" placeholder="Đổi danh hiệu..." onkeydown="if(event.key==='Enter'){saveQuickRoleName();}" />
+				<div class="quick-edit-strip">
+					<input type="text" id="quickTierNameInput" class="quick-edit-input" placeholder="Tên VIP..." />
+					<input type="text" id="quickRoleNameInput" class="quick-edit-input" placeholder="Tên Chủ VIP / Khách..." />
+					<input type="text" id="quickRoleTitleInput" class="quick-edit-input" placeholder="Đổi danh hiệu..." />
 					<button type="button" class="ctrl-mini-btn" onclick="saveQuickRoleName()">Lưu</button>
 				</div>
 
@@ -2739,8 +2800,8 @@ flash_title()
 							<option value="ULTRAVIP" selected>Hạng ULTRAVIP</option>
 						</select>
 						<button type="button" class="ctrl-mini-btn" onclick="cyclePresetAvatar()">Ảnh mẫu</button>
-						<button type="button" class="ctrl-mini-btn" onclick="switchAccountRole('owner', true)">Sửa nhanh Chủ VIP</button>
-						<button type="button" class="ctrl-mini-btn" onclick="switchAccountRole('guest', true)">Sửa nhanh User Khách</button>
+						<button type="button" class="ctrl-mini-btn" onclick="switchAccountRole('owner')">Sửa nhanh Chủ VIP</button>
+						<button type="button" class="ctrl-mini-btn" onclick="switchAccountRole('guest')">Sửa nhanh User Khách</button>
 					</div>
 				</div>
 				<div class="title-board-box">
@@ -2757,7 +2818,7 @@ flash_title()
 
 <div class="mobile-question-box">
 	<h1>Em Có Yêu Anh Không ?</h1>
-	<h2 class="aura-unified-heading">Mỗi VIP một màu aura riêng • Bấm nút VIP / Chủ VIP / Khách để đổi tên</h2>
+	<h2 class="aura-unified-heading">Mỗi VIP một màu aura riêng • VIP / Chủ VIP / Khách đều sửa tên &amp; danh hiệu</h2>
 	<div class="mobile-btn-group">
 		<div id="lbYesBtnWrap"><INPUT class="aura-btn" onclick=dongy() type=button value="Yes :X "></div>
 		<div id="lbNo"><INPUT class="aura-btn" ontouchstart=move() onmousemove=move() type=button value="Hix, còn lâu "></div>
@@ -2817,8 +2878,8 @@ flash_title()
 		</div>
 
 		<div id="nameControlsWrap" class="menu-custom-box" style="display:none;">
-			<input type="text" id="genNameInput" class="menu-input-field" placeholder="Nhập tên (vd: Ngọc Ly)..." oninput="this.dataset.userEdited='1'" />
-			<input type="text" id="genContentInput" class="menu-input-field" placeholder="Nhập nội dung / danh hiệu..." oninput="this.dataset.userEdited='1'" />
+			<input type="text" id="genNameInput" class="menu-input-field" placeholder="Nhập tên..." />
+			<input type="text" id="genContentInput" class="menu-input-field" placeholder="Nhập nội dung / danh hiệu..." />
 			<div class="menu-action-row">
 				<button type="button" class="menu-small-btn" onclick="generateStyledName(false)">Tạo tên</button>
 				<button type="button" class="menu-small-btn" onclick="generateStyledName(true)">Đổi mẫu (5 mẫu)</button>
@@ -2830,7 +2891,7 @@ flash_title()
 			<div class="name-preview-box" id="generatedNamePreviewOut">▁▁⌇ Nội dung ⓋTên của bạn</div>
 		</div>
 
-		<div class="menu-hint-text" id="menuModeHint">Mỗi VIP một màu aura riêng • Bấm nút VIP / Chủ VIP / Khách để đổi tên.</div>
+		<div class="menu-hint-text" id="menuModeHint">Mỗi VIP một màu aura riêng • Bấm trực tiếp icon VIP / Khách / Chủ VIP để đổi tên.</div>
 	</div>
 </div>
 
