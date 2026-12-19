@@ -124,15 +124,56 @@ table-layout: fixed;
     will-change: transform;
 }
 
-/* Huy hiệu & danh hiệu nháy màu riêng theo từng hạng VIP + quét ánh quang */
+/* Bảng màu aura nháy riêng cho từng hạng VIP (áp dụng cả card lẫn tag/row) */
+.tier-vip, .tier-tag-vip {
+    --tier-c1: #00e5ff;
+    --tier-c2: #38bdf8;
+    --tier-c3: #818cf8;
+    --tier-c4: #22d3ee;
+    --tier-border: #7dd3fc;
+    --tier-glow: rgba(56, 189, 248, 0.85);
+    --tier-glow2: rgba(129, 140, 248, 0.65);
+}
+
+.tier-svip, .tier-tag-svip {
+    --tier-c1: #ff4ecd;
+    --tier-c2: #c084fc;
+    --tier-c3: #38bdf8;
+    --tier-c4: #f472b6;
+    --tier-border: #f5d0fe;
+    --tier-glow: rgba(232, 121, 249, 0.88);
+    --tier-glow2: rgba(56, 189, 248, 0.68);
+}
+
+.tier-ursvip, .tier-tag-ursvip {
+    --tier-c1: #00f5d4;
+    --tier-c2: #10b981;
+    --tier-c3: #facc15;
+    --tier-c4: #06b6d4;
+    --tier-border: #6ee7b7;
+    --tier-glow: rgba(0, 245, 212, 0.92);
+    --tier-glow2: rgba(250, 204, 21, 0.72);
+}
+
+.tier-ultravip, .tier-tag-ultravip {
+    --tier-c1: #ff0055;
+    --tier-c2: #ffea00;
+    --tier-c3: #00f5d4;
+    --tier-c4: #9b5de5;
+    --tier-border: #fef08a;
+    --tier-glow: rgba(255, 0, 85, 0.95);
+    --tier-glow2: rgba(255, 234, 0, 0.78);
+}
+
+/* Huy hiệu & danh hiệu nháy màu thật theo từng hạng VIP + quét ánh quang */
 .aura-badge-glow {
     position: relative;
     overflow: hidden;
-    background: linear-gradient(110deg, var(--tier-c1, #ff2a85), var(--tier-c2, #ffe600), var(--tier-c3, #00f5d4), var(--tier-c4, #9b5de5), var(--tier-c1, #ff2a85)) !important;
-    background-size: 280% 280% !important;
-    animation: badgeColorBlink 2.1s linear infinite !important;
-    border-color: var(--tier-border, #ffffff) !important;
-    box-shadow: 0 0 12px var(--tier-glow, rgba(0, 245, 212, 0.55)), 0 0 18px var(--tier-glow2, rgba(255, 42, 133, 0.42)) !important;
+    background: linear-gradient(110deg, var(--tier-c1), var(--tier-c2), var(--tier-c3), var(--tier-c4), var(--tier-c1)) !important;
+    background-size: 320% 320% !important;
+    animation: vipAuraBlink 1.05s steps(4, end) infinite, badgeColorBlink 2.2s linear infinite !important;
+    border-color: var(--tier-border) !important;
+    box-shadow: 0 0 14px var(--tier-glow), 0 0 22px var(--tier-glow2) !important;
 }
 
 .aura-badge-glow::after {
@@ -143,61 +184,28 @@ table-layout: fixed;
     width: 60%;
     height: 200%;
     pointer-events: none;
-    background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.85) 50%, transparent 80%);
+    background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.9) 50%, transparent 80%);
     transform: skewX(-20deg) translate3d(0, 0, 0);
-    animation: auraSweepPass 2.6s ease-in-out infinite;
+    animation: auraSweepPass 2.2s ease-in-out infinite;
 }
 
 /* Chữ tên & danh hiệu nháy màu riêng theo từng hạng VIP + ánh quang */
 .aura-text-shine {
-    background: linear-gradient(95deg, #ffffff, var(--tier-c2, #ffe66d), var(--tier-c3, #00f5d4), var(--tier-c1, #ff79c6), #ffffff) !important;
-    background-size: 260% auto !important;
+    background: linear-gradient(95deg, #ffffff, var(--tier-c2), var(--tier-c3), var(--tier-c1), #ffffff) !important;
+    background-size: 280% auto !important;
     -webkit-background-clip: text !important;
     background-clip: text !important;
     -webkit-text-fill-color: transparent !important;
-    animation: badgeColorBlink 2.6s linear infinite !important;
-    filter: drop-shadow(0 0 7px var(--tier-glow, rgba(0, 245, 212, 0.5)));
+    animation: vipAuraBlink 1.15s steps(3, end) infinite, badgeColorBlink 2.4s linear infinite !important;
+    filter: drop-shadow(0 0 9px var(--tier-glow));
 }
 
-/* Bảng màu aura nháy riêng cho từng hạng VIP */
-.profile-vip-card.tier-vip {
-    --tier-c1: #00e5ff;
-    --tier-c2: #38bdf8;
-    --tier-c3: #818cf8;
-    --tier-c4: #22d3ee;
-    --tier-border: #7dd3fc;
-    --tier-glow: rgba(56, 189, 248, 0.72);
-    --tier-glow2: rgba(129, 140, 248, 0.52);
-}
-
-.profile-vip-card.tier-svip {
-    --tier-c1: #ff4ecd;
-    --tier-c2: #c084fc;
-    --tier-c3: #38bdf8;
-    --tier-c4: #f472b6;
-    --tier-border: #f5d0fe;
-    --tier-glow: rgba(232, 121, 249, 0.76);
-    --tier-glow2: rgba(56, 189, 248, 0.55);
-}
-
-.profile-vip-card.tier-ursvip {
-    --tier-c1: #00f5d4;
-    --tier-c2: #10b981;
-    --tier-c3: #facc15;
-    --tier-c4: #06b6d4;
-    --tier-border: #6ee7b7;
-    --tier-glow: rgba(0, 245, 212, 0.82);
-    --tier-glow2: rgba(250, 204, 21, 0.58);
-}
-
-.profile-vip-card.tier-ultravip {
-    --tier-c1: #ff0055;
-    --tier-c2: #ffea00;
-    --tier-c3: #00f5d4;
-    --tier-c4: #9b5de5;
-    --tier-border: #fef08a;
-    --tier-glow: rgba(255, 0, 85, 0.84);
-    --tier-glow2: rgba(255, 234, 0, 0.65);
+@keyframes vipAuraBlink {
+    0%   { filter: brightness(1.0) saturate(1.15) drop-shadow(0 0 6px var(--tier-c1)); }
+    25%  { filter: brightness(1.38) saturate(1.55) drop-shadow(0 0 14px var(--tier-c2)); }
+    50%  { filter: brightness(0.95) saturate(1.35) drop-shadow(0 0 10px var(--tier-c3)); }
+    75%  { filter: brightness(1.45) saturate(1.65) drop-shadow(0 0 16px var(--tier-c4)); }
+    100% { filter: brightness(1.0) saturate(1.15) drop-shadow(0 0 6px var(--tier-c1)); }
 }
 
 @keyframes badgeColorBlink {
@@ -212,7 +220,8 @@ body.page-hidden .aura-badge-glow::after,
 body.page-hidden .aura-text-shine,
 body.page-hidden #aura-bg,
 body.page-hidden .aura-btn,
-body.page-hidden .aura-unified-heading {
+body.page-hidden .aura-unified-heading,
+body.page-hidden .avatar-ring {
     animation-play-state: paused !important;
 }
 
@@ -230,10 +239,11 @@ body.page-hidden .aura-unified-heading {
     border-radius: 18px;
     background: linear-gradient(160deg, rgba(20, 14, 44, 0.88), rgba(9, 7, 22, 0.94));
     border: 1px solid var(--tier-border, rgba(255, 255, 255, 0.38));
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.56), 0 0 24px var(--tier-glow, rgba(0, 245, 212, 0.25)), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.56), 0 0 26px var(--tier-glow, rgba(0, 245, 212, 0.25)), inset 0 1px 0 rgba(255, 255, 255, 0.26);
     color: #ffffff;
     overflow: hidden;
     contain: layout style;
+    animation: vipAuraBlink 1.8s steps(4, end) infinite;
 }
 
 .profile-card-header {
@@ -352,6 +362,7 @@ body.page-hidden .aura-unified-heading {
     box-shadow: 0 0 18px var(--tier-glow, rgba(0, 245, 212, 0.55));
     transition: all 0.25s ease;
     z-index: 2;
+    animation: vipAuraBlink 1.3s steps(3, end) infinite;
 }
 
 .avatar-ring img {
@@ -397,25 +408,6 @@ body.page-hidden .aura-unified-heading {
     padding: 4px;
     background: linear-gradient(45deg, var(--tier-c1, #ffd700), var(--tier-c2, #ff2a85), var(--tier-c3, #00bbf9), var(--tier-c4, #ffd700));
     box-shadow: 0 0 24px var(--tier-glow, rgba(255, 215, 0, 0.7));
-}
-
-.profile-vip-card.tier-vip .avatar-ring {
-    background: linear-gradient(135deg, #00e5ff, #38bdf8, #818cf8);
-    box-shadow: 0 0 18px rgba(56, 189, 248, 0.8);
-}
-.profile-vip-card.tier-svip .avatar-ring {
-    background: linear-gradient(135deg, #ff4ecd, #c084fc, #38bdf8);
-    box-shadow: 0 0 20px rgba(232, 121, 249, 0.85);
-}
-.profile-vip-card.tier-ursvip .avatar-ring {
-    background: linear-gradient(135deg, #00f5d4, #10b981, #facc15);
-    box-shadow: 0 0 24px rgba(0, 245, 212, 0.88);
-}
-.profile-vip-card.tier-ultravip .avatar-ring {
-    background: linear-gradient(135deg, #ff0055, #ffea00, #00f5d4, #9b5de5, #ff0055);
-    background-size: 240% 240%;
-    animation: auraBtnFlow 3.4s linear infinite;
-    box-shadow: 0 0 26px rgba(255, 0, 85, 0.85), 0 0 18px rgba(255, 234, 0, 0.75);
 }
 
 .vip-crown-tag {
@@ -573,7 +565,7 @@ body.page-hidden .aura-unified-heading {
     width: 100%;
     padding: 6px 10px;
     border-radius: 9px;
-    border: 1px solid rgba(255, 255, 255, 0.24);
+    border: 1px solid var(--tier-border, rgba(255, 255, 255, 0.24));
     background: rgba(255, 255, 255, 0.08);
     color: #ffffff;
     font-size: 11.5px;
@@ -585,13 +577,14 @@ body.page-hidden .aura-unified-heading {
     gap: 8px;
     text-align: left;
     transition: all 0.18s ease;
+    animation: vipAuraBlink 1.5s steps(3, end) infinite;
 }
 
 .title-stack-row.active {
     color: #ffffff;
     border-color: #ffffff;
     background: linear-gradient(120deg, var(--tier-c1, rgba(255, 42, 133, 0.72)), var(--tier-c3, rgba(0, 187, 249, 0.72)));
-    box-shadow: 0 0 12px var(--tier-glow, rgba(0, 245, 212, 0.35));
+    box-shadow: 0 0 14px var(--tier-glow, rgba(0, 245, 212, 0.45));
 }
 
 .title-stack-left {
@@ -627,23 +620,6 @@ body.page-hidden .aura-unified-heading {
     color: #ffffff;
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
     flex-shrink: 0;
-}
-
-.title-stack-tier.tier-tag-vip {
-    --tier-c1: #00e5ff; --tier-c2: #38bdf8; --tier-c3: #818cf8; --tier-c4: #22d3ee;
-    --tier-border: #7dd3fc; --tier-glow: rgba(56, 189, 248, 0.72); --tier-glow2: rgba(129, 140, 248, 0.5);
-}
-.title-stack-tier.tier-tag-svip {
-    --tier-c1: #ff4ecd; --tier-c2: #c084fc; --tier-c3: #38bdf8; --tier-c4: #f472b6;
-    --tier-border: #f5d0fe; --tier-glow: rgba(232, 121, 249, 0.76); --tier-glow2: rgba(56, 189, 248, 0.52);
-}
-.title-stack-tier.tier-tag-ursvip {
-    --tier-c1: #00f5d4; --tier-c2: #10b981; --tier-c3: #facc15; --tier-c4: #06b6d4;
-    --tier-border: #6ee7b7; --tier-glow: rgba(0, 245, 212, 0.82); --tier-glow2: rgba(250, 204, 21, 0.55);
-}
-.title-stack-tier.tier-tag-ultravip {
-    --tier-c1: #ff0055; --tier-c2: #ffea00; --tier-c3: #00f5d4; --tier-c4: #9b5de5;
-    --tier-border: #fef08a; --tier-glow: rgba(255, 0, 85, 0.84); --tier-glow2: rgba(255, 234, 0, 0.65);
 }
 
 .selected-asset-banner {
@@ -715,6 +691,7 @@ body.page-hidden .aura-unified-heading {
     color: #ffffff;
     border-color: #ffffff;
     box-shadow: 0 0 12px rgba(0, 245, 212, 0.4);
+    animation: vipAuraBlink 1.1s steps(3, end) infinite;
 }
 
 .tier-btn.tier-btn-vip.active { background: linear-gradient(120deg, #00e5ff, #818cf8); }
@@ -1492,20 +1469,25 @@ flash_title()
 	];
 
 	var TIER_META = {
-		VIP: { label: 'VIP', crown: '★ VIP' },
-		SVIP: { label: 'SVIP', crown: '✦ SVIP' },
-		URSVIP: { label: 'URSVIP', crown: '❖ URSVIP' },
-		ULTRAVIP: { label: 'ULTRAVIP', crown: '♛ ULTRAVIP' }
+		VIP:      { label: 'VIP',      crown: '★ VIP',      defaultFrame: 'khung-vip-303.webp' },
+		SVIP:     { label: 'SVIP',     crown: '✦ SVIP',     defaultFrame: 'khung-svip-397.webp' },
+		URSVIP:   { label: 'URSVIP',   crown: '❖ URSVIP',   defaultFrame: 'khung-top-1-truyen-thua-2026-v2.webp' },
+		ULTRAVIP: { label: 'ULTRAVIP', crown: '♛ ULTRAVIP', defaultFrame: 'khung-vip-388.webp' }
 	};
 
 	function createDefaultProfile(isGuest){
 		if (isGuest) {
 			return {
-				name: 'User Khách',
-				title: 'Lữ Khách Giang Hồ',
+				roleName: 'User Khách',
 				tier: 'VIP',
 				tierNames: { VIP: 'User Khách', SVIP: 'Khách SVIP', URSVIP: 'Khách URSVIP', ULTRAVIP: 'Khách ULTRAVIP' },
 				tierTitles: { VIP: 'Lữ Khách Giang Hồ', SVIP: 'Khách Quý Tông Môn', URSVIP: 'Khách Tiên Vực', ULTRAVIP: 'Khách Chí Tôn' },
+				tierFrames: {
+					VIP: 'khung-vip-303.webp',
+					SVIP: 'khung-svip-395.webp',
+					URSVIP: 'khung-vip-370-v2.webp',
+					ULTRAVIP: 'khung-vip-387.webp'
+				},
 				frame: 'frame-default',
 				webpFile: 'khung-vip-303.webp',
 				webpBaseDir: '',
@@ -1526,11 +1508,16 @@ flash_title()
 			};
 		}
 		return {
-			name: 'Ngọc Ly',
-			title: 'Đạo Lữ Chí Tôn',
+			roleName: 'Ngọc Ly',
 			tier: 'ULTRAVIP',
 			tierNames: { VIP: 'VIP Ngọc Ly', SVIP: 'SVIP Ngọc Ly', URSVIP: 'URSVIP Ngọc Ly', ULTRAVIP: 'Ngọc Ly' },
 			tierTitles: { VIP: 'Danh Hiệu VIP', SVIP: 'Danh Hiệu SVIP', URSVIP: 'Danh Hiệu URSVIP', ULTRAVIP: 'Đạo Lữ Chí Tôn' },
+			tierFrames: {
+				VIP: 'khung-vip-303.webp',
+				SVIP: 'khung-svip-397.webp',
+				URSVIP: 'khung-top-1-truyen-thua-2026-v2.webp',
+				ULTRAVIP: 'khung-vip-388.webp'
+			},
 			frame: 'frame-royal',
 			webpFile: 'khung-vip-388.webp',
 			webpBaseDir: '',
@@ -1574,14 +1561,16 @@ flash_title()
 
 	function mergeProfileObj(base, parsed){
 		if (!parsed || typeof parsed !== 'object') return base;
-		base.name = parsed.name || base.name;
-		base.title = parsed.title || base.title;
+		base.roleName = parsed.roleName || parsed.name || base.roleName;
 		base.tier = TIER_META[parsed.tier] ? parsed.tier : base.tier;
 		if (parsed.tierNames && typeof parsed.tierNames === 'object') {
 			base.tierNames = Object.assign({}, base.tierNames, parsed.tierNames);
 		}
 		if (parsed.tierTitles && typeof parsed.tierTitles === 'object') {
 			base.tierTitles = Object.assign({}, base.tierTitles, parsed.tierTitles);
+		}
+		if (parsed.tierFrames && typeof parsed.tierFrames === 'object') {
+			base.tierFrames = Object.assign({}, base.tierFrames, parsed.tierFrames);
 		}
 		base.frame = parsed.frame || base.frame;
 		base.webpFile = (typeof parsed.webpFile === 'string') ? parsed.webpFile : base.webpFile;
@@ -1598,33 +1587,42 @@ flash_title()
 		return base;
 	}
 
+	function getActiveDisplayName(st){
+		var tKey = (st && st.tier) || 'VIP';
+		if (st && st.tierNames && st.tierNames[tKey]) return st.tierNames[tKey];
+		return (st && st.roleName) || 'VIP';
+	}
+
+	function getActiveDisplayTitle(st){
+		var tKey = (st && st.tier) || 'VIP';
+		if (st && st.tierTitles && st.tierTitles[tKey]) return st.tierTitles[tKey];
+		return 'Danh Hiệu';
+	}
+
 	function saveProfileToStorage(){
 		try {
 			if (currentAccountRole === 'guest') guestProfileState = mergeProfileObj(createDefaultProfile(true), profileState);
 			else ownerProfileState = mergeProfileObj(createDefaultProfile(false), profileState);
-			localStorage.setItem('aura_account_role_v7', currentAccountRole);
-			localStorage.setItem('aura_owner_profile_v7', JSON.stringify(ownerProfileState));
-			localStorage.setItem('aura_guest_profile_v7', JSON.stringify(guestProfileState));
-			localStorage.setItem('aura_profile_state_v7', JSON.stringify(profileState));
-			localStorage.setItem('aura_title_board_v7', JSON.stringify(titleBoardEntries));
+			localStorage.setItem('aura_account_role_v8', currentAccountRole);
+			localStorage.setItem('aura_owner_profile_v8', JSON.stringify(ownerProfileState));
+			localStorage.setItem('aura_guest_profile_v8', JSON.stringify(guestProfileState));
+			localStorage.setItem('aura_title_board_v8', JSON.stringify(titleBoardEntries));
 		} catch (e) {}
 	}
 
 	function loadProfileFromStorage(){
 		try {
-			var rawOwner = localStorage.getItem('aura_owner_profile_v7') || localStorage.getItem('aura_owner_profile_v6');
-			var rawGuest = localStorage.getItem('aura_guest_profile_v7') || localStorage.getItem('aura_guest_profile_v6');
-			var rawP = localStorage.getItem('aura_profile_state_v7') || localStorage.getItem('aura_profile_state_v6');
-			var rawRole = localStorage.getItem('aura_account_role_v7') || localStorage.getItem('aura_account_role_v6');
+			var rawOwner = localStorage.getItem('aura_owner_profile_v8') || localStorage.getItem('aura_owner_profile_v7');
+			var rawGuest = localStorage.getItem('aura_guest_profile_v8') || localStorage.getItem('aura_guest_profile_v7');
+			var rawRole = localStorage.getItem('aura_account_role_v8') || localStorage.getItem('aura_account_role_v7');
 
 			if (rawOwner) mergeProfileObj(ownerProfileState, JSON.parse(rawOwner));
 			if (rawGuest) mergeProfileObj(guestProfileState, JSON.parse(rawGuest));
-			if (!rawOwner && rawP) mergeProfileObj(ownerProfileState, JSON.parse(rawP));
 
 			currentAccountRole = (rawRole === 'guest') ? 'guest' : 'owner';
 			profileState = (currentAccountRole === 'guest') ? guestProfileState : ownerProfileState;
 
-			var rawB = localStorage.getItem('aura_title_board_v7') || localStorage.getItem('aura_title_board_v6');
+			var rawB = localStorage.getItem('aura_title_board_v8') || localStorage.getItem('aura_title_board_v7');
 			if (rawB) {
 				var parsedB = JSON.parse(rawB);
 				if (Array.isArray(parsedB) && parsedB.length > 0) {
@@ -1659,16 +1657,15 @@ flash_title()
 		var newRoleName = roleNameInp ? roleNameInp.value.trim() : '';
 		var newTitle = titleInp ? titleInp.value.trim() : '';
 
+		if (newRoleName) {
+			profileState.roleName = newRoleName;
+		}
 		if (newTierName) {
 			profileState.tierNames[tKey] = newTierName;
-			profileState.name = newTierName;
-		}
-		if (newRoleName) {
-			profileState.name = newRoleName;
-			if (!newTierName) profileState.tierNames[tKey] = newRoleName;
+		} else if (newRoleName) {
+			profileState.tierNames[tKey] = newRoleName;
 		}
 		if (newTitle) {
-			profileState.title = newTitle;
 			profileState.tierTitles[tKey] = newTitle;
 		}
 		renderProfileUI();
@@ -1782,11 +1779,11 @@ flash_title()
 	function setVipTier(tierKey){
 		if (!TIER_META[tierKey]) return;
 		profileState.tier = tierKey;
-		if (profileState.tierNames && profileState.tierNames[tierKey]) {
-			profileState.name = profileState.tierNames[tierKey];
-		}
-		if (profileState.tierTitles && profileState.tierTitles[tierKey]) {
-			profileState.title = profileState.tierTitles[tierKey];
+		if (!profileState.tierFrames) profileState.tierFrames = {};
+		if (profileState.tierFrames[tierKey]) {
+			profileState.webpFile = profileState.tierFrames[tierKey];
+		} else {
+			profileState.webpFile = TIER_META[tierKey].defaultFrame;
 		}
 		renderProfileUI();
 		saveProfileToStorage();
@@ -1800,6 +1797,8 @@ flash_title()
 
 	function setWebpFrame(fileName){
 		profileState.webpFile = fileName || '';
+		if (!profileState.tierFrames) profileState.tierFrames = {};
+		profileState.tierFrames[profileState.tier] = profileState.webpFile;
 		renderProfileUI();
 		saveProfileToStorage();
 	}
@@ -1831,19 +1830,23 @@ flash_title()
 		var dhDirEl = document.getElementById('profileDanhHieuDirInput');
 		var urlEl = document.getElementById('profileAvatarUrlInput');
 
+		if (tierEl && TIER_META[tierEl.value]) profileState.tier = tierEl.value;
+		if (!profileState.tierNames) profileState.tierNames = {};
+		if (!profileState.tierTitles) profileState.tierTitles = {};
+		if (!profileState.tierFrames) profileState.tierFrames = {};
+
 		if (nameEl && nameEl.value.trim()) {
-			profileState.name = nameEl.value.trim();
-			if (!profileState.tierNames) profileState.tierNames = {};
-			profileState.tierNames[profileState.tier] = profileState.name;
+			profileState.roleName = nameEl.value.trim();
+			profileState.tierNames[profileState.tier] = nameEl.value.trim();
 		}
 		if (titleEl && titleEl.value.trim()) {
-			profileState.title = titleEl.value.trim();
-			if (!profileState.tierTitles) profileState.tierTitles = {};
-			profileState.tierTitles[profileState.tier] = profileState.title;
+			profileState.tierTitles[profileState.tier] = titleEl.value.trim();
 		}
-		if (tierEl && TIER_META[tierEl.value]) profileState.tier = tierEl.value;
 		if (frameEl && frameEl.value) profileState.frame = frameEl.value;
-		if (webpEl) profileState.webpFile = webpEl.value || '';
+		if (webpEl) {
+			profileState.webpFile = webpEl.value || '';
+			profileState.tierFrames[profileState.tier] = profileState.webpFile;
+		}
 		if (dirEl && document.activeElement === dirEl) profileState.webpBaseDir = dirEl.value.trim();
 		if (bgSelEl) profileState.nameBgFile = bgSelEl.value || '';
 		if (bgDirEl && document.activeElement === bgDirEl) profileState.nameBgDir = bgDirEl.value.trim();
@@ -1889,8 +1892,8 @@ flash_title()
 		applyProfileInputs();
 		var newItem = {
 			id: 't_' + Date.now(),
-			name: profileState.name,
-			title: profileState.title,
+			name: getActiveDisplayName(profileState),
+			title: getActiveDisplayTitle(profileState),
 			tier: profileState.tier,
 			webpFile: profileState.webpFile,
 			nameBgFile: profileState.nameBgFile,
@@ -1905,14 +1908,17 @@ flash_title()
 	function applyBoardEntry(idx){
 		var item = titleBoardEntries[idx];
 		if (!item) return;
-		profileState.name = item.name;
-		profileState.title = item.title;
 		profileState.tier = TIER_META[item.tier] ? item.tier : 'VIP';
+		profileState.roleName = item.name;
 		if (!profileState.tierNames) profileState.tierNames = {};
 		if (!profileState.tierTitles) profileState.tierTitles = {};
+		if (!profileState.tierFrames) profileState.tierFrames = {};
 		profileState.tierNames[profileState.tier] = item.name;
 		profileState.tierTitles[profileState.tier] = item.title;
-		if (typeof item.webpFile === 'string') profileState.webpFile = item.webpFile;
+		if (typeof item.webpFile === 'string') {
+			profileState.webpFile = item.webpFile;
+			profileState.tierFrames[profileState.tier] = item.webpFile;
+		}
 		if (typeof item.nameBgFile === 'string') profileState.nameBgFile = item.nameBgFile;
 		if (typeof item.danhHieuWebpFile === 'string') {
 			profileState.danhHieuWebpFile = item.danhHieuWebpFile;
@@ -1932,10 +1938,12 @@ flash_title()
 	function renderTitleBoard(){
 		var listEl = document.getElementById('titleBoardList');
 		if (!listEl) return;
+		var curName = getActiveDisplayName(profileState);
+		var curTitle = getActiveDisplayTitle(profileState);
 		var html = '';
 		for (var i = 0; i < titleBoardEntries.length; i++) {
 			var it = titleBoardEntries[i];
-			var isSel = (it.name === profileState.name && it.title === profileState.title && it.tier === profileState.tier);
+			var isSel = (it.name === curName && it.title === curTitle && it.tier === profileState.tier);
 			var frameLabel = it.webpFile ? it.webpFile : 'Mặc định';
 			var bgLabel = it.nameBgFile ? it.nameBgFile : 'Không có';
 			var dhLabel = it.danhHieuWebpFile ? it.danhHieuWebpFile : 'Chữ thường';
@@ -2026,7 +2034,8 @@ flash_title()
 		var isGuest = (currentAccountRole === 'guest');
 		var tMeta = TIER_META[profileState.tier] || TIER_META.VIP;
 		var tierLower = profileState.tier.toLowerCase();
-		var tierSpecificName = (profileState.tierNames && profileState.tierNames[profileState.tier]) || profileState.name;
+		var displayName = getActiveDisplayName(profileState);
+		var displayTitle = getActiveDisplayTitle(profileState);
 
 		if (cardEl) {
 			cardEl.className = 'profile-vip-card tier-' + tierLower +
@@ -2044,25 +2053,25 @@ flash_title()
 		}
 		if (crownEl) {
 			crownEl.textContent = tMeta.crown;
-			crownEl.className = 'vip-crown-tag' + (auraSweepEnabled ? ' aura-badge-glow' : '');
+			crownEl.className = 'vip-crown-tag tier-tag-' + tierLower + (auraSweepEnabled ? ' aura-badge-glow' : '');
 		}
 		if (rotEl) {
-			rotEl.className = 'avatar-title-rotator' + (auraSweepEnabled ? ' aura-badge-glow' : '');
+			rotEl.className = 'avatar-title-rotator tier-tag-' + tierLower + (auraSweepEnabled ? ' aura-badge-glow' : '');
 		}
 		if (tierPillEl) {
 			tierPillEl.textContent = tMeta.label;
-			tierPillEl.className = 'profile-tier-pill' + (auraSweepEnabled ? ' aura-badge-glow' : '');
+			tierPillEl.className = 'profile-tier-pill tier-tag-' + tierLower + (auraSweepEnabled ? ' aura-badge-glow' : '');
 		}
 		if (nameDispEl) {
-			nameDispEl.textContent = profileState.name;
-			nameDispEl.className = 'profile-display-name' + (auraSweepEnabled ? ' aura-text-shine' : '');
+			nameDispEl.textContent = displayName;
+			nameDispEl.className = 'profile-display-name tier-' + tierLower + (auraSweepEnabled ? ' aura-text-shine' : '');
 		}
 		if (titleBadgeEl) {
-			titleBadgeEl.textContent = '✦ ' + profileState.title;
-			titleBadgeEl.className = 'profile-title-badge' + (auraSweepEnabled ? ' aura-text-shine' : '');
+			titleBadgeEl.textContent = '✦ ' + displayTitle;
+			titleBadgeEl.className = 'profile-title-badge tier-' + tierLower + (auraSweepEnabled ? ' aura-text-shine' : '');
 		}
 
-		if (stageEl) stageEl.className = 'avatar-stage ' + (profileState.frame || 'frame-default');
+		if (stageEl) stageEl.className = 'avatar-stage tier-' + tierLower + ' ' + (profileState.frame || 'frame-default');
 		if (imgEl && imgEl.src !== (profileState.avatar || DEFAULT_AVATAR_SVG)) imgEl.src = profileState.avatar || DEFAULT_AVATAR_SVG;
 
 		var cleanWebpDir = String(profileState.webpBaseDir || '').replace(/\/+$/, '');
@@ -2110,7 +2119,7 @@ flash_title()
 		var activeIdx = (((Number(profileState.activeSlotIdx) || 0) % 4) + 4) % 4;
 		var activeSlotFile = slots[activeIdx] || profileState.danhHieuWebpFile || '';
 		var activeSlotSrc = activeSlotFile ? (cleanDhDir ? (cleanDhDir + '/' + activeSlotFile) : activeSlotFile) : '';
-		if (rotLblEl) rotLblEl.textContent = activeSlotFile ? activeSlotFile.replace(/\.webp$/i, '') : profileState.title;
+		if (rotLblEl) rotLblEl.textContent = activeSlotFile ? activeSlotFile.replace(/\.webp$/i, '') : displayTitle;
 		setImgSrcSafe(rotImgEl, activeSlotSrc);
 
 		var slotTierClasses = ['tier-tag-vip', 'tier-tag-svip', 'tier-tag-ursvip', 'tier-tag-ultravip'];
@@ -2127,24 +2136,24 @@ flash_title()
 			setImgSrcSafe(sImg, sSrc);
 		}
 
-		if (webpBannerEl) webpBannerEl.textContent = profileState.webpFile ? ('Khung .webp: ' + profileState.webpFile) : 'Khung .webp: Chưa chọn';
+		if (webpBannerEl) webpBannerEl.textContent = profileState.webpFile ? ('Khung .webp (' + profileState.tier + '): ' + profileState.webpFile) : 'Khung .webp: Chưa chọn';
 		if (bgBannerEl) bgBannerEl.textContent = profileState.nameBgFile ? ('Background tên: ' + profileState.nameBgFile) : 'Background tên: Chưa chọn';
 		if (dhBannerEl) dhBannerEl.textContent = profileState.danhHieuWebpFile ? ('Danh hiệu .webp: ' + (fullDhSrc || profileState.danhHieuWebpFile)) : 'Danh hiệu .webp: Chưa chọn';
 
 		if (quickTierNameInp && document.activeElement !== quickTierNameInp) {
-			quickTierNameInp.value = tierSpecificName;
+			quickTierNameInp.value = displayName;
 			quickTierNameInp.placeholder = 'Tên ' + profileState.tier + '...';
 		}
 		if (quickNameInp && document.activeElement !== quickNameInp) {
-			quickNameInp.value = profileState.name;
+			quickNameInp.value = profileState.roleName || displayName;
 			quickNameInp.placeholder = isGuest ? 'Tên User Khách...' : 'Tên Chủ VIP...';
 		}
 		if (quickTitleInp && document.activeElement !== quickTitleInp) {
-			quickTitleInp.value = profileState.title;
+			quickTitleInp.value = displayTitle;
 			quickTitleInp.placeholder = 'Đổi danh hiệu (' + profileState.tier + ')...';
 		}
-		if (nameInp && document.activeElement !== nameInp) nameInp.value = profileState.name;
-		if (titleInp && document.activeElement !== titleInp) titleInp.value = profileState.title;
+		if (nameInp && document.activeElement !== nameInp) nameInp.value = displayName;
+		if (titleInp && document.activeElement !== titleInp) titleInp.value = displayTitle;
 		if (tierSel) tierSel.value = profileState.tier;
 		if (frameSel) frameSel.value = profileState.frame || 'frame-default';
 		if (webpSel) webpSel.value = profileState.webpFile || '';
@@ -2153,8 +2162,8 @@ flash_title()
 		if (bgDirInp && document.activeElement !== bgDirInp) bgDirInp.value = profileState.nameBgDir || '';
 		if (dhSel) dhSel.value = profileState.danhHieuWebpFile || '';
 		if (dhDirInp && document.activeElement !== dhDirInp) dhDirInp.value = profileState.danhHieuWebpDir || '';
-		if (genNameInp && !genNameInp.value) genNameInp.placeholder = 'Nhập tên (vd: ' + profileState.name + ')...';
-		if (genTitleInp && !genTitleInp.value) genTitleInp.placeholder = 'Danh hiệu (vd: ' + profileState.title + ')...';
+		if (genNameInp && !genNameInp.value) genNameInp.placeholder = 'Nhập tên (vd: ' + displayName + ')...';
+		if (genTitleInp && !genTitleInp.value) genTitleInp.placeholder = 'Danh hiệu (vd: ' + displayTitle + ')...';
 
 		var tiers = ['VIP', 'SVIP', 'URSVIP', 'ULTRAVIP'];
 		for (var i = 0; i < tiers.length; i++) {
@@ -2374,8 +2383,8 @@ flash_title()
 	];
 
 	function buildFormattedNameCode(rawName, rawContent, styleIdx){
-		var nameVal = (rawName && rawName.trim()) ? rawName.trim() : profileState.name;
-		var contentVal = (rawContent && rawContent.trim()) ? rawContent.trim() : profileState.title;
+		var nameVal = (rawName && rawName.trim()) ? rawName.trim() : getActiveDisplayName(profileState);
+		var contentVal = (rawContent && rawContent.trim()) ? rawContent.trim() : getActiveDisplayTitle(profileState);
 		var boxedName = toBoxedLetters(nameVal);
 		var boxedContent = toBoxedLetters(contentVal);
 
