@@ -520,6 +520,35 @@ body.page-hidden .avatar-ring {
     white-space: nowrap;
 }
 
+/* Box đổi tên kiểu popup inline (hiện ngay khi bấm icon VIP / Khách / Chủ VIP) */
+.inline-rename-popup {
+    display: none;
+    margin-top: 8px;
+    padding: 10px;
+    border-radius: 12px;
+    background: rgba(9, 7, 22, 0.96);
+    border: 1px solid #00f5d4;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65);
+}
+
+.inline-rename-popup.open {
+    display: block;
+}
+
+.inline-rename-title {
+    font-size: 12px;
+    font-weight: 900;
+    color: #fef08a;
+    margin-bottom: 7px;
+}
+
+.inline-rename-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
 /* Thanh sửa tên & danh hiệu riêng cho Chủ VIP / User Khách / Từng hạng VIP */
 .quick-edit-strip {
     display: flex;
@@ -1504,7 +1533,7 @@ flash_title()
 			return {
 				roleName: 'User Khách',
 				tier: 'VIP',
-				tierNames: { VIP: 'User Khách', SVIP: 'Khách SVIP', URSVIP: 'Khách URSVIP', ULTRAVIP: 'Khách ULTRAVIP' },
+				tierNames: { VIP: 'VIP', SVIP: 'SVIP', URSVIP: 'URSVIP', ULTRAVIP: 'ULTRAVIP' },
 				tierTitles: { VIP: 'Lữ Khách Giang Hồ', SVIP: 'Khách Quý Tông Môn', URSVIP: 'Khách Tiên Vực', ULTRAVIP: 'Khách Chí Tôn' },
 				tierFrames: {
 					VIP: 'khung-vip-303.webp',
@@ -1534,7 +1563,7 @@ flash_title()
 		return {
 			roleName: 'Chủ VIP',
 			tier: 'ULTRAVIP',
-			tierNames: { VIP: 'VIP', SVIP: 'SVIP', URSVIP: 'URSVIP', ULTRAVIP: 'Chủ VIP' },
+			tierNames: { VIP: 'VIP', SVIP: 'SVIP', URSVIP: 'URSVIP', ULTRAVIP: 'ULTRAVIP' },
 			tierTitles: { VIP: 'Danh Hiệu VIP', SVIP: 'Danh Hiệu SVIP', URSVIP: 'Danh Hiệu URSVIP', ULTRAVIP: 'Đạo Lữ Chí Tôn' },
 			tierFrames: {
 				VIP: 'khung-vip-303.webp',
@@ -1566,6 +1595,8 @@ flash_title()
 	var ownerProfileState = createDefaultProfile(false);
 	var guestProfileState = createDefaultProfile(true);
 	var profileState = ownerProfileState;
+	var vipCustomNames = { VIP: 'VIP', SVIP: 'SVIP', URSVIP: 'URSVIP', ULTRAVIP: 'ULTRAVIP' };
+	var activeRenameTarget = 'vip';
 	var avatarTitleRotatePaused = false;
 	var auraSweepEnabled = true;
 
@@ -1611,10 +1642,14 @@ flash_title()
 		return base;
 	}
 
-	function getActiveDisplayName(st){
+	function getActiveVipName(st){
 		var tKey = (st && st.tier) || 'VIP';
-		if (st && st.tierNames && st.tierNames[tKey]) return st.tierNames[tKey];
-		return (st && st.roleName) || 'VIP';
+		if (vipCustomNames && vipCustomNames[tKey]) return vipCustomNames[tKey];
+		return (TIER_META[tKey] && TIER_META[tKey].label) || 'VIP';
+	}
+
+	function getActiveDisplayName(st){
+		return (st && st.roleName) || getActiveVipName(st);
 	}
 
 	function getActiveDisplayTitle(st){
@@ -1627,26 +1662,34 @@ flash_title()
 		try {
 			if (currentAccountRole === 'guest') guestProfileState = mergeProfileObj(createDefaultProfile(true), profileState);
 			else ownerProfileState = mergeProfileObj(createDefaultProfile(false), profileState);
-			localStorage.setItem('aura_account_role_v9', currentAccountRole);
-			localStorage.setItem('aura_owner_profile_v9', JSON.stringify(ownerProfileState));
-			localStorage.setItem('aura_guest_profile_v9', JSON.stringify(guestProfileState));
-			localStorage.setItem('aura_title_board_v9', JSON.stringify(titleBoardEntries));
+			localStorage.setItem('aura_account_role_v10', currentAccountRole);
+			localStorage.setItem('aura_owner_profile_v10', JSON.stringify(ownerProfileState));
+			localStorage.setItem('aura_guest_profile_v10', JSON.stringify(guestProfileState));
+			localStorage.setItem('aura_vip_names_v10', JSON.stringify(vipCustomNames));
+			localStorage.setItem('aura_title_board_v10', JSON.stringify(titleBoardEntries));
 		} catch (e) {}
 	}
 
 	function loadProfileFromStorage(){
 		try {
-			var rawOwner = localStorage.getItem('aura_owner_profile_v9') || localStorage.getItem('aura_owner_profile_v8');
-			var rawGuest = localStorage.getItem('aura_guest_profile_v9') || localStorage.getItem('aura_guest_profile_v8');
-			var rawRole = localStorage.getItem('aura_account_role_v9') || localStorage.getItem('aura_account_role_v8');
+			var rawOwner = localStorage.getItem('aura_owner_profile_v10') || localStorage.getItem('aura_owner_profile_v9');
+			var rawGuest = localStorage.getItem('aura_guest_profile_v10') || localStorage.getItem('aura_guest_profile_v9');
+			var rawRole = localStorage.getItem('aura_account_role_v10') || localStorage.getItem('aura_account_role_v9');
+			var rawVipNames = localStorage.getItem('aura_vip_names_v10');
 
 			if (rawOwner) mergeProfileObj(ownerProfileState, JSON.parse(rawOwner));
 			if (rawGuest) mergeProfileObj(guestProfileState, JSON.parse(rawGuest));
+			if (rawVipNames) {
+				var parsedVip = JSON.parse(rawVipNames);
+				if (parsedVip && typeof parsedVip === 'object') {
+					vipCustomNames = Object.assign({ VIP: 'VIP', SVIP: 'SVIP', URSVIP: 'URSVIP', ULTRAVIP: 'ULTRAVIP' }, parsedVip);
+				}
+			}
 
 			currentAccountRole = (rawRole === 'guest') ? 'guest' : 'owner';
 			profileState = (currentAccountRole === 'guest') ? guestProfileState : ownerProfileState;
 
-			var rawB = localStorage.getItem('aura_title_board_v9') || localStorage.getItem('aura_title_board_v8');
+			var rawB = localStorage.getItem('aura_title_board_v10') || localStorage.getItem('aura_title_board_v9');
 			if (rawB) {
 				var parsedB = JSON.parse(rawB);
 				if (Array.isArray(parsedB) && parsedB.length > 0) {
@@ -1668,86 +1711,64 @@ flash_title()
 		switchAccountRole(currentAccountRole === 'guest' ? 'owner' : 'guest');
 	}
 
-	/* Đổi tên trực tiếp khi bấm icon/nút VIP, User Khách, Chủ VIP */
-	function renameIconTarget(targetKind, tierOverride){
-		var targetTier = tierOverride || profileState.tier || 'VIP';
-		if (!TIER_META[targetTier]) targetTier = 'VIP';
+	/* Hiện ô đổi tên + nút Lưu ngay tại chỗ giống kiểu đổi tên rồi lưu */
+	function openInlineRename(targetKind){
+		activeRenameTarget = targetKind || 'vip';
+		var popup = document.getElementById('inlineRenamePopup');
+		var titleEl = document.getElementById('inlineRenameTitle');
+		var vipInp = document.getElementById('inlineVipNameInput');
+		var guestInp = document.getElementById('inlineGuestNameInput');
+		var ownerInp = document.getElementById('inlineOwnerNameInput');
+		var tKey = profileState.tier || 'VIP';
 
-		if (targetKind === 'vip') {
-			if (!ownerProfileState.tierNames) ownerProfileState.tierNames = {};
-			if (!guestProfileState.tierNames) guestProfileState.tierNames = {};
-			var curVipName = (currentAccountRole === 'guest')
-				? (guestProfileState.tierNames[targetTier] || guestProfileState.roleName || targetTier)
-				: (ownerProfileState.tierNames[targetTier] || ownerProfileState.roleName || targetTier);
-			var nextVipName = window.prompt('Nhập tên mới cho icon ' + targetTier + ':', curVipName);
-			if (nextVipName === null) return;
-			nextVipName = nextVipName.trim();
-			if (!nextVipName) return;
+		if (vipInp) {
+			vipInp.value = vipCustomNames[tKey] || tKey;
+			vipInp.placeholder = 'Tên ' + tKey + '...';
+		}
+		if (guestInp) guestInp.value = guestProfileState.roleName || 'User Khách';
+		if (ownerInp) ownerInp.value = ownerProfileState.roleName || 'Chủ VIP';
 
-			if (currentAccountRole === 'guest') {
-				guestProfileState.tierNames[targetTier] = nextVipName;
-				guestProfileState.tier = targetTier;
-				profileState = guestProfileState;
-			} else {
-				ownerProfileState.tierNames[targetTier] = nextVipName;
-				ownerProfileState.tier = targetTier;
-				profileState = ownerProfileState;
-			}
-			syncNameInputsToGenerator(nextVipName);
-			renderProfileUI();
-			saveProfileToStorage();
-			return;
+		if (titleEl) {
+			if (targetKind === 'vip') titleEl.textContent = '✎ Đổi tên ' + tKey + ' rồi bấm Lưu:';
+			else if (targetKind === 'guest') titleEl.textContent = '✎ Đổi tên User Khách rồi bấm Lưu:';
+			else titleEl.textContent = '✎ Đổi tên Chủ VIP rồi bấm Lưu:';
 		}
 
-		if (targetKind === 'guest') {
-			var curGuestName = guestProfileState.roleName || 'User Khách';
-			var nextGuestName = window.prompt('Nhập tên mới cho icon User Khách:', curGuestName);
-			if (nextGuestName === null) return;
-			nextGuestName = nextGuestName.trim();
-			if (!nextGuestName) return;
+		if (popup) popup.classList.add('open');
 
-			guestProfileState.roleName = nextGuestName;
-			if (!guestProfileState.tierNames) guestProfileState.tierNames = {};
-			guestProfileState.tierNames[guestProfileState.tier || 'VIP'] = nextGuestName;
-			currentAccountRole = 'guest';
-			profileState = guestProfileState;
-			syncNameInputsToGenerator(nextGuestName);
-			renderProfileUI();
-			saveProfileToStorage();
-			return;
+		var focusEl = (targetKind === 'guest') ? guestInp : (targetKind === 'owner' ? ownerInp : vipInp);
+		if (focusEl) {
+			focusEl.focus();
+			try { focusEl.select(); } catch (e) {}
+		}
+	}
+
+	function closeInlineRename(){
+		var popup = document.getElementById('inlineRenamePopup');
+		if (popup) popup.classList.remove('open');
+	}
+
+	function saveInlineRename(){
+		var vipInp = document.getElementById('inlineVipNameInput');
+		var guestInp = document.getElementById('inlineGuestNameInput');
+		var ownerInp = document.getElementById('inlineOwnerNameInput');
+		var tKey = profileState.tier || 'VIP';
+
+		if (vipInp && vipInp.value.trim()) {
+			vipCustomNames[tKey] = vipInp.value.trim();
+		}
+		if (guestInp && guestInp.value.trim()) {
+			guestProfileState.roleName = guestInp.value.trim();
+		}
+		if (ownerInp && ownerInp.value.trim()) {
+			ownerProfileState.roleName = ownerInp.value.trim();
 		}
 
-		if (targetKind === 'owner') {
-			var curOwnerName = ownerProfileState.roleName || 'Chủ VIP';
-			var nextOwnerName = window.prompt('Nhập tên mới cho icon Chủ VIP:', curOwnerName);
-			if (nextOwnerName === null) return;
-			nextOwnerName = nextOwnerName.trim();
-			if (!nextOwnerName) return;
-
-			ownerProfileState.roleName = nextOwnerName;
-			if (!ownerProfileState.tierNames) ownerProfileState.tierNames = {};
-			ownerProfileState.tierNames[ownerProfileState.tier || 'ULTRAVIP'] = nextOwnerName;
-			currentAccountRole = 'owner';
-			profileState = ownerProfileState;
-			syncNameInputsToGenerator(nextOwnerName);
-			renderProfileUI();
-			saveProfileToStorage();
-			return;
-		}
-
-		if (targetKind === 'title') {
-			var curTitle = getActiveDisplayTitle(profileState);
-			var nextTitle = window.prompt('Nhập danh hiệu mới cho ' + targetTier + ':', curTitle);
-			if (nextTitle === null) return;
-			nextTitle = nextTitle.trim();
-			if (!nextTitle) return;
-			if (!profileState.tierTitles) profileState.tierTitles = {};
-			profileState.tierTitles[targetTier] = nextTitle;
-			var genTitleInp = document.getElementById('genContentInput');
-			if (genTitleInp) genTitleInp.value = nextTitle;
-			renderProfileUI();
-			saveProfileToStorage();
-		}
+		profileState = (currentAccountRole === 'guest') ? guestProfileState : ownerProfileState;
+		syncNameInputsToGenerator(getActiveDisplayName(profileState));
+		renderProfileUI();
+		saveProfileToStorage();
+		closeInlineRename();
 	}
 
 	function syncNameInputsToGenerator(nameVal){
@@ -1769,20 +1790,17 @@ flash_title()
 		var titleInp = document.getElementById('quickRoleTitleInput');
 		var tKey = profileState.tier || 'VIP';
 
-		if (!profileState.tierNames) profileState.tierNames = {};
 		if (!profileState.tierTitles) profileState.tierTitles = {};
 
 		var newTierName = tierNameInp ? tierNameInp.value.trim() : '';
 		var newRoleName = roleNameInp ? roleNameInp.value.trim() : '';
 		var newTitle = titleInp ? titleInp.value.trim() : '';
 
+		if (newTierName) {
+			vipCustomNames[tKey] = newTierName;
+		}
 		if (newRoleName) {
 			profileState.roleName = newRoleName;
-		}
-		if (newTierName) {
-			profileState.tierNames[tKey] = newTierName;
-		} else if (newRoleName) {
-			profileState.tierNames[tKey] = newRoleName;
 		}
 		if (newTitle) {
 			profileState.tierTitles[tKey] = newTitle;
@@ -1951,13 +1969,11 @@ flash_title()
 		var urlEl = document.getElementById('profileAvatarUrlInput');
 
 		if (tierEl && TIER_META[tierEl.value]) profileState.tier = tierEl.value;
-		if (!profileState.tierNames) profileState.tierNames = {};
 		if (!profileState.tierTitles) profileState.tierTitles = {};
 		if (!profileState.tierFrames) profileState.tierFrames = {};
 
 		if (nameEl && nameEl.value.trim()) {
 			profileState.roleName = nameEl.value.trim();
-			profileState.tierNames[profileState.tier] = nameEl.value.trim();
 		}
 		if (titleEl && titleEl.value.trim()) {
 			profileState.tierTitles[profileState.tier] = titleEl.value.trim();
@@ -2030,10 +2046,8 @@ flash_title()
 		if (!item) return;
 		profileState.tier = TIER_META[item.tier] ? item.tier : 'VIP';
 		profileState.roleName = item.name;
-		if (!profileState.tierNames) profileState.tierNames = {};
 		if (!profileState.tierTitles) profileState.tierTitles = {};
 		if (!profileState.tierFrames) profileState.tierFrames = {};
-		profileState.tierNames[profileState.tier] = item.name;
 		profileState.tierTitles[profileState.tier] = item.title;
 		if (typeof item.webpFile === 'string') {
 			profileState.webpFile = item.webpFile;
@@ -2154,6 +2168,7 @@ flash_title()
 		var isGuest = (currentAccountRole === 'guest');
 		var tMeta = TIER_META[profileState.tier] || TIER_META.VIP;
 		var tierLower = profileState.tier.toLowerCase();
+		var vipLabel = getActiveVipName(profileState);
 		var displayName = getActiveDisplayName(profileState);
 		var displayTitle = getActiveDisplayTitle(profileState);
 		var ownerLabel = ownerProfileState.roleName || 'Chủ VIP';
@@ -2174,14 +2189,14 @@ flash_title()
 			guestPill.className = 'guest-mode-pill' + (auraSweepEnabled ? ' aura-badge-glow' : '');
 		}
 		if (crownEl) {
-			crownEl.textContent = tMeta.crown + ' • ' + displayName;
+			crownEl.textContent = vipLabel + ' • ' + displayName;
 			crownEl.className = 'vip-crown-tag tier-tag-' + tierLower + (auraSweepEnabled ? ' aura-badge-glow' : '');
 		}
 		if (rotEl) {
 			rotEl.className = 'avatar-title-rotator tier-tag-' + tierLower + (auraSweepEnabled ? ' aura-badge-glow' : '');
 		}
 		if (tierPillEl) {
-			tierPillEl.textContent = tMeta.label;
+			tierPillEl.textContent = vipLabel;
 			tierPillEl.className = 'profile-tier-pill tier-tag-' + tierLower + (auraSweepEnabled ? ' aura-badge-glow' : '');
 		}
 		if (nameDispEl) {
@@ -2196,7 +2211,7 @@ flash_title()
 		var rVipBtn = document.getElementById('renameVipIconBtn');
 		var rGuestBtn = document.getElementById('renameGuestIconBtn');
 		var rOwnerBtn = document.getElementById('renameOwnerIconBtn');
-		if (rVipBtn) rVipBtn.textContent = '✎ Tên ' + tMeta.label;
+		if (rVipBtn) rVipBtn.textContent = '✎ Tên ' + vipLabel;
 		if (rGuestBtn) rGuestBtn.textContent = '✎ Khách: ' + guestLabel;
 		if (rOwnerBtn) rOwnerBtn.textContent = '✎ Chủ VIP: ' + ownerLabel;
 
@@ -2270,11 +2285,11 @@ flash_title()
 		if (dhBannerEl) dhBannerEl.textContent = profileState.danhHieuWebpFile ? ('Danh hiệu .webp: ' + (fullDhSrc || profileState.danhHieuWebpFile)) : 'Danh hiệu .webp: Chưa chọn';
 
 		if (quickTierNameInp && document.activeElement !== quickTierNameInp) {
-			quickTierNameInp.value = displayName;
+			quickTierNameInp.value = vipLabel;
 			quickTierNameInp.placeholder = 'Tên ' + profileState.tier + '...';
 		}
 		if (quickNameInp && document.activeElement !== quickNameInp) {
-			quickNameInp.value = profileState.roleName || displayName;
+			quickNameInp.value = displayName;
 			quickNameInp.placeholder = isGuest ? 'Tên User Khách...' : 'Tên Chủ VIP...';
 		}
 		if (quickTitleInp && document.activeElement !== quickTitleInp) {
@@ -2658,7 +2673,7 @@ flash_title()
 					<img id="avatarTitleRotatorImg" alt="" />
 					<span id="avatarTitleRotatorText">that-tinh-bac-dau</span>
 				</div>
-				<span id="vipCrownTag" class="vip-crown-tag aura-badge-glow" onclick="renameIconTarget('vip')" title="Bấm để đổi tên icon VIP">♛ ULTRAVIP • Chủ VIP</span>
+				<span id="vipCrownTag" class="vip-crown-tag aura-badge-glow" onclick="openInlineRename('vip')" title="Bấm để đổi tên icon VIP">ULTRAVIP • Chủ VIP</span>
 				<div class="avatar-ring">
 					<img id="avatarPreviewImg" src="" alt="Avatar" />
 				</div>
@@ -2667,18 +2682,30 @@ flash_title()
 			<div class="profile-identity">
 				<div id="nameBgStageBox" class="name-bg-stage aura-sweep-shine">
 					<div class="profile-name-line">
-						<span id="profileDisplayName" class="profile-display-name aura-text-shine" onclick="renameIconTarget('vip')" title="Bấm để đổi tên VIP">Chủ VIP</span>
-						<span id="profileTierPill" class="profile-tier-pill aura-badge-glow" onclick="renameIconTarget('vip')" title="Bấm để đổi tên icon VIP">ULTRAVIP</span>
-						<span id="guestRolePill" class="guest-mode-pill aura-badge-glow" onclick="renameIconTarget(currentAccountRole === 'guest' ? 'guest' : 'owner')" title="Bấm để đổi tên Chủ VIP / User Khách">Chủ VIP</span>
+						<span id="profileDisplayName" class="profile-display-name aura-text-shine" onclick="openInlineRename(currentAccountRole === 'guest' ? 'guest' : 'owner')" title="Bấm để đổi tên">Chủ VIP</span>
+						<span id="profileTierPill" class="profile-tier-pill aura-badge-glow" onclick="openInlineRename('vip')" title="Bấm để đổi tên icon VIP">ULTRAVIP</span>
+						<span id="guestRolePill" class="guest-mode-pill aura-badge-glow" onclick="openInlineRename(currentAccountRole === 'guest' ? 'guest' : 'owner')" title="Bấm để đổi tên Chủ VIP / User Khách">Chủ VIP</span>
 					</div>
 					<div class="danh-hieu-display-row">
 						<img id="danhHieuWebpImg" class="danh-hieu-webp-img" alt="" />
-						<span id="profileTitleBadge" class="profile-title-badge aura-text-shine" onclick="renameIconTarget('title')" title="Bấm để đổi danh hiệu">✦ Đạo Lữ Chí Tôn</span>
+						<span id="profileTitleBadge" class="profile-title-badge aura-text-shine" onclick="toggleProfileDrawer('board')" title="Bấm để đổi danh hiệu">✦ Đạo Lữ Chí Tôn</span>
 					</div>
 					<div class="icon-rename-bar">
-						<button type="button" id="renameVipIconBtn" class="icon-rename-btn" onclick="renameIconTarget('vip')">✎ Tên ULTRAVIP</button>
-						<button type="button" id="renameGuestIconBtn" class="icon-rename-btn" onclick="renameIconTarget('guest')">✎ Khách: User Khách</button>
-						<button type="button" id="renameOwnerIconBtn" class="icon-rename-btn" onclick="renameIconTarget('owner')">✎ Chủ VIP: Chủ VIP</button>
+						<button type="button" id="renameVipIconBtn" class="icon-rename-btn" onclick="openInlineRename('vip')">✎ Tên ULTRAVIP</button>
+						<button type="button" id="renameGuestIconBtn" class="icon-rename-btn" onclick="openInlineRename('guest')">✎ Khách: User Khách</button>
+						<button type="button" id="renameOwnerIconBtn" class="icon-rename-btn" onclick="openInlineRename('owner')">✎ Chủ VIP: Chủ VIP</button>
+					</div>
+
+					<!-- Form đổi tên + Lưu hiện ngay tại chỗ khi bấm icon VIP / Khách / Chủ VIP -->
+					<div id="inlineRenamePopup" class="inline-rename-popup">
+						<div id="inlineRenameTitle" class="inline-rename-title">✎ Đổi tên rồi bấm Lưu:</div>
+						<div class="inline-rename-row">
+							<input type="text" id="inlineVipNameInput" class="quick-edit-input" placeholder="Tên VIP..." />
+							<input type="text" id="inlineGuestNameInput" class="quick-edit-input" placeholder="Tên User Khách..." />
+							<input type="text" id="inlineOwnerNameInput" class="quick-edit-input" placeholder="Tên Chủ VIP..." />
+							<button type="button" class="ctrl-mini-btn" onclick="saveInlineRename()">Lưu</button>
+							<button type="button" class="menu-close-btn" onclick="closeInlineRename()">×</button>
+						</div>
 					</div>
 				</div>
 
