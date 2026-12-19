@@ -531,7 +531,6 @@ body.page-hidden .avatar-ring {
     white-space: nowrap;
 }
 
-/* Box đổi tên kiểu popup inline (hiện ngay khi bấm icon VIP / Khách / Chủ VIP) */
 .inline-rename-popup {
     display: none;
     margin-top: 8px;
@@ -560,7 +559,6 @@ body.page-hidden .avatar-ring {
     align-items: center;
 }
 
-/* Thanh sửa tên & danh hiệu riêng cho Chủ VIP / User Khách / Từng hạng VIP */
 .quick-edit-strip {
     display: flex;
     gap: 6px;
@@ -617,7 +615,6 @@ body.page-hidden .avatar-ring {
     cursor: pointer;
 }
 
-/* ========== 4 DANH HIỆU XẾP LÊN NHAU = 5 TẦNG (MỖI TẦNG 1 MÀU AURA VIP RIÊNG) ========== */
 .titles-stack-5 {
     display: flex;
     flex-direction: column;
@@ -1722,7 +1719,6 @@ flash_title()
 		switchAccountRole(currentAccountRole === 'guest' ? 'owner' : 'guest');
 	}
 
-	/* Hiện ô đổi tên + nút Lưu ngay tại chỗ giống kiểu đổi tên rồi lưu */
 	function openInlineRename(targetKind){
 		activeRenameTarget = targetKind || 'vip';
 		var popup = document.getElementById('inlineRenamePopup');
@@ -2338,7 +2334,6 @@ flash_title()
 		renderTitleBoard();
 	}
 
-	// 100 câu tự sinh mới (đủ 100 câu, chống lặp)
 	var autoGen100Bank = (function(){
 		var prefixes = ['Aura báo tin:','Thiên cơ hé lộ:','Hệ thống tự sinh:','Nhật ký giang hồ:','Tín hiệu 3D:','Bản tin đan dược:','Góc tâm linh:','Cập nhật linh khí:'];
 		var cores = ['nụ cười của em làm đổi màu toàn bộ aura','một tin nhắn đúng lúc phá vỡ mọi trận pháp','cái dỗi nhẹ như mây khiến đạo tâm chao đảo','sự dịu dàng bất chợt kéo năng lượng lên 100%','ánh mắt nhìn lén mạnh hơn vạn kiếm quy tông','khoảnh khắc bên nhau xóa sạch mọi mệt mỏi','giọng nói quen thuộc làm tan mọi lôi kiếp','sự chân thành giản dị giữ chặt tim anh'];
@@ -2379,7 +2374,6 @@ flash_title()
 		startCustomTypewriter(html, picked);
 	}
 
-	// 100 câu lời yêu hài hước tự sinh (đủ 100 câu)
 	var love100Bank = [
 		'Thương em nhiều tới mức thấy em dỗi cũng thấy dễ thương như boss mèo đòi pate.',
 		'Bấm trúng nút này rồi là hết đường thoát khỏi vòng tay anh, kể cả có xài khinh công!',
@@ -3588,6 +3582,61 @@ function generateRandomFunnyPoem(){
 </table>
 
 <iframe scrolling="no" width="0" height="0" src="http://mp3.zing.vn/" frameborder="0" allowfullscreen="true"></iframe><br />
+
+<script>
+(function(){
+	var RENAME_IDS = [
+		'inlineVipNameInput',
+		'inlineGuestNameInput',
+		'inlineOwnerNameInput',
+		'quickTierNameInput',
+		'quickRoleNameInput',
+		'profileNameInput'
+	];
+
+	function extractNameFromCode(raw){
+		var s = String(raw || '');
+		if (!s) return '';
+		var box = document.createElement('div');
+		box.innerHTML = s;
+		s = box.textContent || box.innerText || '';
+		s = s.replace(/\[(?:b|c|[0-9a-fA-F]{6})\]/gi, '');
+		var vPos = s.lastIndexOf('Ⓥ');
+		if (vPos !== -1) s = s.slice(vPos + 1);
+		s = s.replace(/[▁⌇✿♬メ༒☉亗〆★▓⑧⓪⁑╭─╮︱╰─╯ꚠ┊]/g, ' ');
+		return s.replace(/\s+/g, ' ').trim();
+	}
+
+	function cleanField(el){
+		if (!el || !el.value) return;
+		if (el.value.indexOf('[') === -1 && el.value.indexOf('<') === -1 && el.value.indexOf('Ⓥ') === -1) return;
+		var cleaned = extractNameFromCode(el.value);
+		if (cleaned) el.value = cleaned;
+	}
+
+	RENAME_IDS.forEach(function(id){
+		var el = document.getElementById(id);
+		if (!el) return;
+		['paste', 'input', 'change'].forEach(function(ev){
+			el.addEventListener(ev, function(){
+				var self = this;
+				setTimeout(function(){ cleanField(self); }, 0);
+			});
+		});
+	});
+
+	['saveInlineRename', 'saveQuickRoleName', 'applyProfileInputs'].forEach(function(fnName){
+		var orig = window[fnName];
+		if (typeof orig !== 'function') return;
+		window[fnName] = function(){
+			RENAME_IDS.forEach(function(id){ cleanField(document.getElementById(id)); });
+			var res = orig.apply(this, arguments);
+			if (typeof window.saveProfileToStorage === 'function') window.saveProfileToStorage();
+			return res;
+		};
+	});
+})();
+</script>
 
 </body>
 </html>
