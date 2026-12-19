@@ -2621,18 +2621,57 @@ flash_title()
 		startCustomTypewriter(html, codeStr.replace(/\r?\n/g, ' / '));
 	}
 
+	function stripMarkupClean(raw){
+		var s = String(raw || '').trim();
+		if (!s) return '';
+		var prev = '', i = 0;
+		while (s !== prev && i < 12) {
+			prev = s;
+			s = s.replace(/<\/?span\b[^>]*>/gi, '');
+			i++;
+		}
+		s = s.replace(/\[(?:b|c|[0-9a-fA-F]{6})\]/gi, '');
+		var vIdx = s.lastIndexOf('Ⓥ');
+		if (vIdx !== -1) s = s.slice(vIdx + 1);
+		return s.replace(/^[▁⌇\s]+/, '').replace(/\s+/g, ' ').trim();
+	}
+
 	function copyGeneratedNameCode(btnEl){
 		var outEl = document.getElementById('generatedNameCodeOut');
-		var text = outEl ? outEl.textContent.trim() : '';
-		if (!text) {
+		var raw = (outEl && outEl.textContent) ? outEl.textContent.trim() : '';
+		if (!raw) {
 			generateStyledName(false);
 			outEl = document.getElementById('generatedNameCodeOut');
-			text = outEl ? outEl.textContent.trim() : '';
+			raw = (outEl && outEl.textContent) ? outEl.textContent.trim() : '';
 		}
-		if (gifHighlightEnabled) {
-			text = '<span style="color: red; font-weight: bold; color:#FF0000;background: url(112.gif)">' + text + '</span>';
+		var clean = stripMarkupClean(raw) || raw;
+		var plainPayload = (gifHighlightEnabled ? '112.gif ' : '') + clean;
+		var htmlPayload =
+			(gifHighlightEnabled ? '<img src="112.gif" alt="112.gif" style="width:16px;height:16px;vertical-align:-3px;object-fit:contain;margin-right:3px;" />' : '') +
+			'<span style="color:#ff4ecd;font-weight:900;">' +
+			clean.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') +
+			'</span>';
+
+		function done(){
+			if (!btnEl) return;
+			var old = btnEl.textContent;
+			btnEl.textContent = 'Đã copy';
+			setTimeout(function(){ btnEl.textContent = old || 'Copy mã tên'; }, 1200);
 		}
-		copyTextWithFeedback(text, btnEl, 'Copy mã tên');
+
+		if (navigator.clipboard && window.ClipboardItem) {
+			try {
+				var item = new ClipboardItem({
+					'text/plain': new Blob([plainPayload], { type: 'text/plain' }),
+					'text/html': new Blob([htmlPayload], { type: 'text/html' })
+				});
+				navigator.clipboard.write([item]).then(done).catch(function(){
+					copyTextWithFeedback(plainPayload, btnEl, 'Copy mã tên');
+				});
+				return;
+			} catch (e) {}
+		}
+		copyTextWithFeedback(plainPayload, btnEl, 'Copy mã tên');
 	}
 
 	function move(){
@@ -3586,80 +3625,42 @@ function generateRandomFunnyPoem(){
 <script>
 (function(){
 	var RENAME_IDS = [
-		'inlineVipNameInput',
-		'inlineGuestNameInput',
-		'inlineOwnerNameInput',
-		'quickTierNameInput',
-		'quickRoleNameInput',
-		'profileNameInput',
-		'quickTierTitleInput',
-		'quickRoleTitleInput',
-		'profileTitleInput'
+		'inlineVipNameInput', 'inlineGuestNameInput', 'inlineOwnerNameInput',
+		'quickTierNameInput', 'quickRoleNameInput', 'quickRoleTitleInput',
+		'profileNameInput', 'profileTitleInput'
 	];
 
-	function unwrapOuterGifSpan(raw){
+	function cleanRenameInput(raw){
 		var s = String(raw || '').trim();
 		if (!s) return '';
-		var m = s.match(/^<span\b[^>]*>([\s\S]*)<\/span>$/i);
-		if (m && m[1].indexOf('<span') === -1) return m[1].trim();
-		return s;
-	}
-
-	function hasColorCode(str){
-		var s = String(str || '');
-		return /\[(?:b|c|[0-9a-fA-F]{6})\]/i.test(s) || /<span\b/i.test(s);
-	}
-
-	function renderColoredNameElement(el, rawValue){
-		if (!el) return;
-		var val = unwrapOuterGifSpan(rawValue);
-		if (!hasColorCode(val)) return;
-		if (typeof window.renderHexColorPreviewHtml === 'function') {
-			el.innerHTML = window.renderHexColorPreviewHtml(val);
+		var prev = '', i = 0;
+		while (s !== prev && i < 12) {
+			prev = s;
+			s = s.replace(/<\/?span\b[^>]*>/gi, '');
+			i++;
 		}
+		s = s.replace(/\[(?:b|c|[0-9a-fA-F]{6})\]/gi, '');
+		var vIdx = s.lastIndexOf('Ⓥ');
+		if (vIdx !== -1) s = s.slice(vIdx + 1);
+		return s.replace(/^[▁⌇\s]+/, '').replace(/\s+/g, ' ').trim();
 	}
 
 	RENAME_IDS.forEach(function(id){
 		var el = document.getElementById(id);
 		if (!el) return;
-		el.addEventListener('paste', function(){
-			var self = this;
-			setTimeout(function(){
-				var cleaned = unwrapOuterGifSpan(self.value);
-				if (cleaned) self.value = cleaned;
-				if (typeof window.saveProfileToStorage === 'function') window.saveProfileToStorage();
-			}, 0);
+		['paste', 'input', 'change'].forEach(function(ev){
+			el.addEventListener(ev, function(){
+				var self = this;
+				setTimeout(function(){
+					var v = self.value || '';
+					if (v.indexOf('<span') !== -1 || v.indexOf('Ⓥ') !== -1 || /\[(?:b|c|[0-9a-fA-F]{6})\]/i.test(v)) {
+						var cleaned = cleanRenameInput(v);
+						if (cleaned) self.value = cleaned;
+					}
+					if (typeof window.saveProfileToStorage === 'function') window.saveProfileToStorage();
+				}, 0);
+			});
 		});
-	});
-
-	var _renderProfileUI = window.renderProfileUI;
-	if (typeof _renderProfileUI === 'function') {
-		window.renderProfileUI = function(){
-			var res = _renderProfileUI.apply(this, arguments);
-			try {
-				var st = window.profileState || {};
-				var tKey = st.tier || 'VIP';
-				var vipRaw = (window.vipCustomNames && window.vipCustomNames[tKey]) || '';
-				var roleRaw = st.roleName || '';
-				var titleRaw = (st.tierTitles && st.tierTitles[tKey]) || '';
-
-				renderColoredNameElement(document.getElementById('vipCrownTag'), vipRaw || roleRaw);
-				renderColoredNameElement(document.getElementById('profileTierPill'), vipRaw);
-				renderColoredNameElement(document.getElementById('profileDisplayName'), roleRaw);
-				renderColoredNameElement(document.getElementById('profileTitleBadge'), titleRaw);
-			} catch (e) {}
-			return res;
-		};
-	}
-
-	['saveInlineRename', 'saveQuickRoleName', 'applyProfileInputs'].forEach(function(fnName){
-		var orig = window[fnName];
-		if (typeof orig !== 'function') return;
-		window[fnName] = function(){
-			var res = orig.apply(this, arguments);
-			if (typeof window.saveProfileToStorage === 'function') window.saveProfileToStorage();
-			return res;
-		};
 	});
 })();
 </script>
