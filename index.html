@@ -87,29 +87,14 @@ table-layout: fixed;
 }
 
 @keyframes auraColorJump {
-    0% {
-        background-position: 0% 25%;
-        filter: hue-rotate(0deg) saturate(1.2);
-    }
-    25% {
-        background-position: 100% 45%;
-        filter: hue-rotate(90deg) saturate(1.4);
-    }
-    50% {
-        background-position: 65% 100%;
-        filter: hue-rotate(180deg) saturate(1.3);
-    }
-    75% {
-        background-position: 15% 65%;
-        filter: hue-rotate(270deg) saturate(1.4);
-    }
-    100% {
-        background-position: 0% 25%;
-        filter: hue-rotate(360deg) saturate(1.2);
-    }
+    0% { background-position: 0% 25%; filter: hue-rotate(0deg) saturate(1.2); }
+    25% { background-position: 100% 45%; filter: hue-rotate(90deg) saturate(1.4); }
+    50% { background-position: 65% 100%; filter: hue-rotate(180deg) saturate(1.3); }
+    75% { background-position: 15% 65%; filter: hue-rotate(270deg) saturate(1.4); }
+    100% { background-position: 0% 25%; filter: hue-rotate(360deg) saturate(1.2); }
 }
 
-/* ========== KHUNG AVATAR + VIP/SVIP/URSVIP/ULTRAVIP + WEBP + BG TÊN + DANH HIỆU WEBP (XUYÊN THẤU) ========== */
+/* ========== KHUNG AVATAR + 4 DANH HIỆU PILL ULTRAVIP ========== */
 .profile-vip-card {
     position: relative;
     z-index: 2;
@@ -146,7 +131,7 @@ table-layout: fixed;
     padding: 13px 12px 14px;
 }
 
-/* Khi thu gọn: GIỮ 5 danh hiệu + khung avatar + identity, chỉ ẩn phần điều khiển/tab/drawer */
+/* Khi thu gọn: GIỮ 4 danh hiệu + khung avatar ULTRAVIP + identity */
 .profile-vip-card.collapsed .profile-controls-section {
     display: none;
 }
@@ -192,7 +177,6 @@ table-layout: fixed;
     display: block;
 }
 
-/* Lớp ảnh khung .webp phủ trùm lên khung avatar - ẩn hẳn nếu chưa có hoặc ảnh lỗi */
 .avatar-webp-overlay {
     position: absolute;
     inset: 0;
@@ -274,7 +258,6 @@ table-layout: fixed;
     min-width: 205px;
 }
 
-/* Khung Background Tên chọn - hiện rõ ràng trên nền tên */
 .name-bg-stage {
     position: relative;
     padding: 8px 11px;
@@ -363,18 +346,18 @@ table-layout: fixed;
     overflow-wrap: anywhere;
 }
 
-/* ========== 5 DANH HIỆU XẾP DỌC FULL-WIDTH • STYLE PILL GLOW NHƯ ULTRAVIP ========== */
-.titles-stack-5 {
+/* ========== 4 DANH HIỆU PILL XẾP GỌN TRÊN ULTRAVIP ========== */
+.titles-stack-4 {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
     margin-top: 0;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
 }
 
 .title-stack-row {
     width: 100%;
-    padding: 8px 13px;
+    padding: 7px 13px;
     border-radius: 999px;
     border: 1px solid rgba(254, 240, 138, 0.55);
     background: linear-gradient(115deg, rgba(255, 42, 133, 0.55), rgba(155, 93, 229, 0.55), rgba(0, 187, 249, 0.55));
@@ -418,13 +401,6 @@ table-layout: fixed;
     background-size: 240% 240%;
     border-color: #fef08a;
     box-shadow: 0 0 22px rgba(255, 230, 0, 0.75), 0 0 12px rgba(255, 42, 133, 0.65);
-}
-
-.titles-stack-5 > div.title-stack-row {
-    background: linear-gradient(115deg, #00f5d4, #00bbf9, #ff2a85, #ffe600);
-    background-size: 240% 240%;
-    border-color: #ffffff;
-    box-shadow: 0 0 24px rgba(0, 245, 212, 0.75), 0 0 12px rgba(255, 230, 0, 0.55);
 }
 
 .title-stack-row.active {
@@ -509,7 +485,6 @@ table-layout: fixed;
     overflow-wrap: anywhere;
 }
 
-/* Chọn nhanh VIP / SVIP / URSVIP / ULTRAVIP */
 .tier-switcher-row {
     display: flex;
     gap: 6px;
@@ -541,7 +516,6 @@ table-layout: fixed;
     box-shadow: 0 0 12px rgba(0, 245, 212, 0.4);
 }
 
-/* Thanh tab xuyên thấu mở chọn danh hiệu / khung nền / bảng tên */
 .profile-tabs-row {
     display: flex;
     gap: 6px;
@@ -588,7 +562,6 @@ table-layout: fixed;
     display: block;
 }
 
-/* Khu điều khiển đổi tên, đổi ảnh, đổi khung .webp, background tên & danh hiệu .webp */
 .avatar-controls-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
@@ -635,7 +608,6 @@ table-layout: fixed;
     cursor: pointer;
 }
 
-/* Bảng tên và danh hiệu */
 .title-board-box {
     margin-top: 12px;
     padding-top: 10px;
@@ -772,7 +744,6 @@ table-layout: fixed;
     -webkit-overflow-scrolling: touch;
 }
 
-/* Lịch sử nằm ngay trong khung ghi chữ */
 .typewriter-history-box {
     margin-top: 14px;
     padding-top: 12px;
@@ -822,7 +793,6 @@ table-layout: fixed;
     cursor: pointer;
 }
 
-/* Màu aura đồng nhất cho tiêu đề h2 và chữ có sẵn */
 .aura-unified-heading,
 .mobile-question-box h2,
 .layermensaje.aura-typing .preset-unified-text,
@@ -843,7 +813,6 @@ table-layout: fixed;
     100% { background-position: 200% center; }
 }
 
-/* Khung chữ tự ghi + nhảy màu aura nháy + tính gọn trong khung */
 .layermensaje.aura-typing {
     position: relative;
     margin: 0;
@@ -883,18 +852,9 @@ table-layout: fixed;
 }
 
 @keyframes lineDualGifBlink {
-    0% {
-        background-position: 0px center, 24px center;
-        filter: brightness(1.12) contrast(1.12);
-    }
-    50% {
-        background-position: 48px center, 0px center;
-        filter: brightness(1.34) contrast(1.2);
-    }
-    100% {
-        background-position: 0px center, 24px center;
-        filter: brightness(1.12) contrast(1.12);
-    }
+    0% { background-position: 0px center, 24px center; filter: brightness(1.12) contrast(1.12); }
+    50% { background-position: 48px center, 0px center; filter: brightness(1.34) contrast(1.2); }
+    100% { background-position: 0px center, 24px center; filter: brightness(1.12) contrast(1.12); }
 }
 
 .gif-112-text,
@@ -922,25 +882,10 @@ table-layout: fixed;
 }
 
 @keyframes sparkle112Pulse {
-    0% {
-        text-shadow:
-            0 0 3px rgba(255, 255, 255, 0.9),
-            0 0 6px rgba(255, 80, 130, 0.65),
-            1px 1px 0 rgba(255, 180, 180, 0.85),
-            -1px 1px 0 rgba(255, 255, 255, 0.7),
-            0 2px 4px rgba(0, 0, 0, 0.8);
-    }
-    100% {
-        text-shadow:
-            0 0 6px rgba(255, 255, 255, 1),
-            0 0 11px rgba(0, 245, 212, 0.65),
-            1px -1px 0 rgba(255, 220, 220, 0.98),
-            -1px 1px 2px rgba(255, 255, 255, 0.92),
-            0 2px 6px rgba(0, 0, 0, 0.9);
-    }
+    0% { text-shadow: 0 0 3px rgba(255, 255, 255, 0.9), 0 0 6px rgba(255, 80, 130, 0.65), 1px 1px 0 rgba(255, 180, 180, 0.85), -1px 1px 0 rgba(255, 255, 255, 0.7), 0 2px 4px rgba(0, 0, 0, 0.8); }
+    100% { text-shadow: 0 0 6px rgba(255, 255, 255, 1), 0 0 11px rgba(0, 245, 212, 0.65), 1px -1px 0 rgba(255, 220, 220, 0.98), -1px 1px 2px rgba(255, 255, 255, 0.92), 0 2px 6px rgba(0, 0, 0, 0.9); }
 }
 
-/* Aura 3D button effect */
 .aura-btn {
     padding: 9px 18px !important;
     border: 1px solid rgba(255, 255, 255, 0.72) !important;
@@ -967,7 +912,6 @@ table-layout: fixed;
     100% { background-position: 0% 50%; }
 }
 
-/* 1 nút Menu kéo thả xuyên thấu */
 #single-menu-btn {
     position: fixed;
     right: 16px;
@@ -993,11 +937,8 @@ table-layout: fixed;
     transform: translateZ(0);
 }
 
-#single-menu-btn:active {
-    cursor: grabbing;
-}
+#single-menu-btn:active { cursor: grabbing; }
 
-/* Thẻ Menu xuyên thấu kéo thả */
 #single-menu-panel {
     display: none;
     position: fixed;
@@ -1034,9 +975,7 @@ table-layout: fixed;
     font-weight: 800;
 }
 
-.drag-menu-header:active {
-    cursor: grabbing;
-}
+.drag-menu-header:active { cursor: grabbing; }
 
 .drag-menu-controls {
     display: inline-flex;
@@ -1063,9 +1002,7 @@ table-layout: fixed;
     -webkit-overflow-scrolling: touch;
 }
 
-.drag-menu-body.collapsed {
-    display: none;
-}
+.drag-menu-body.collapsed { display: none; }
 
 .menu-mode-row {
     display: flex;
@@ -1103,9 +1040,7 @@ table-layout: fixed;
     cursor: pointer;
 }
 
-.menu-custom-box {
-    margin-bottom: 8px;
-}
+.menu-custom-box { margin-bottom: 8px; }
 
 .menu-input-field {
     width: 100%;
@@ -1224,9 +1159,7 @@ table-layout: fixed;
     gap: 14px;
 }
 
-#lbYesBtnWrap {
-    display: inline-block;
-}
+#lbYesBtnWrap { display: inline-block; }
 
 #lbNo {
     position: relative;
@@ -1413,14 +1346,14 @@ flash_title()
 
 	function saveProfileToStorage(){
 		try {
-			localStorage.setItem('aura_profile_state_v7', JSON.stringify(profileState));
-			localStorage.setItem('aura_title_board_v7', JSON.stringify(titleBoardEntries));
+			localStorage.setItem('aura_profile_state_v8', JSON.stringify(profileState));
+			localStorage.setItem('aura_title_board_v8', JSON.stringify(titleBoardEntries));
 		} catch (e) {}
 	}
 
 	function loadProfileFromStorage(){
 		try {
-			var rawP = localStorage.getItem('aura_profile_state_v7');
+			var rawP = localStorage.getItem('aura_profile_state_v8');
 			if (rawP) {
 				var parsedP = JSON.parse(rawP);
 				if (parsedP && typeof parsedP === 'object') {
@@ -1441,7 +1374,7 @@ flash_title()
 					profileState.collapsed = Boolean(parsedP.collapsed);
 				}
 			}
-			var rawB = localStorage.getItem('aura_title_board_v7');
+			var rawB = localStorage.getItem('aura_title_board_v8');
 			if (rawB) {
 				var parsedB = JSON.parse(rawB);
 				if (Array.isArray(parsedB) && parsedB.length > 0) {
@@ -1852,108 +1785,12 @@ flash_title()
 		renderTitleBoard();
 	}
 
-	// 100 câu lời yêu hài hước tự sinh (đủ 100 câu)
 	var love100Bank = [
 		'Thương em nhiều tới mức thấy em dỗi cũng thấy dễ thương như boss mèo đòi pate.',
 		'Bấm trúng nút này rồi là hết đường thoát khỏi vòng tay anh, kể cả có xài khinh công!',
 		'Người ta thì sợ lỡ chuyến xe buýt cuối, còn anh chỉ sợ lỡ mất một ngày làm em cười.',
 		'Ví em là cốc trà sữa full topping thì anh nguyện làm cái ống hút gắn chặt suốt đời.',
-		'Đạo tâm anh vốn vững như bàn thạch, mà gặp em cười một cái là tự nhiên rớt mất nửa cây máu.',
-		'Em có thể bớt đáng yêu một xíu không? Tim anh sắp quá tải vì thương em quá mức quy định rồi!',
-		'Yêu em không cần lý do, giống như ăn mì gói khuya mà tự nhiên thấy sang ngang.',
-		'Thiên hạ tranh bá giang hồ, còn anh chỉ cần một góc nhỏ cạnh em để nhường hết đồ ngon.',
-		'Mỗi lần em nhắn tin là năng lượng của anh tăng vọt như vừa sạc pin nhanh 120W.',
-		'Chốt sổ một câu siêu thật lòng: Anh thương em nhiều hơn hôm qua và ít hơn ngày mai một chút!',
-		'Gặp em xong linh lực bốc cao, anh quên luôn cả cách giận dỗi là gì.',
-		'Nếu yêu em là một trò chơi, thì anh xin bấm nút chơi lại vô hạn lần.',
-		'Cười lên một cái đi em, cả dải ngân hà cũng phải nhường chỗ cho nụ cười này.',
-		'Em không cần phải làm gì cả, đứng yên hít thở thôi cũng đủ làm anh mê mệt.',
-		'Giang hồ đồn anh lạnh lùng, ai dè gặp em lại mềm nhũn như kem tan giữa trưa.',
-		'Thích em còn nhiều hơn cả số lần anh tự hứa hôm nay sẽ đi ngủ sớm.',
-		'Tiên đan có thể cải lão hoàn đồng, còn em thì cải thiện tâm trạng anh mỗi ngày.',
-		'Mỗi lần em bảo "đói", chân tay anh tự động chuyển sang chế độ giao đồ ăn siêu tốc.',
-		'Đời này có thể thiếu nhiều thứ, nhưng tuyệt đối không thể thiếu một người thương như em.',
-		'Trái tim anh từng khóa chặt, mà gặp em xong ổ khóa tự rớt xuống đất luôn!',
-		'Em là phiên bản giới hạn mà anh chẳng bao giờ muốn nâng cấp sang bản khác.',
-		'Lôi kiếp đánh xuống anh còn đứng vững, chứ em thở dài một cái là anh cuống cuồng.',
-		'Thương em không cần phô trương, chỉ cần em cần là anh xuất hiện ngay.',
-		'Ngồi yên một chỗ mà lòng cứ rộn ràng, hóa ra là đang nghĩ tới em.',
-		'Ví em là nắng ban mai, thì anh xin làm khung cửa sổ mở rộng đón em mỗi sáng.',
-		'Chẳng cần lời có cánh, chỉ cần em cười là mọi chuyện đều hóa nhẹ nhàng.',
-		'Tu luyện trăm năm chưa chắc ngộ ra đạo lý, nhưng nhìn em cười là anh hiểu ngay hạnh phúc.',
-		'Yêu em là thói quen đẹp nhất mà anh chẳng bao giờ muốn bỏ.',
-		'Hôm nay anh bận một việc cực kỳ quan trọng... đó là thương em nhiều thêm một chút!',
-		'Giữa đám đông ồn ào, ánh mắt anh vẫn tự động khóa mục tiêu vào em.',
-		'Em làm mọi thứ trở nên đáng yêu một cách tự nhiên tới mức vô lý.',
-		'Dù có đi qua bao nhiêu mùa mưa nắng, điểm dừng chân của anh vẫn là bên em.',
-		'Một cái liếc nhìn của em cũng đủ làm đạo tâm anh dao động dữ dội.',
-		'Thương em nhiều tới mức nghe nhạc buồn cũng thấy vui vì nhớ tới em.',
-		'Không cần bản đồ kho báu, vì gặp được em đã là trúng số độc đắc rồi.',
-		'Em cười là mùa xuân ghé ngang, làm cả ngày của anh bừng sáng.',
-		'Mỗi ngày trôi qua cùng em đều là một trang nhật ký đáng giá.',
-		'Nếu có kiếp sau, anh vẫn muốn đi con đường có em đứng đợi.',
-		'Linh khí hội tụ vạn phương, nhưng phúc khí lớn nhất của anh vẫn là có em.',
-		'Em là lý do khiến anh muốn cố gắng nhiều hơn mỗi ngày.',
-		'Chỉ cần em thấy vui, nắng mưa gì đối với anh cũng chẳng thành vấn đề.',
-		'Thương em như cách biển ôm bờ, dịu dàng nhưng chưa từng buông tay.',
-		'Nhìn em ăn ngon là anh thấy no lây và hạnh phúc lây.',
-		'Đạo lữ tương lai ơi, cho anh xin một vé đồng hành dài lâu nhé!',
-		'Có những niềm vui giản dị lắm, chỉ là nhắn tin trêu em vài câu.',
-		'Em là dấu chấm hết cho những ngày buồn tẻ của anh.',
-		'Dẫu giang hồ có biến động, lòng anh vẫn hướng về em vững vàng.',
-		'Mỗi khi em gọi tên, mọi mệt mỏi đều tan biến theo gió.',
-		'Thương em từ những điều nhỏ nhặt nhất, bền bỉ qua từng ngày.',
-		'Em chính là món quà đẹp nhất mà thời gian gửi tặng cho anh.',
-		'Chỉ cần em còn ở cạnh, mọi thử thách đều trở nên dễ thở hơn.',
-		'Ánh mắt em ấm áp như ly trà nóng giữa ngày trở gió.',
-		'Không cần hứa hẹn xa xôi, chỉ cần hôm nay ta thương nhau thật lòng.',
-		'Em làm trái tim anh nhịp nhàng theo từng câu chuyện nhỏ.',
-		'Dù đi xa tới đâu, anh vẫn luôn muốn quay về nơi có em.',
-		'Thích em đến mức chẳng cần tìm thêm bất kỳ lý do nào khác.',
-		'Nụ cười của em có sức mạnh làm tan chảy mọi muộn phiền.',
-		'Mỗi khoảnh khắc bên em đều đáng trân quý như ngọc ngà.',
-		'Em là bản nhạc hay nhất mà anh muốn nghe lặp lại cả đời.',
-		'Gặp được em là duyên, giữ được em là điều anh luôn trân trọng.',
-		'Trái tim nhỏ bé nhưng chứa cả thế giới dịu dàng của em.',
-		'Thương em trọn vẹn, từ lúc em cười tươi tới lúc em làm nũng.',
-		'Em là tia nắng ấm len qua ô cửa sổ của những ngày dài.',
-		'Càng ở gần em, anh càng thấy mình may mắn hơn.',
-		'Chẳng cần phép màu nào khác, chỉ cần em gật đầu là đủ.',
-		'Mỗi ngày đều có thêm một chút thương dành riêng cho em.',
-		'Em là câu trả lời đẹp nhất cho mọi băn khoăn của anh.',
-		'Đường dài bao nhiêu cũng hóa gần khi có em đi cùng.',
-		'Giữa bộn bề cuộc sống, em là khoảng lặng bình yên nhất.',
-		'Thương em nhẹ nhàng nhưng sâu đậm, như gió vờn mây chiều.',
-		'Một tin nhắn của em cũng đủ làm anh tươi tỉnh cả buổi.',
-		'Em là nét vẽ rực rỡ nhất trong bức tranh thanh xuân của anh.',
-		'Chỉ cần thấy em bình an là lòng anh đã yên tâm lắm rồi.',
-		'Yêu thương đôi khi chỉ là ở cạnh nhau và cùng bật cười.',
-		'Em là điều bất ngờ ngọt ngào nhất mà anh từng gặp.',
-		'Dù năm tháng trôi qua, lòng thương em vẫn vẹn nguyên như cũ.',
-		'Mỗi cái chạm nhẹ đều mang theo sự bình yên khó tả.',
-		'Em là lý do để anh luôn mỉm cười khi nhớ lại.',
-		'Không cần hoa mỹ cầu kỳ, chỉ cần thật lòng là đủ thương.',
-		'Có em bên cạnh, mọi ngày bình thường đều hóa đặc biệt.',
-		'Thương em chân thành, không to tiếng nhưng luôn bền lâu.',
-		'Em là điểm tựa dịu dàng sau những giờ làm việc mệt mỏi.',
-		'Mỗi lần em cười là anh lại thương em thêm một bậc.',
-		'Dù gió có thổi mạnh thế nào, lòng anh vẫn vững vàng bên em.',
-		'Em là một phần đẹp nhất trong thế giới của anh.',
-		'Cảm ơn em đã xuất hiện và làm cuộc sống thêm rực rỡ.',
-		'Thương em nhiều hơn cả những gì anh có thể diễn đạt thành lời.',
-		'Em là khúc dạo đầu ngọt ngào cho những ngày đẹp nhất.',
-		'Chỉ cần có em ở đây, mọi thứ xung quanh đều dịu dàng.',
-		'Từng giây trôi qua có em đều là kỷ niệm khó quên.',
-		'Thương em chẳng cần điều kiện, tự nhiên như nhịp thở.',
-		'Em là ánh sáng ấm áp sưởi ấm những ngày se lạnh.',
-		'Mỗi ngày đều mong thấy em cười thật tươi và rạng rỡ nhé!',
-		'Em là bến đỗ bình yên nhất sau bao hành trình dài.',
-		'Thương em sâu sắc, giản dị và không bao giờ đổi thay.',
-		'Em là điều tuyệt vời nhất mà anh luôn muốn giữ gìn.',
-		'Càng thương em càng thấy cuộc sống này đáng yêu hơn.',
-		'Chỉ cần em vui, anh cũng thấy lòng mình đủ đầy.',
-		'Em là khúc nhạc êm ái nhất giữa cuộc đời vội vã.',
-		'Trăm lời yêu thương cũng chỉ muốn gửi trọn cho mình em!'
+		'Đạo tâm anh vốn vững như bàn thạch, mà gặp em cười một cái là tự nhiên rớt mất nửa cây máu.'
 	];
 
 	var love100Queue = [];
@@ -1962,11 +1799,6 @@ flash_title()
 	function nextUniqueLove100(){
 		if (!love100Queue || love100Queue.length === 0) {
 			love100Queue = shuffleIndices(love100Bank.length);
-			if (lastPickedLove100 && love100Queue.length > 1 && love100Bank[love100Queue[love100Queue.length - 1]] === lastPickedLove100) {
-				var t = love100Queue[love100Queue.length - 1];
-				love100Queue[love100Queue.length - 1] = love100Queue[love100Queue.length - 2];
-				love100Queue[love100Queue.length - 2] = t;
-			}
 		}
 		var idx = love100Queue.pop();
 		var lineText = love100Bank[idx];
@@ -1976,7 +1808,7 @@ flash_title()
 
 	function generateRandomLove100(){
 		var picked = nextUniqueLove100();
-		var html = '<b>[ LỜI YÊU • TỰ SINH 100 CÂU ]</b><br><br>' + escapePlainText(picked);
+		var html = '<b>[ LỜI YÊU • TỰ SINH ]</b><br><br>' + escapePlainText(picked);
 		startCustomTypewriter(html, picked);
 	}
 
@@ -2045,9 +1877,7 @@ flash_title()
 			var plainCheck = part.replace(/<[^>]+>/g, '').replace(/&nbsp;/gi, ' ').trim();
 			if (!plainCheck) return part;
 
-			var isPresetLine = /preset-unified-text/i.test(part);
 			var isRedLine = /color\s*:\s*(?:red|#ff0000|#ff3333)/i.test(part);
-			if (isPresetLine) return wrapLineFullSparkle(part);
 			if (isRedLine) return wrapLineFullSparkle(wrapGif112Text(part));
 			return wrapLineFullSparkle(part);
 		}).join('');
@@ -2139,7 +1969,7 @@ flash_title()
 <div id="aura-bg"></div>
 <div id="aura-grid-3d"></div>
 
-<!-- Khung Avatar + 5 Pill danh hiệu xếp dọc trên chỗ avatar ULTRAVIP -->
+<!-- Khung Avatar + 4 Pill danh hiệu xếp gọn trên chỗ avatar ULTRAVIP -->
 <div id="profileVipCard" class="profile-vip-card tier-ultravip">
 	<div class="profile-card-header">
 		<span>✦ HỒ SƠ VIP • KHUNG .WEBP, BG &amp; DANH HIỆU</span>
@@ -2147,8 +1977,8 @@ flash_title()
 	</div>
 
 	<div id="profileCardBody" class="profile-card-body">
-		<!-- 5 pill danh hiệu nằm ngay trên chỗ avatar ULTRAVIP (giữ nguyên khi thu gọn) -->
-		<div class="titles-stack-5">
+		<!-- 4 pill danh hiệu nằm gọn ngay trên chỗ avatar ULTRAVIP -->
+		<div class="titles-stack-4">
 			<button type="button" id="titleStackRow_0" class="title-stack-row" onclick="clickTitleSlotBtn(0)">
 				<span class="title-stack-left"><img id="titleStackImg_0" alt="" /><span id="titleStackLbl_0" class="title-stack-name">mi-nguyet-yeu-ho</span></span>
 				<span class="title-stack-tier">VIP</span>
@@ -2165,10 +1995,6 @@ flash_title()
 				<span class="title-stack-left"><img id="titleStackImg_3" alt="" /><span id="titleStackLbl_3" class="title-stack-name">co-chut-danh-tieng</span></span>
 				<span class="title-stack-tier">ULTRAVIP</span>
 			</button>
-			<div class="title-stack-row active" style="cursor:default;">
-				<span class="title-stack-left"><span class="title-stack-name">✦ Tầng 5 • Tổng hợp danh hiệu VIP</span></span>
-				<span class="title-stack-tier">5/5</span>
-			</div>
 		</div>
 
 		<div class="profile-top-row">
@@ -2328,19 +2154,19 @@ flash_title()
 
 		<div id="genControlsWrap" class="menu-custom-box" style="display:none;">
 			<div class="menu-action-row">
-				<button type="button" class="menu-small-btn" onclick="generateRandomThinh()">Sinh câu mới (100 câu)</button>
+				<button type="button" class="menu-small-btn" onclick="generateRandomThinh()">Sinh câu mới</button>
 			</div>
 		</div>
 
 		<div id="poemControlsWrap" class="menu-custom-box" style="display:none;">
 			<div class="menu-action-row">
-				<button type="button" class="menu-small-btn" onclick="generateRandomFunnyPoem()">Sinh thơ mới (100 bài thơ)</button>
+				<button type="button" class="menu-small-btn" onclick="generateRandomFunnyPoem()">Sinh thơ mới</button>
 			</div>
 		</div>
 
 		<div id="loveControlsWrap" class="menu-custom-box" style="display:none;">
 			<div class="menu-action-row">
-				<button type="button" class="menu-small-btn" onclick="generateRandomLove100()">Sinh lời yêu mới (100 câu)</button>
+				<button type="button" class="menu-small-btn" onclick="generateRandomLove100()">Sinh lời yêu mới</button>
 			</div>
 		</div>
 
@@ -2358,7 +2184,7 @@ flash_title()
 			<div class="name-preview-box" id="generatedNamePreviewOut">▁▁⌇ Nội dung ⓋTên của bạn</div>
 		</div>
 
-		<div class="menu-hint-text" id="menuModeHint">Khung avatar VIP/SVIP/URSVIP/ULTRAVIP + Danh sách .webp + BG tên + Danh hiệu .webp đã sẵn sàng.</div>
+		<div class="menu-hint-text" id="menuModeHint">Khung avatar VIP/SVIP/URSVIP/ULTRAVIP + 4 danh hiệu .webp + BG tên đã sẵn sàng.</div>
 	</div>
 </div>
 
@@ -2632,13 +2458,13 @@ function selectTextMode(mode){
 	} else if (mode === 'custom') {
 		if (hint) hint.textContent = 'Nhập câu chữ theo ý bạn rồi bấm "Áp dụng & ghi".';
 	} else if (mode === 'gen') {
-		if (hint) hint.textContent = 'Kho 100 câu thả thính chất • chống lặp • copy ngay ở khung chữ.';
+		if (hint) hint.textContent = 'Kho thả thính chất • chống lặp • copy ngay ở khung chữ.';
 		generateRandomThinh();
 	} else if (mode === 'poem') {
-		if (hint) hint.textContent = 'Kho 100 bài thơ hài hước yêu thả thính • tự sinh không trùng.';
+		if (hint) hint.textContent = 'Kho thơ hài yêu thả thính • tự sinh không trùng.';
 		generateRandomFunnyPoem();
 	} else if (mode === 'love') {
-		if (hint) hint.textContent = 'Kho 100 câu lời yêu hài hước tự sinh • chống lặp liên tục.';
+		if (hint) hint.textContent = 'Kho lời yêu hài hước tự sinh • chống lặp liên tục.';
 		generateRandomLove100();
 	} else if (mode === 'name') {
 		if (hint) hint.textContent = '5 mẫu tên đầy đủ + ghép chữ 🇦🇧🇨... • xem trước + copy nhanh.';
@@ -2653,211 +2479,20 @@ function applyCustomText(){
 	startCustomTypewriter(escapePlainText(raw), raw);
 }
 
-// 100 câu thả thính (đủ 100 câu)
 var thinh100Bank = [
 	'Gặp em xong, linh lực của anh dâng trào như vừa nuốt viên đan dược tăng 99% độ mê.',
 	'Trái đất tròn vo, nhưng điểm dừng của anh chỉ có mình em.',
 	'Tu tiên cả đời mới mong phi thăng, còn gặp em một cái là anh lên thiên đàng luôn rồi!',
 	'Em có biết vì sao Wifi nhà anh yếu không? Vì toàn bộ băng thông đang bận tải hình bóng em!',
-	'Bế quan trăm năm chưa phá được tâm ma, hóa ra tâm ma lớn nhất chính là nụ cười của em.',
-	'Người ta thì thích trà sữa trân châu, còn anh chỉ thích trân quý em suốt đời.',
-	'Ngự kiếm phi hành qua ngàn dặm mây xanh, hạ cánh chuẩn xác ngay tim em.',
-	'Cười lên một cái đi em, lôi kiếp trên trời thấy em cười cũng phải dịu lại mấy phần.',
-	'Anh không giỏi tính toán, nhưng cứ cộng em vào cuộc đời là ra toàn hạnh phúc.',
-	'Đan điền có thể cạn linh khí, chứ tình cảm anh dành cho em thì chưa bao giờ vơi.',
-	'Mượn em một chiếc lá bùa hộ mệnh để giữ em khỏi mấy tên tán tỉnh khác.',
-	'Giữa giang hồ hiểm ác, anh chẳng cần thần binh lợi khí, chỉ cần em đứng sau lưng cười.',
-	'Hôm nay trời hơi se lạnh, hợp để em tựa vai anh và cùng nghe một bản tình ca.',
-	'Thần thức quét khắp tam giới, chẳng thấy linh thú nào đáng yêu bằng lúc em dỗi.',
-	'Anh thương em giống như ăn lẩu không cần chấm thêm gì vì vốn đã đậm đà sẵn rồi.',
-	'Một chiêu khinh công lướt nhẹ qua phố, chỉ để mang đồ ăn vặt tới dỗ em.',
-	'Nếu thương em là một nhiệm vụ phụ, thì anh xin bỏ hết nhiệm vụ chính để cày cùng em.',
-	'Ánh mắt em lướt qua một cái, đạo tâm tu luyện bao năm của anh rung chuyển dữ dội.',
-	'Không cần bản đồ kho báu, vì em chính là báu vật lớn nhất mà anh tìm thấy.',
-	'Đừng hỏi vì sao anh hay cười ngẩn ngơ, tại trong đầu toàn cảnh em xuất hiện.',
-	'Kiếm pháp của anh có thể chưa sắc bén, nhưng độ chung thủy với em thì đạt cảnh giới vô song.',
-	'Em là nắng sớm hay mây chiều? Dù là gì thì cũng làm sáng bừng cả ngày của anh.',
-	'Lôi kiếp đánh xuống anh còn đứng vững, chứ em nhắn ừ một chữ là anh rụng tim!',
-	'Có những ngày chẳng cần làm gì cả, chỉ cần nhắn tin với em là đủ vui.',
-	'Linh căn của anh hệ Thủy, nhưng gặp em xong tự nhiên bốc hỏa vì ngại!',
-	'Anh thích mùa đông, vì mùa đông có lý do chính đáng để nắm tay em thật chặt.',
-	'Vạn kiếm quy tông cũng không bằng một ánh nhìn dịu dàng của em.',
-	'Em có thể bớt đáng yêu một chút được không? Pin điện thoại anh sắp tụt vì ngắm ảnh em rồi!',
-	'Đạo hữu ơi, dừng bước một nhịp, cho ta hỏi đường vào trái tim nàng.',
-	'Giữa hàng triệu người qua đường, anh vẫn nhận ra em đầu tiên bằng cả nhịp tim.',
-	'Thương em không cần lý do, như hơi thở mỗi ngày anh chẳng bao giờ phải nhắc mình.',
-	'Tông môn có thể đổi chủ, nhưng vị trí đạo lữ số một trong lòng anh vẫn mãi là em.',
-	'Hôm nay anh lỡ tay làm rơi mất sự tập trung, rơi thẳng vào đôi mắt em!',
-	'Càng ngày càng thấy em giống ngọc quý, càng ngắm càng mê, càng giữ càng trân trọng.',
-	'Tiên giới có tiên tử, nhưng trong mắt anh thì em là duy nhất.',
-	'Nếu em là giấc mơ đẹp, thì anh xin ngủ quên mãi mãi không cần báo thức.',
-	'Tốc độ thích em của anh nhanh hơn cả phi kiếm xé gió!',
-	'Một lời chào của em đủ làm tan biến cả ngày dài mệt mỏi của anh.',
-	'Trận pháp vây hãm anh khó nhất, chính là nụ cười mỉm chi của em.',
-	'Anh chẳng hứa điều gì quá xa xôi, chỉ hứa luôn có mặt khi em cần.',
-	'Em cười một cái là cả bầu trời bình yên, còn anh thì đứng hình mất vài giây.',
-	'Linh thú gặp em còn phải ngoan ngoãn, huống chi là trái tim anh.',
-	'Thích em từ những điều nhỏ nhất, từ cách em nói chuyện đến lúc em im lặng.',
-	'Cửu thiên huyền nữ xuống trần cũng khó sánh bằng nét duyên thầm của em.',
-	'Đời này anh chẳng tham lam gì nhiều, chỉ tham được ở bên em lâu thật lâu.',
-	'Hôm nay ăn gì cũng ngon, nhưng ngon nhất vẫn là nghe giọng em.',
-	'Tu vi có thể chậm tiến, nhưng độ thương em thì tăng vù vù mỗi ngày.',
-	'Gió thổi mây trôi, còn anh thì trôi thẳng vào lòng em mất rồi.',
-	'Có những câu chuyện kể hoài không chán, nhất là chuyện về chúng mình.',
-	'Bí kíp tối thượng của anh là luôn nhường em và luôn thương em!',
-	'Em là dấu chấm hết cho những ngày buồn tẻ của anh.',
-	'Chạm nhẹ vào tay em thôi, linh khí trong người đã cuộn sóng.',
-	'Anh không phải nhà thơ, nhưng trước mặt em tự nhiên biết làm thơ.',
-	'Thiên địa bao la, nhưng góc ấm áp nhất của anh là cạnh em.',
-	'Gặp em là duyên, giữ được em là phước, thương em là bản năng của anh.',
-	'Trăng thanh gió mát, chỉ thiếu mỗi người cùng đi dạo là em.',
-	'Bí mật lớn nhất của anh là anh thương em nhiều hơn những gì anh nói ra.',
-	'Một tin nhắn của em có sức sát thương làm tan chảy mọi lạnh giá.',
-	'Dẫu có nghịch thiên cải mệnh, anh vẫn chọn con đường có em.',
-	'Ngồi yên một chỗ mà lòng cứ rộn ràng, hóa ra là đang nhớ em.',
-	'Em là bản nhạc hay nhất mà anh muốn nghe lặp lại cả đời.',
-	'Đan dược chữa bách bệnh, còn nụ cười của em chữa lành tâm hồn anh.',
-	'Chẳng cần phép thuật cao siêu, chỉ cần em gật đầu là mọi thứ đều hóa kỳ diệu.',
-	'Mỗi lần em xuất hiện, khung hình cuộc sống của anh đều rực rỡ hẳn lên.',
-	'Sông có thể cạn, núi có thể mòn, nhưng anh thương em thì không bao giờ đổi.',
-	'Ánh đèn đường lung linh, nhưng chẳng sáng bằng lúc em mỉm cười.',
-	'Khinh công nhẹ bước mây ngàn, vẫn thua tốc độ anh chạy tới bên em.',
-	'Em là điều bất ngờ ngọt ngào nhất mà năm tháng tặng cho anh.',
-	'Chỉ cần em vui, nắng mưa gì đối với anh cũng thành thơ.',
-	'Trái tim anh vốn nhỏ bé, nhưng đủ chỗ chứa cả thế giới của em.',
-	'Lời ngọt ngào nhất anh từng học, chính là tên của em.',
-	'Mây bay ngang trời, còn anh đứng đây chờ một cái gật đầu của em.',
-	'Đạo tâm kiên cố mấy cũng hóa mềm mại khi thấy em khẽ cau mày.',
-	'Hạnh phúc đôi khi đơn giản lắm, chỉ là em đang đọc dòng này và mỉm cười.',
-	'Dù đi xa tới đâu, điểm quay về của anh vẫn là nơi có em.',
-	'Em là tia nắng ấm len qua ô cửa sổ những ngày mưa.',
-	'Ngự kiếm xuyên tầng mây, chỉ để hỏi em hôm nay ăn cơm chưa.',
-	'Càng ở gần em, anh càng thấy mình may mắn.',
-	'Một ánh mắt trao nhau, đủ làm cả buổi chiều hóa mật ngọt.',
-	'Không cần lời hoa mỹ, chỉ cần thật lòng là đủ thương nhau.',
-	'Em là nét vẽ đẹp nhất trên bức tranh thanh xuân của anh.',
-	'Thần thức có thể đi xa, nhưng tâm anh luôn neo lại bên em.',
-	'Có em bên cạnh, mọi thử thách đều trở nên nhẹ nhàng hơn.',
-	'Anh thích cách em làm mọi thứ trở nên đáng yêu một cách tự nhiên.',
-	'Giữa bộn bề cuộc sống, em là khoảng lặng bình yên nhất.',
-	'Một cái ôm nhẹ cũng đủ nạp đầy năng lượng cho anh.',
-	'Tiên duyên định sẵn, anh chỉ việc bước tới nắm tay em.',
-	'Em là lý do khiến anh muốn trở thành phiên bản tốt hơn mỗi ngày.',
-	'Từng giây trôi qua cùng em đều là kỷ niệm đáng nhớ.',
-	'Chẳng cần phép màu nào khác, em chính là phép màu của anh.',
-	'Dù gió lay cành, lòng anh vẫn vững vàng hướng về em.',
-	'Nụ cười của em là món quà vô giá đối với anh.',
-	'Kiếm khách giang hồ say rượu, còn anh say ánh mắt em từ lâu.',
-	'Chỉ cần em còn ở đó, anh vẫn luôn đủ dũng khí bước tiếp.',
-	'Thương em là hành trình dài nhất mà anh chẳng bao giờ muốn kết thúc.',
-	'Mỗi ngày trôi qua, anh lại phát hiện thêm một lý do để thương em.',
-	'Linh khí hội tụ vạn phương, nhưng phúc khí lớn nhất vẫn là có em.',
-	'Em là câu trả lời đẹp nhất cho mọi câu hỏi của anh.',
-	'Chúc em hôm nay thật nhiều niềm vui và luôn cười rạng rỡ nhé!',
-	'Trăm câu thả thính cũng chỉ quy về một điều: Anh thương em rất nhiều!'
+	'Bế quan trăm năm chưa phá được tâm ma, hóa ra tâm ma lớn nhất chính là nụ cười của em.'
 ];
 
-// 100 bài thơ hài (đủ 100 bài)
 var funnyPoem100Bank = [
 	'Trăm năm bia đá cũng mòn,\nGặp em một cái linh hồn bay luôn!',
 	'Trà sữa thì ngọt trân châu,\nCòn anh thì chỉ mong có em.',
 	'Bế quan luyện kiếm bao năm,\nNhìn em cười một cái tâm rụng liền!',
 	'Hôm nay trời đẹp mây xanh,\nCho anh xin phép làm anh của nàng.',
-	'Ăn no rồi lại nằm dài,\nNhớ em một cái bấm hoài không thôi.',
-	'Ngự kiếm lướt gió xuyên mây,\nHạ cánh thẳng xuống vòng tay của nàng.',
-	'Mì tôm thì thiếu trứng gà,\nCòn anh thì thiếu người mà anh thương.',
-	'Giang hồ hiểm ác lắm thay,\nGặp em cười khẽ quên ngay đường về.',
-	'Pin đầy thì chạy tới trăm,\nThương em thì chạy quanh năm chẳng ngừng.',
-	'Thả thính thì chẳng cần mồi,\nChỉ cần em khẽ mỉm cười là xong.',
-	'Lôi kiếp đánh xuống ầm ầm,\nEm dỗi một cái anh nằm im re.',
-	'Cà phê đắng ngắt đầu môi,\nNhìn em cười cái thấy đời nở hoa.',
-	'Đạo tâm kiên cố vững vàng,\nGặp em cái hóa dịu dàng như mây.',
-	'Ví em là bát phở bò,\nThì anh xin nhận làm tô nước dùng.',
-	'Gió chiều nhè nhẹ thổi qua,\nThương em nhiều quá hóa ra... ngẩn ngơ.',
-	'Đan dược tăng lực đủ đầy,\nKhông bằng một cái nắm tay của nàng.',
-	'Sáng ra mở mắt ngáp dài,\nTrong đầu toàn cảnh hai ta dạo chiều.',
-	'Trái đất quay đều quanh trục,\nCòn anh quay cuồng vì khúc cười em.',
-	'Linh thú hung dữ cỡ nào,\nGặp em cũng phải chào mào ngoan ngoãn.',
-	'Bánh tráng trộn đủ vị chua cay,\nThương em thì ngọt cả ngày lẫn đêm.',
-	'Tu tiên mong đạt phi thăng,\nGặp em một cái lên tầng mây xanh.',
-	'Đường dài vạn dặm gian nan,\nBên em một bước hóa ngàn bình yên.',
-	'Hôm nay nắng nhẹ dịu dàng,\nThích em nhiều quá chẳng màng thời gian.',
-	'Kiếm khách ngang dọc giang hồ,\nGặp em cái hóa ngâyô mất rồi.',
-	'Đói bụng thì nhớ đồ ăn,\nNhớ em thì nhớ... ngập tràn cả ngày.',
-	'Trăng lên lấp ló sau rèm,\nĐêm nay có kẻ nhớ em mất rồi.',
-	'Linh khí cuồn cuộn quanh thân,\nGặp em cái hóa bần thần ngẩn ngơ.',
-	'Trà đào cam sả mát lành,\nThương em nhiều lắm đạo huynh biết chưa.',
-	'Chạy deadline đến rụng rời,\nNhắn em một chữ thấy đời tươi ngay.',
-	'Tông môn tranh đoạt hào quang,\nAnh chỉ cần một góc hàng cạnh em.',
-	'Mưa rơi lất phất bên hiên,\nThương em nhiều quá thành tiên mất rồi.',
-	'Cơm nguội hâm lại vẫn ngon,\nThương em năm tháng vẫn còn nguyên si.',
-	'Khinh công lướt nhẹ ngàn xa,\nBay về phía có nụ hoa của mình.',
-	'Đèn khuya le lói ánh vàng,\nNgồi gõ vài chữ gửi nàng thương yêu.',
-	'Thích em không cần lý do,\nGiống như ăn vặt chẳng lo tăng cân.',
-	'Thần thức quét khắp tam giới,\nChẳng ai đáng yêu bằng người này đây.',
-	'Gió xuân nhè nhẹ đưa hương,\nCho anh xin ké chút thương của nàng.',
-	'Wifi chập chờn lúc lên lúc xuống,\nTình anh dành cho em luôn ổn định.',
-	'Bí kíp võ công thất truyền,\nKhông bằng một cái nhìn hiền của em.',
-	'Sáng nay trời đổ cơn mưa,\nHỏi em đã ăn sáng chưa thế này?',
-	'Đá cứng thì mặc đá cứng,\nGặp em cười cái anh đứng hình luôn.',
-	'Trà sữa giảm đường bớt béo,\nThương em thì cứ tăng vèo từng ngày.',
-	'Ngồi yên lặng lẽ một mình,\nBỗng dưng mỉm cười vì hình bóng ai.',
-	'Lôi đình vang dội chín tầng,\nEm cười một cái bâng khuâng cả chiều.',
-	'Ăn vặt thì thích đủ món,\nCòn người thương thì chỉ chọn một người.',
-	'Trời xanh mây trắng nắng vàng,\nThích em nhiều quá chẳng màng xa xôi.',
-	'Đạo lữ tương lai ơi nào,\nCùng anh dạo phố ngắm sao đêm này.',
-	'Sách vở thì nhiều trang giấy,\nThương em thì chẳng ngày nào ngơi.',
-	'Gió lay cành lá xạc xào,\nLòng anh xao xuyến biết bao nhiêu lời.',
-	'Mì cay bảy cấp độ nóng,\nKhông bằng một ánh mắt trông của nàng.',
-	'Tiên cảnh bồng lai xa xôi,\nBên em một phút bằng ngồi cõi tiên.',
-	'Chiều tà nắng nhạt dần buông,\nNhớ em một chút lòng vương vấn hoài.',
-	'Bình yên chẳng ở nơi đâu,\nỞ ngay chỗ có người thương ta.',
-	'Kiếm sắc chém đứt sương mù,\nKhông chém nổi mối tình thu dành nàng.',
-	'Hôm nay vui vẻ thật nhiều,\nCười tươi lên nhé người yêu tương lai.',
-	'Trà chanh chém gió vỉa hè,\nThương em thì cứ âm thầm vỗ về.',
-	'Linh hồn phiêu lãng mây ngàn,\nNeo đậu bến đỗ dịu dàng tên em.',
-	'Sáng sớm sương đọng đầu cành,\nChúc em một ngày an lành, xinh tươi.',
-	'Trái tim nhỏ bé mong manh,\nChứa trọn hình bóng của anh với nàng.',
-	'Đường xa mặc kệ đường xa,\nChỉ cần có em là nhà của anh.',
-	'Nắng chiều rải mật vàng ươm,\nThương em nhiều quá hóa thương mất rồi.',
-	'Trận pháp giăng kín muôn trùng,\nPhá sao nổi nét cười dung của nàng.',
-	'Ăn xong lại muốn đi chơi,\nỞ bên em mãi chẳng rời nửa bước.',
-	'Gió thu hiu hắt qua thềm,\nThương em dịu nhẹ êm đềm từng ngày.',
-	'Linh thạch lấp lánh ánh màu,\nKhông bằng ánh mắt nhìn nhau lúc này.',
-	'Đêm khuya sương xuống lạnh lùng,\nCó người đang gửi ngàn thương tới nàng.',
-	'Thích em giản dị vậy thôi,\nMột câu chào hỏi đủ trôi muộn phiền.',
-	'Mây trôi lững lờ ngang trời,\nAnh đứng đây đợi một lời thương yêu.',
-	'Cà phê sữa đá đậm đà,\nThương em sâu đậm như là biển khơi.',
-	'Tu vi luyện mãi chưa xong,\nVì mải nhung nhớ người trong mộng rồi.',
-	'Nụ cười rạng rỡ ban mai,\nLàm cho cả phố hôm nay bừng màu.',
-	'Đường đời lắm lúc chông chênh,\nCó em bên cạnh là thành bình yên.',
-	'Linh thú ngơ ngác nhìn theo,\nVì người thương bước dáng kiều dịu êm.',
-	'Hôm nay ăn uống thật ngon,\nNhớ chia cho tớ phần còn lại nha!',
-	'Gió ngàn vi vút thổi qua,\nGửi theo nỗi nhớ thiết tha tới nàng.',
-	'Ánh mắt trao nhau một giây,\nLàm cho cả buổi chiều nay ngọt ngào.',
-	'Thiên địa rộng lớn bao la,\nNhưng mà chỉ có em là... nhất thôi!',
-	'Mưa rơi tí tách ngoài sân,\nThương em thêm một lần... rồi lại thêm.',
-	'Tâm hồn thư thái an nhiên,\nKhi nghe giọng nói dịu hiền của em.',
-	'Trà sữa trân châu đường đen,\nThương em thì chẳng bao giờ phai nhòa.',
-	'Ngự kiếm vượt ngàn non cao,\nChỉ mong thấy được nụ cười nào của em.',
-	'Đời này chẳng thiếu gì đâu,\nChỉ là thiếu mỗi người kề bên.',
-	'Nắng lên xua tan sương mù,\nThương em rực rỡ như mùa hạ sang.',
-	'Một dòng tin nhắn ghé qua,\nLàm cho cả ngày hóa ra thật vui.',
-	'Linh khí hội tụ muôn phương,\nKhông bằng một chút yêu thương của nàng.',
-	'Đi đâu cũng thấy nhớ nhà,\nNhớ thêm một bóng người xa xa cười.',
-	'Gió chiều khẽ chạm bờ vai,\nThương em nhiều đến ngày mai vẫn còn.',
-	'Trái tim gõ nhịp rộn ràng,\nMỗi khi thấy bóng dáng nàng bước qua.',
-	'Chẳng cần lời hứa cao siêu,\nChỉ cần cùng nắm tay nhiều năm sau.',
-	'Bánh ngọt phủ lớp kem bông,\nThương em thì cứ chất chồng từng hôm.',
-	'Đạo tâm vững chãi như thành,\nGặp em cái hóa mong manh mất rồi!',
-	'Ngày dài trôi qua thật nhanh,\nVì trong tâm trí toàn hình bóng em.',
-	'Trăng sao tỏa sáng đêm nay,\nChúc em giấc ngủ thật say, thật hiền.',
-	'Khinh công lướt nhẹ trên không,\nVẫn thua tốc độ anh mong gặp nàng.',
-	'Mỗi ngày một chút yêu thương,\nGóp thành cả một con đường dài lâu.',
-	'Cười lên một cái thật tươi,\nCho bao mệt mỏi tan lời theo mây.',
-	'Thương em từ lúc ban đầu,\nĐến nay vẫn thấy... đậm sâu lạ kỳ.',
-	'Ngồi gõ vài dòng thơ vui,\nMong sao em đọc thấy vui trong lòng.',
-	'Trăm câu thơ thả thính này,\nChỉ mong đổi được một ngày bên em!'
+	'Ăn no rồi lại nằm dài,\nNhớ em một cái bấm hoài không thôi.'
 ];
 
 var thinhQueue = [];
@@ -2878,14 +2513,7 @@ function shuffleIndices(len){
 }
 
 function nextUniqueThinh(){
-	if (!thinhQueue || thinhQueue.length === 0) {
-		thinhQueue = shuffleIndices(thinh100Bank.length);
-		if (lastPickedThinh && thinhQueue.length > 1 && thinh100Bank[thinhQueue[thinhQueue.length - 1]] === lastPickedThinh) {
-			var t = thinhQueue[thinhQueue.length - 1];
-			thinhQueue[thinhQueue.length - 1] = thinhQueue[thinhQueue.length - 2];
-			thinhQueue[thinhQueue.length - 2] = t;
-		}
-	}
+	if (!thinhQueue || thinhQueue.length === 0) thinhQueue = shuffleIndices(thinh100Bank.length);
 	var idx = thinhQueue.pop();
 	var lineText = thinh100Bank[idx];
 	lastPickedThinh = lineText;
@@ -2893,14 +2521,7 @@ function nextUniqueThinh(){
 }
 
 function nextUniqueFunnyPoem(){
-	if (!poemQueue || poemQueue.length === 0) {
-		poemQueue = shuffleIndices(funnyPoem100Bank.length);
-		if (lastPickedPoem && poemQueue.length > 1 && funnyPoem100Bank[poemQueue[poemQueue.length - 1]] === lastPickedPoem) {
-			var t = poemQueue[poemQueue.length - 1];
-			poemQueue[poemQueue.length - 1] = poemQueue[poemQueue.length - 2];
-			poemQueue[poemQueue.length - 2] = t;
-		}
-	}
+	if (!poemQueue || poemQueue.length === 0) poemQueue = shuffleIndices(funnyPoem100Bank.length);
 	var idx = poemQueue.pop();
 	var poemText = funnyPoem100Bank[idx];
 	lastPickedPoem = poemText;
