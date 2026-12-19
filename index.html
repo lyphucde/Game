@@ -58,7 +58,7 @@ table-layout: fixed;
     height:100%;
 }
 
-/* Aura 3D Era Background - Nhảy màu aura nháy */
+/* Aura 3D Era Background */
 #aura-bg {
     position: fixed;
     inset: -6%;
@@ -132,7 +132,6 @@ table-layout: fixed;
     padding: 18px 12px 14px;
 }
 
-/* Khi thu gọn: GIỮ khung avatar có danh hiệu xoay 1s + identity */
 .profile-vip-card.collapsed .profile-controls-section {
     display: none;
 }
@@ -161,7 +160,7 @@ table-layout: fixed;
     left: 50%;
     transform: translateX(-50%);
     z-index: 6;
-    max-width: 188px;
+    max-width: 196px;
     padding: 4px 10px;
     border-radius: 999px;
     border: 1px solid #fef08a;
@@ -399,56 +398,40 @@ table-layout: fixed;
     overflow-wrap: anywhere;
 }
 
-.selected-asset-banner {
+.selected-asset-banner, .selected-bg-banner, .selected-title-banner {
     display: block;
     padding: 7px 11px;
     margin-top: 7px;
     border-radius: 10px;
+    font-size: 12px;
+    font-weight: 800;
+    font-family: Consolas, Monaco, monospace;
+    overflow-wrap: anywhere;
+}
+.selected-asset-banner {
     background: rgba(0, 245, 212, 0.12);
     border: 1px solid rgba(0, 245, 212, 0.45);
     color: #99f6e4;
-    font-size: 12px;
-    font-weight: 800;
-    font-family: Consolas, Monaco, monospace;
-    overflow-wrap: anywhere;
 }
-
 .selected-bg-banner {
-    display: block;
-    padding: 7px 11px;
-    margin-top: 7px;
-    border-radius: 10px;
     background: rgba(255, 121, 198, 0.14);
     border: 1px solid rgba(255, 121, 198, 0.48);
     color: #fbcfe8;
-    font-size: 12px;
-    font-weight: 800;
-    font-family: Consolas, Monaco, monospace;
-    overflow-wrap: anywhere;
 }
-
 .selected-title-banner {
-    display: block;
-    padding: 7px 11px;
-    margin-top: 7px;
-    border-radius: 10px;
     background: rgba(253, 224, 71, 0.14);
     border: 1px solid rgba(253, 224, 71, 0.48);
     color: #fef08a;
-    font-size: 12px;
-    font-weight: 800;
-    font-family: Consolas, Monaco, monospace;
-    overflow-wrap: anywhere;
 }
 
-.tier-switcher-row {
+.tier-switcher-row, .profile-tabs-row {
     display: flex;
     gap: 6px;
     flex-wrap: nowrap;
     margin-top: 10px;
 }
 
-.tier-btn {
+.tier-btn, .profile-tab-btn {
     flex: 1 1 0;
     min-width: 0;
     padding: 7px 6px;
@@ -465,42 +448,11 @@ table-layout: fixed;
     text-overflow: ellipsis;
 }
 
-.tier-btn.active {
+.tier-btn.active, .profile-tab-btn.active {
     color: #ffffff;
     border-color: #ffffff;
     background: linear-gradient(120deg, rgba(255, 42, 133, 0.75), rgba(0, 187, 249, 0.75));
     box-shadow: 0 0 12px rgba(0, 245, 212, 0.4);
-}
-
-.profile-tabs-row {
-    display: flex;
-    gap: 6px;
-    flex-wrap: nowrap;
-    margin-top: 10px;
-}
-
-.profile-tab-btn {
-    flex: 1 1 0;
-    min-width: 0;
-    padding: 6px 6px;
-    border-radius: 8px;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    background: rgba(20, 14, 44, 0.42);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    color: #e2e8f0;
-    font-size: 11px;
-    font-weight: 800;
-    cursor: pointer;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.profile-tab-btn.active {
-    background: linear-gradient(120deg, rgba(255, 42, 133, 0.72), rgba(0, 187, 249, 0.72));
-    border-color: #ffffff;
-    color: #ffffff;
 }
 
 .profile-drawer-panel {
@@ -513,10 +465,7 @@ table-layout: fixed;
     -webkit-backdrop-filter: blur(14px);
     border: 1px solid rgba(255, 255, 255, 0.3);
 }
-
-.profile-drawer-panel.open {
-    display: block;
-}
+.profile-drawer-panel.open { display: block; }
 
 .avatar-controls-grid {
     display: grid;
@@ -529,8 +478,6 @@ table-layout: fixed;
     padding: 8px 9px;
     border-radius: 10px;
     background: rgba(20, 14, 44, 0.45);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.18);
 }
 
@@ -621,7 +568,7 @@ table-layout: fixed;
     flex-shrink: 0;
 }
 
-/* Khung 3D Kỷ Nguyên Aura cho phần chữ tự ghi */
+/* Typewriter frame */
 .typewriter-frame {
     position: relative;
     margin: 10px auto 24px;
@@ -665,13 +612,6 @@ table-layout: fixed;
     flex-shrink: 0;
     border-radius: 50%;
     background: linear-gradient(120deg, #ff2a85, #ffe600, #00f5d4);
-}
-
-.typewriter-tools {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    flex-shrink: 0;
 }
 
 .typewriter-copy-btn {
@@ -822,11 +762,6 @@ table-layout: fixed;
     color: #FF0000 !important;
     font-weight: bold !important;
     background: transparent !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    border: none !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
     text-shadow:
         0 0 3px rgba(255, 255, 255, 0.96),
         0 0 7px rgba(255, 90, 140, 0.75),
@@ -857,10 +792,7 @@ table-layout: fixed;
     animation: auraBtnFlow 4.2s linear infinite !important;
     transform: translateZ(0);
 }
-
-.aura-btn:active {
-    transform: translateY(2px) translateZ(0) !important;
-}
+.aura-btn:active { transform: translateY(2px) translateZ(0) !important; }
 
 @keyframes auraBtnFlow {
     0% { background-position: 0% 50%; }
@@ -883,17 +815,12 @@ table-layout: fixed;
     color: #ffffff;
     font-size: 13px;
     font-weight: 800;
-    letter-spacing: 0.4px;
     cursor: grab;
     user-select: none;
-    -webkit-user-select: none;
     touch-action: none;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
     animation: auraBtnFlow 4.2s linear infinite;
-    transform: translateZ(0);
 }
-
-#single-menu-btn:active { cursor: grabbing; }
 
 #single-menu-panel {
     display: none;
@@ -909,11 +836,10 @@ table-layout: fixed;
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border: 1px solid rgba(255, 255, 255, 0.34);
-    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
     color: #ffffff;
     font-family: Arial, sans-serif;
     overflow: hidden;
-    transform: translateZ(0);
 }
 
 .drag-menu-header {
@@ -925,19 +851,12 @@ table-layout: fixed;
     border-bottom: 1px solid rgba(255, 255, 255, 0.18);
     cursor: grab;
     user-select: none;
-    -webkit-user-select: none;
     touch-action: none;
     font-size: 12.5px;
     font-weight: 800;
 }
 
-.drag-menu-header:active { cursor: grabbing; }
-
-.drag-menu-controls {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-}
+.drag-menu-controls { display: inline-flex; align-items: center; gap: 5px; }
 
 .menu-fold-btn {
     padding: 3px 9px;
@@ -957,15 +876,9 @@ table-layout: fixed;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
 }
-
 .drag-menu-body.collapsed { display: none; }
 
-.menu-mode-row {
-    display: flex;
-    gap: 5px;
-    flex-wrap: wrap;
-    margin-bottom: 10px;
-}
+.menu-mode-row { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 10px; }
 
 .menu-mode-btn {
     flex: 1 1 auto;
@@ -978,7 +891,6 @@ table-layout: fixed;
     font-weight: 700;
     cursor: pointer;
 }
-
 .menu-mode-btn.active {
     background: linear-gradient(120deg, rgba(255, 42, 133, 0.85), rgba(0, 187, 249, 0.85));
     color: #ffffff;
@@ -998,9 +910,8 @@ table-layout: fixed;
 
 .menu-custom-box { margin-bottom: 8px; }
 
-.menu-input-field {
+.menu-input-field, .menu-custom-textarea {
     width: 100%;
-    box-sizing: border-box;
     padding: 7px 8px;
     margin-bottom: 6px;
     border-radius: 8px;
@@ -1009,28 +920,9 @@ table-layout: fixed;
     color: #ffffff;
     font-size: 12.5px;
 }
+.menu-custom-textarea { min-height: 76px; line-height: 1.45; resize: vertical; }
 
-.menu-custom-textarea {
-    width: 100%;
-    box-sizing: border-box;
-    min-height: 76px;
-    padding: 8px;
-    border-radius: 8px;
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    background: rgba(7, 5, 18, 0.65);
-    color: #ffffff;
-    font-size: 13px;
-    line-height: 1.45;
-    resize: vertical;
-}
-
-.menu-action-row {
-    display: flex;
-    gap: 6px;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-}
+.menu-action-row { display: flex; gap: 6px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
 
 .menu-small-btn {
     padding: 6px 9px;
@@ -1069,12 +961,7 @@ table-layout: fixed;
     white-space: pre-line;
 }
 
-.menu-hint-text {
-    margin-top: 8px;
-    font-size: 11.5px;
-    color: #e2e8f0;
-    line-height: 1.4;
-}
+.menu-hint-text { margin-top: 8px; font-size: 11.5px; color: #e2e8f0; line-height: 1.4; }
 
 .mobile-question-box {
     position: relative;
@@ -1088,23 +975,10 @@ table-layout: fixed;
     border: 1px solid rgba(255, 255, 255, 0.26);
     box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
     text-align: center;
-    transform: translateZ(0);
 }
 
-.mobile-question-box h1 {
-    margin: 0 0 6px;
-    font-size: 22px;
-    color: #ffffff;
-}
-
-.mobile-question-box h2 {
-    margin: 0 0 12px;
-    font-size: 16px;
-    font-weight: 700;
-    line-height: 1.45;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-}
+.mobile-question-box h1 { margin: 0 0 6px; font-size: 22px; color: #ffffff; }
+.mobile-question-box h2 { margin: 0 0 12px; font-size: 16px; font-weight: 700; line-height: 1.45; overflow-wrap: anywhere; }
 
 .mobile-btn-group {
     position: relative;
@@ -1116,831 +990,974 @@ table-layout: fixed;
 }
 
 #lbYesBtnWrap { display: inline-block; }
-
-#lbNo {
-    position: relative;
-    display: inline-block;
-    z-index: 15;
-    will-change: left, top;
-}
+#lbNo { position: relative; display: inline-block; z-index: 15; will-change: left, top; }
 </style>
 
-<script language=javascript >
-title_tmp1=document.title
-
-if (title_tmp1.indexOf(">>")!=-1){
-title_tmp2=title_tmp1.split(">>");
-title_last="*~*"+title_tmp2[1];
-title_last=title_last + "*~*" + title_tmp2[2];
-}else{
-if (title_tmp1.indexOf("*~*")!=-1){
-title_tmp2=title_tmp1.split("*~*");
-title_last="*~*"+title_tmp2[1];
-if (title_last=="*~*"){title_last="*~*"};
-if (title_last=="*~*"){title_last="*~*"};
+<script language=javascript>
+title_tmp1 = document.title;
+title_last = " Missing for you, So much... ";
+step = 0;
+function flash_title() {
+	if (document.hidden) { setTimeout("flash_title()", 1000); return; }
+	step++;
+	if (step == 8) step = 1;
+	var frames = [
+		'[~~~~*' + title_last + '*~~~~]',
+		'[~~~*~' + title_last + '-*~~~]',
+		'[~~*~~' + title_last + '~~*~~]',
+		'[~*~~~' + title_last + '~~~*~]',
+		'[~~*~~' + title_last + '~~*~~]',
+		'[~~~*~' + title_last + '~*~~~]',
+		'[~~~~*' + title_last + '*~~~~]'
+	];
+	document.title = frames[step - 1];
+	setTimeout("flash_title()", 650);
 }
-else { title_last=" Missing for you, So much... "}
+flash_title();
+</script>
+
+<script language=javascript>
+(function(){
+	var lastTouchEnd = 0;
+	document.addEventListener('touchend', function(event){
+		var now = Date.now();
+		if (now - lastTouchEnd <= 300) event.preventDefault();
+		lastTouchEnd = now;
+	}, { passive: false });
+	document.addEventListener('dblclick', function(event){ event.preventDefault(); }, { passive: false });
+})();
+
+function scrollTypewriterAndMenuToTop(){
+	var box = document.getElementById('typewriterScrollBox');
+	if (box) box.scrollTop = 0;
+	var menuBody = document.getElementById('singleMenuBody');
+	if (menuBody) menuBody.scrollTop = 0;
 }
 
-title_new=""+title_last+""
-step=0
+var WEBP_AVATAR_FRAMES = [
+	'khung-phuc-loi-mua-19.webp','khung-phuc-loi-mua-20.webp','khung-phuc-loi-mua-21.webp',
+	'khung-svip-389.webp','khung-svip-390.webp','khung-svip-391.webp','khung-svip-392.webp',
+	'khung-svip-393.webp','khung-svip-394.webp','khung-svip-395.webp','khung-svip-396.webp',
+	'khung-svip-397.webp','khung-svip-398.webp','khung-svip-399.webp','khung-svip-435.webp',
+	'khung-svip-436.webp','khung-svip-437.webp','khung-svip-438.webp','khung-top-1-truyen-thua-2026-v2.webp',
+	'khung-vip-252.webp','khung-vip-274-1.webp','khung-vip-294.webp','khung-vip-296.webp',
+	'khung-vip-303.webp','khung-vip-313-v2.webp','khung-vip-314-v2.webp','khung-vip-326.webp',
+	'khung-vip-334.webp','khung-vip-341.webp','khung-vip-343.webp','khung-vip-369.webp',
+	'khung-vip-370-v2.webp','khung-vip-373.webp','khung-vip-387.webp','khung-vip-388.webp'
+];
 
-function flash_title()
-{
-if (document.hidden) {
-	setTimeout("flash_title()",1000);
-	return;
-}
+var NAME_BG_ASSETS = [
+	{ file: '111.gif', dir: '' },{ file: '112.gif', dir: '' },{ file: 'chan-than.gif', dir: '' },
+	{ file: 'chan-tien-pntt.gif', dir: '' },{ file: 'chan_nhat-fl.gif', dir: '' },{ file: 'dai_thua.gif', dir: '' },
+	{ file: 'dau-de-sp.gif', dir: '' },{ file: 'dau_thanh_2024.gif', dir: '' },{ file: 'dau_ton-fl.gif', dir: '' },
+	{ file: 'dau_tong.gif', dir: '' },{ file: 'do_kiep_ky_2024.gif', dir: '' },{ file: 'hon_dau_la_052024.gif', dir: '' },
+	{ file: 'hon_de_v2.gif', dir: '' },{ file: 'hon_thanh_v2.gif', dir: '' },{ file: 'hop_the.gif', dir: '' },
+	{ file: 'phong-hao-dau-la.gif', dir: '' },{ file: 'than_hoa.gif', dir: '' },{ file: 'thanh_te_27.gif', dir: '' },
+	{ file: 'thien-than.gif', dir: '' },{ file: 'tinh-niet-fx.gif', dir: '' },{ file: 'vu_tru_chi_chu_2024.gif', dir: '' },
+	{ file: 'vu_tru_ton_gia.gif', dir: '' },{ file: '1.webp', dir: '' }
+];
 
-step++
-if (step==8) {step=1}
-if (step==1) {document.title='[~~~~*'+title_new+'*~~~~]'}
-if (step==2) {document.title='[~~~*~'+title_new+'-*~~~]'}
-if (step==3) {document.title='[~~*~~'+title_new+'~~*~~]'}
-if (step==4) {document.title='[~*~~~'+title_new+'~~~*~]'}
-if (step==5) {document.title='[~~*~~'+title_new+'~~*~~]'}
-if (step==6) {document.title='[~~~*~'+title_new+'~*~~~]'}
-if (step==7) {document.title='[~~~~*'+title_new+'*~~~~]'}
-setTimeout("flash_title()",650);
-}
+var DANH_HIEU_WEBP_LIST = [
+	'ba-ba-cau.webp','bach-chien-vo-song.webp','bach-trach-1.webp','can-khon-kim-chu.webp',
+	'co-chut-danh-tieng.webp','dap-thien-van-dao-30268.webp','dinh-cap-dai-tong.webp','giau-nut-vach.webp',
+	'hu-dao.webp','hu-khong-chan-than.webp','khuy-niet-1.webp','kim-tien-fix.webp',
+	'kim-van-toa-dinh.webp','mau-tong-top-1.webp','mi-nguyet-yeu-ho.webp','nha-co-mo.webp',
+	'than-quan.webp','that-tinh-bac-dau.webp','thich-thi-nap.webp','thien-chi-ton.webp',
+	'thien-menh-ky-tai.webp','toai-niet.webp','van_dinh.webp','vip-60th.webp'
+];
 
-flash_title()
-</script> 
-<SCRIPT language=javascript>
-	(function(){
-		var lastTouchEnd = 0;
-		document.addEventListener('touchend', function(event){
-			var now = Date.now();
-			if (now - lastTouchEnd <= 300) {
-				event.preventDefault();
-			}
-			lastTouchEnd = now;
-		}, { passive: false });
-		document.addEventListener('dblclick', function(event){
-			event.preventDefault();
-		}, { passive: false });
-	})();
+var TITLE_ROTATOR_TIERS = ['VIP', 'SVIP', 'URSVIP', 'ULTRAVIP'];
+var titleRotatorTimer = null;
 
-	function scrollTypewriterAndMenuToTop(){
-		var box = document.getElementById('typewriterScrollBox');
-		if (box) box.scrollTop = 0;
-		var menuBody = document.getElementById('singleMenuBody');
-		if (menuBody) menuBody.scrollTop = 0;
+var DEFAULT_AVATAR_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+	'<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">' +
+	'<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+	'<stop offset="0%" stop-color="#ff2a85"/><stop offset="50%" stop-color="#7c3aed"/><stop offset="100%" stop-color="#00f5d4"/></linearGradient></defs>' +
+	'<rect width="160" height="160" fill="#130d29"/>' +
+	'<circle cx="80" cy="62" r="28" fill="url(#g)" opacity="0.9"/>' +
+	'<path d="M30 142 C34 108, 126 108, 130 142" fill="url(#g)" opacity="0.85"/>' +
+	'<text x="80" y="152" text-anchor="middle" fill="#ffffff" font-family="Arial" font-size="13" font-weight="bold">AURA VIP</text></svg>'
+);
+
+var PRESET_AVATARS = [
+	{ label: 'Aura Neon', url: DEFAULT_AVATAR_SVG },
+	{
+		label: 'Thiên Đế Vàng',
+		url: 'data:image/svg+xml;utf8,' + encodeURIComponent(
+			'<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">' +
+			'<defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">' +
+			'<stop offset="0%" stop-color="#ffd700"/><stop offset="100%" stop-color="#ff6b00"/></linearGradient></defs>' +
+			'<rect width="160" height="160" fill="#1a1108"/>' +
+			'<polygon points="80,22 104,64 134,46 122,96 38,96 26,46 56,64" fill="url(#g2)"/>' +
+			'<circle cx="80" cy="116" r="24" fill="#fde047" opacity="0.85"/></svg>'
+		)
+	},
+	{
+		label: 'Tinh Vân Lam',
+		url: 'data:image/svg+xml;utf8,' + encodeURIComponent(
+			'<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">' +
+			'<defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1">' +
+			'<stop offset="0%" stop-color="#00f5d4"/><stop offset="100%" stop-color="#3b82f6"/></linearGradient></defs>' +
+			'<rect width="160" height="160" fill="#071526"/>' +
+			'<circle cx="80" cy="80" r="46" fill="none" stroke="url(#g3)" stroke-width="8"/>' +
+			'<circle cx="80" cy="80" r="22" fill="url(#g3)"/></svg>'
+		)
 	}
+];
 
-	var WEBP_AVATAR_FRAMES = [
-		'khung-phuc-loi-mua-19.webp','khung-phuc-loi-mua-20.webp','khung-phuc-loi-mua-21.webp',
-		'khung-svip-389.webp','khung-svip-390.webp','khung-svip-391.webp','khung-svip-392.webp',
-		'khung-svip-393.webp','khung-svip-394.webp','khung-svip-395.webp','khung-svip-396.webp',
-		'khung-svip-397.webp','khung-svip-398.webp','khung-svip-399.webp','khung-svip-435.webp',
-		'khung-svip-436.webp','khung-svip-437.webp','khung-svip-438.webp','khung-top-1-truyen-thua-2026-v2.webp',
-		'khung-vip-252.webp','khung-vip-274-1.webp','khung-vip-294.webp','khung-vip-296.webp',
-		'khung-vip-303.webp','khung-vip-313-v2.webp','khung-vip-314-v2.webp','khung-vip-326.webp',
-		'khung-vip-334.webp','khung-vip-341.webp','khung-vip-343.webp','khung-vip-369.webp',
-		'khung-vip-370-v2.webp','khung-vip-373.webp','khung-vip-387.webp','khung-vip-388.webp'
-	];
+var TIER_META = {
+	VIP: { label: 'VIP', crown: '★ VIP' },
+	SVIP: { label: 'SVIP', crown: '✦ SVIP' },
+	URSVIP: { label: 'URSVIP', crown: '❖ URSVIP' },
+	ULTRAVIP: { label: 'ULTRAVIP', crown: '♛ ULTRAVIP' }
+};
 
-	var NAME_BG_ASSETS = [
-		{ file: '111.gif', dir: '' },{ file: '112.gif', dir: '' },{ file: 'chan-than.gif', dir: '' },
-		{ file: 'chan-tien-pntt.gif', dir: '' },{ file: 'chan_nhat-fl.gif', dir: '' },{ file: 'dai_thua.gif', dir: '' },
-		{ file: 'dau-de-sp.gif', dir: '' },{ file: 'dau_thanh_2024.gif', dir: '' },{ file: 'dau_ton-fl.gif', dir: '' },
-		{ file: 'dau_tong.gif', dir: '' },{ file: 'do_kiep_ky_2024.gif', dir: '' },{ file: 'hon_dau_la_052024.gif', dir: '' },
-		{ file: 'hon_de_v2.gif', dir: '' },{ file: 'hon_thanh_v2.gif', dir: '' },{ file: 'hop_the.gif', dir: '' },
-		{ file: 'phong-hao-dau-la.gif', dir: '' },{ file: 'than_hoa.gif', dir: '' },{ file: 'thanh_te_27.gif', dir: '' },
-		{ file: 'thien-than.gif', dir: '' },{ file: 'tinh-niet-fx.gif', dir: '' },{ file: 'vu_tru_chi_chu_2024.gif', dir: '' },
-		{ file: 'vu_tru_ton_gia.gif', dir: '' },{ file: '1.webp', dir: '' }
-	];
+var profileState = {
+	name: 'Ngọc Ly',
+	title: 'Đạo Lữ Chí Tôn',
+	tier: 'ULTRAVIP',
+	frame: 'frame-royal',
+	webpFile: 'khung-vip-388.webp',
+	webpBaseDir: '',
+	nameBgFile: '112.gif',
+	nameBgDir: '',
+	danhHieuWebpFile: 'co-chut-danh-tieng.webp',
+	danhHieuWebpDir: '',
+	danhHieuSlots: [
+		'mi-nguyet-yeu-ho.webp',
+		'bach-chien-vo-song.webp',
+		'thich-thi-nap.webp',
+		'co-chut-danh-tieng.webp'
+	],
+	activeSlotIdx: 0,
+	activeDrawer: '',
+	avatar: DEFAULT_AVATAR_SVG,
+	collapsed: false
+};
 
-	var DANH_HIEU_WEBP_LIST = [
-		'ba-ba-cau.webp','bach-chien-vo-song.webp','bach-trach-1.webp','can-khon-kim-chu.webp',
-		'co-chut-danh-tieng.webp','dap-thien-van-dao-30268.webp','dinh-cap-dai-tong.webp','giau-nut-vach.webp',
-		'hu-dao.webp','hu-khong-chan-than.webp','khuy-niet-1.webp','kim-tien-fix.webp',
-		'kim-van-toa-dinh.webp','mau-tong-top-1.webp','mi-nguyet-yeu-ho.webp','nha-co-mo.webp',
-		'than-quan.webp','that-tinh-bac-dau.webp','thich-thi-nap.webp','thien-chi-ton.webp',
-		'thien-menh-ky-tai.webp','toai-niet.webp','van_dinh.webp','vip-60th.webp'
-	];
+var titleBoardEntries = [
+	{ id: 't1', name: 'Ngọc Ly', title: 'Đạo Lữ Chí Tôn', tier: 'ULTRAVIP', webpFile: 'khung-vip-388.webp', nameBgFile: '112.gif', danhHieuWebpFile: 'co-chut-danh-tieng.webp' },
+	{ id: 't2', name: 'Hoàng Hải', title: 'Kiếm Khách Cùi Bắp', tier: 'URSVIP', webpFile: 'khung-top-1-truyen-thua-2026-v2.webp', nameBgFile: 'chan-than.gif', danhHieuWebpFile: 'bach-chien-vo-song.webp' },
+	{ id: 't3', name: 'Mèo Lười', title: 'Boss Đòi Pate', tier: 'SVIP', webpFile: 'khung-svip-397.webp', nameBgFile: 'thien-than.gif', danhHieuWebpFile: 'giau-nut-vach.webp' },
+	{ id: 't4', name: 'Khách Quý', title: 'Lữ Khách Giang Hồ', tier: 'VIP', webpFile: 'khung-vip-303.webp', nameBgFile: 'dai_thua.gif', danhHieuWebpFile: 'co-chut-danh-tieng.webp' },
+	{ id: 't5', name: 'User Khách', title: 'Đạo Hữu Vãng Lai', tier: 'VIP', webpFile: 'khung-vip-252.webp', nameBgFile: '111.gif', danhHieuWebpFile: 'thien-chi-ton.webp' }
+];
 
-	var TITLE_ROTATOR_TIERS = ['VIP', 'SVIP', 'URSVIP', 'ULTRAVIP'];
-	var titleRotatorTimer = null;
+function findNameBgAsset(fileName){
+	for (var i = 0; i < NAME_BG_ASSETS.length; i++) {
+		if (NAME_BG_ASSETS[i].file === fileName) return NAME_BG_ASSETS[i];
+	}
+	return null;
+}
 
-	var DEFAULT_AVATAR_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
-		'<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">' +
-		'<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
-		'<stop offset="0%" stop-color="#ff2a85"/><stop offset="50%" stop-color="#7c3aed"/><stop offset="100%" stop-color="#00f5d4"/></linearGradient></defs>' +
-		'<rect width="160" height="160" fill="#130d29"/>' +
-		'<circle cx="80" cy="62" r="28" fill="url(#g)" opacity="0.9"/>' +
-		'<path d="M30 142 C34 108, 126 108, 130 142" fill="url(#g)" opacity="0.85"/>' +
-		'<text x="80" y="152" text-anchor="middle" fill="#ffffff" font-family="Arial" font-size="13" font-weight="bold">AURA VIP</text></svg>'
-	);
+function saveProfileToStorage(){
+	try {
+		localStorage.setItem('aura_profile_state_v10', JSON.stringify(profileState));
+		localStorage.setItem('aura_title_board_v10', JSON.stringify(titleBoardEntries));
+	} catch (e) {}
+}
 
-	var PRESET_AVATARS = [
-		{ label: 'Aura Neon', url: DEFAULT_AVATAR_SVG },
-		{
-			label: 'Thiên Đế Vàng',
-			url: 'data:image/svg+xml;utf8,' + encodeURIComponent(
-				'<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">' +
-				'<defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">' +
-				'<stop offset="0%" stop-color="#ffd700"/><stop offset="100%" stop-color="#ff6b00"/></linearGradient></defs>' +
-				'<rect width="160" height="160" fill="#1a1108"/>' +
-				'<polygon points="80,22 104,64 134,46 122,96 38,96 26,46 56,64" fill="url(#g2)"/>' +
-				'<circle cx="80" cy="116" r="24" fill="#fde047" opacity="0.85"/></svg>'
-			)
-		},
-		{
-			label: 'Tinh Vân Lam',
-			url: 'data:image/svg+xml;utf8,' + encodeURIComponent(
-				'<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">' +
-				'<defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1">' +
-				'<stop offset="0%" stop-color="#00f5d4"/><stop offset="100%" stop-color="#3b82f6"/></linearGradient></defs>' +
-				'<rect width="160" height="160" fill="#071526"/>' +
-				'<circle cx="80" cy="80" r="46" fill="none" stroke="url(#g3)" stroke-width="8"/>' +
-				'<circle cx="80" cy="80" r="22" fill="url(#g3)"/></svg>'
-			)
+function loadProfileFromStorage(){
+	try {
+		var rawP = localStorage.getItem('aura_profile_state_v10');
+		if (rawP) {
+			var parsedP = JSON.parse(rawP);
+			if (parsedP && typeof parsedP === 'object') {
+				profileState.name = parsedP.name || profileState.name;
+				profileState.title = parsedP.title || profileState.title;
+				profileState.tier = TIER_META[parsedP.tier] ? parsedP.tier : profileState.tier;
+				profileState.frame = parsedP.frame || profileState.frame;
+				profileState.webpFile = (typeof parsedP.webpFile === 'string') ? parsedP.webpFile : profileState.webpFile;
+				profileState.webpBaseDir = (typeof parsedP.webpBaseDir === 'string') ? parsedP.webpBaseDir : profileState.webpBaseDir;
+				profileState.nameBgFile = (typeof parsedP.nameBgFile === 'string') ? parsedP.nameBgFile : profileState.nameBgFile;
+				profileState.nameBgDir = (typeof parsedP.nameBgDir === 'string') ? parsedP.nameBgDir : profileState.nameBgDir;
+				profileState.danhHieuWebpFile = (typeof parsedP.danhHieuWebpFile === 'string') ? parsedP.danhHieuWebpFile : profileState.danhHieuWebpFile;
+				profileState.danhHieuWebpDir = (typeof parsedP.danhHieuWebpDir === 'string') ? parsedP.danhHieuWebpDir : profileState.danhHieuWebpDir;
+				if (Array.isArray(parsedP.danhHieuSlots)) profileState.danhHieuSlots = parsedP.danhHieuSlots.slice(0, 4);
+				if (typeof parsedP.activeSlotIdx === 'number') profileState.activeSlotIdx = ((parsedP.activeSlotIdx % 4) + 4) % 4;
+				if (typeof parsedP.activeDrawer === 'string') profileState.activeDrawer = parsedP.activeDrawer;
+				profileState.avatar = parsedP.avatar || profileState.avatar;
+				profileState.collapsed = Boolean(parsedP.collapsed);
+			}
 		}
-	];
+		var rawB = localStorage.getItem('aura_title_board_v10');
+		if (rawB) {
+			var parsedB = JSON.parse(rawB);
+			if (Array.isArray(parsedB) && parsedB.length > 0) titleBoardEntries = parsedB;
+		}
+	} catch (e) {}
+}
 
-	var TIER_META = {
-		VIP: { label: 'VIP', crown: '★ VIP' },
-		SVIP: { label: 'SVIP', crown: '✦ SVIP' },
-		URSVIP: { label: 'URSVIP', crown: '❖ URSVIP' },
-		ULTRAVIP: { label: 'ULTRAVIP', crown: '♛ ULTRAVIP' }
+function toggleProfileDrawer(drawerName){
+	profileState.activeDrawer = (profileState.activeDrawer === drawerName) ? '' : drawerName;
+	renderProfileUI();
+	saveProfileToStorage();
+}
+
+function clickTitleSlotBtn(idx){
+	profileState.activeSlotIdx = ((Number(idx) || 0) % 4 + 4) % 4;
+	if (!Array.isArray(profileState.danhHieuSlots)) profileState.danhHieuSlots = ['','','',''];
+	var chosen = profileState.danhHieuSlots[profileState.activeSlotIdx] || '';
+	if (chosen) profileState.danhHieuWebpFile = chosen;
+	renderProfileUI();
+	saveProfileToStorage();
+}
+
+function syncRotatorBadge(){
+	var slots = Array.isArray(profileState.danhHieuSlots) ? profileState.danhHieuSlots : ['','','',''];
+	var idx = ((Number(profileState.activeSlotIdx) || 0) % 4 + 4) % 4;
+	var file = slots[idx] || profileState.danhHieuWebpFile || '';
+	var cleanDir = String(profileState.danhHieuWebpDir || '').replace(/\/+$/, '');
+	var src = file ? (cleanDir ? (cleanDir + '/' + file) : file) : '';
+
+	var lbl = document.getElementById('avatarTitleRotatorLbl');
+	var tierEl = document.getElementById('avatarTitleRotatorTier');
+	var img = document.getElementById('avatarTitleRotatorImg');
+
+	if (lbl) lbl.textContent = file ? file.replace(/\.webp$/i, '') : profileState.title;
+	if (tierEl) tierEl.textContent = TITLE_ROTATOR_TIERS[idx] || profileState.tier;
+	if (img) {
+		img.classList.remove('loaded');
+		if (src) {
+			img.onload = function(){ img.classList.add('loaded'); };
+			img.onerror = function(){ img.classList.remove('loaded'); img.removeAttribute('src'); };
+			img.src = src;
+			if (img.complete && img.naturalWidth > 0) img.classList.add('loaded');
+		} else {
+			img.removeAttribute('src');
+		}
+	}
+}
+
+function stepTitleRotator(){
+	var nextIdx = ((Number(profileState.activeSlotIdx) || 0) + 1) % 4;
+	clickTitleSlotBtn(nextIdx);
+}
+
+function cycleTitleSlotManual(){
+	stepTitleRotator();
+	startTitleRotator();
+}
+
+function startTitleRotator(){
+	if (titleRotatorTimer) clearInterval(titleRotatorTimer);
+	titleRotatorTimer = setInterval(function(){
+		if (!document.hidden) stepTitleRotator();
+	}, 1000);
+}
+
+function setDanhHieuSlot(idx, fileName){
+	if (!Array.isArray(profileState.danhHieuSlots)) profileState.danhHieuSlots = ['','','',''];
+	profileState.danhHieuSlots[idx] = fileName || '';
+	if (idx === profileState.activeSlotIdx) profileState.danhHieuWebpFile = fileName || '';
+	renderProfileUI();
+	saveProfileToStorage();
+}
+
+function populateWebpSelect(){
+	var sel = document.getElementById('profileWebpSelect');
+	if (!sel) return;
+	var html = '<option value="">-- Không dùng khung .webp --</option>';
+	for (var i = 0; i < WEBP_AVATAR_FRAMES.length; i++) {
+		html += '<option value="' + WEBP_AVATAR_FRAMES[i] + '">' + WEBP_AVATAR_FRAMES[i] + '</option>';
+	}
+	sel.innerHTML = html;
+	sel.value = profileState.webpFile || '';
+}
+
+function populateNameBgSelect(){
+	var sel = document.getElementById('profileNameBgSelect');
+	if (!sel) return;
+	var html = '<option value="">-- Không dùng background tên --</option>';
+	for (var i = 0; i < NAME_BG_ASSETS.length; i++) {
+		html += '<option value="' + NAME_BG_ASSETS[i].file + '">' + NAME_BG_ASSETS[i].file + '</option>';
+	}
+	sel.innerHTML = html;
+	sel.value = profileState.nameBgFile || '';
+}
+
+function populateDanhHieuWebpSelect(){
+	var dhOpts = '<option value="">-- Không dùng danh hiệu .webp --</option>';
+	for (var i = 0; i < DANH_HIEU_WEBP_LIST.length; i++) {
+		dhOpts += '<option value="' + DANH_HIEU_WEBP_LIST[i] + '">' + DANH_HIEU_WEBP_LIST[i] + '</option>';
+	}
+	var sel = document.getElementById('profileDanhHieuWebpSelect');
+	if (sel) { sel.innerHTML = dhOpts; sel.value = profileState.danhHieuWebpFile || ''; }
+	for (var s = 0; s < 4; s++) {
+		var sEl = document.getElementById('dhSlotSelect' + s);
+		if (sEl) { sEl.innerHTML = dhOpts; sEl.value = (profileState.danhHieuSlots && profileState.danhHieuSlots[s]) || ''; }
+	}
+}
+
+function setProfileCardCollapsed(collapsed){
+	profileState.collapsed = Boolean(collapsed);
+	var cardEl = document.getElementById('profileVipCard');
+	var btnEl = document.getElementById('profileFoldBtn');
+	if (cardEl) cardEl.classList.toggle('collapsed', profileState.collapsed);
+	if (btnEl) btnEl.textContent = profileState.collapsed ? 'Mở rộng' : 'Thu gọn';
+	saveProfileToStorage();
+}
+
+function toggleProfileCardCollapse(){ setProfileCardCollapsed(!profileState.collapsed); }
+function setVipTier(tierKey){ if (TIER_META[tierKey]) { profileState.tier = tierKey; renderProfileUI(); saveProfileToStorage(); } }
+function setAvatarFrame(frameClass){ profileState.frame = frameClass || 'frame-default'; renderProfileUI(); saveProfileToStorage(); }
+function setWebpFrame(fileName){ profileState.webpFile = fileName || ''; renderProfileUI(); saveProfileToStorage(); }
+function setNameBgAsset(fileName){ profileState.nameBgFile = fileName || ''; renderProfileUI(); saveProfileToStorage(); }
+function setDanhHieuWebpAsset(fileName){
+	profileState.danhHieuWebpFile = fileName || '';
+	if (!Array.isArray(profileState.danhHieuSlots)) profileState.danhHieuSlots = ['','','',''];
+	profileState.danhHieuSlots[profileState.activeSlotIdx || 0] = fileName || '';
+	renderProfileUI();
+	saveProfileToStorage();
+}
+
+function applyProfileInputs(){
+	var nameEl = document.getElementById('profileNameInput');
+	var titleEl = document.getElementById('profileTitleInput');
+	var tierEl = document.getElementById('profileTierSelect');
+	var frameEl = document.getElementById('profileFrameSelect');
+	var webpEl = document.getElementById('profileWebpSelect');
+	var dirEl = document.getElementById('profileWebpDirInput');
+	var bgSelEl = document.getElementById('profileNameBgSelect');
+	var bgDirEl = document.getElementById('profileNameBgDirInput');
+	var dhSelEl = document.getElementById('profileDanhHieuWebpSelect');
+	var dhDirEl = document.getElementById('profileDanhHieuDirInput');
+	var urlEl = document.getElementById('profileAvatarUrlInput');
+
+	if (nameEl && nameEl.value.trim()) profileState.name = nameEl.value.trim();
+	if (titleEl && titleEl.value.trim()) profileState.title = titleEl.value.trim();
+	if (tierEl && TIER_META[tierEl.value]) profileState.tier = tierEl.value;
+	if (frameEl && frameEl.value) profileState.frame = frameEl.value;
+	if (webpEl) profileState.webpFile = webpEl.value || '';
+	if (dirEl && document.activeElement === dirEl) profileState.webpBaseDir = dirEl.value.trim();
+	if (bgSelEl) profileState.nameBgFile = bgSelEl.value || '';
+	if (bgDirEl && document.activeElement === bgDirEl) profileState.nameBgDir = bgDirEl.value.trim();
+	if (dhSelEl) profileState.danhHieuWebpFile = dhSelEl.value || '';
+	if (dhDirEl && document.activeElement === dhDirEl) profileState.danhHieuWebpDir = dhDirEl.value.trim();
+	if (urlEl && urlEl.value.trim()) profileState.avatar = urlEl.value.trim();
+
+	renderProfileUI();
+	saveProfileToStorage();
+}
+
+function handleAvatarFileUpload(inputEl){
+	if (!inputEl || !inputEl.files || !inputEl.files[0]) return;
+	var reader = new FileReader();
+	reader.onload = function(evt){
+		if (evt && evt.target && evt.target.result) {
+			profileState.avatar = evt.target.result;
+			var urlEl = document.getElementById('profileAvatarUrlInput');
+			if (urlEl) urlEl.value = '';
+			renderProfileUI();
+			saveProfileToStorage();
+		}
 	};
+	reader.readAsDataURL(inputEl.files[0]);
+}
 
-	var profileState = {
-		name: 'Ngọc Ly',
-		title: 'Đạo Lữ Chí Tôn',
-		tier: 'ULTRAVIP',
-		frame: 'frame-royal',
-		webpFile: 'khung-vip-388.webp',
-		webpBaseDir: '',
-		nameBgFile: '112.gif',
-		nameBgDir: '',
-		danhHieuWebpFile: 'co-chut-danh-tieng.webp',
-		danhHieuWebpDir: '',
-		danhHieuSlots: [
-			'mi-nguyet-yeu-ho.webp',
-			'bach-chien-vo-song.webp',
-			'thich-thi-nap.webp',
-			'co-chut-danh-tieng.webp'
-		],
-		activeSlotIdx: 0,
-		activeDrawer: '',
-		avatar: DEFAULT_AVATAR_SVG,
-		collapsed: false
-	};
-
-	var titleBoardEntries = [
-		{ id: 't1', name: 'Ngọc Ly', title: 'Đạo Lữ Chí Tôn', tier: 'ULTRAVIP', webpFile: 'khung-vip-388.webp', nameBgFile: '112.gif', danhHieuWebpFile: 'co-chut-danh-tieng.webp' },
-		{ id: 't2', name: 'Hoàng Hải', title: 'Kiếm Khách Cùi Bắp', tier: 'URSVIP', webpFile: 'khung-top-1-truyen-thua-2026-v2.webp', nameBgFile: 'chan-than.gif', danhHieuWebpFile: 'bach-chien-vo-song.webp' },
-		{ id: 't3', name: 'Mèo Lười', title: 'Boss Đòi Pate', tier: 'SVIP', webpFile: 'khung-svip-397.webp', nameBgFile: 'thien-than.gif', danhHieuWebpFile: 'giau-nut-vach.webp' },
-		{ id: 't4', name: 'Khách Quý', title: 'Lữ Khách Giang Hồ', tier: 'VIP', webpFile: 'khung-vip-303.webp', nameBgFile: 'dai_thua.gif', danhHieuWebpFile: 'co-chut-danh-tieng.webp' }
-	];
-
-	function findNameBgAsset(fileName){
-		for (var i = 0; i < NAME_BG_ASSETS.length; i++) {
-			if (NAME_BG_ASSETS[i].file === fileName) return NAME_BG_ASSETS[i];
-		}
-		return null;
+function cyclePresetAvatar(){
+	var curIdx = -1;
+	for (var i = 0; i < PRESET_AVATARS.length; i++) {
+		if (PRESET_AVATARS[i].url === profileState.avatar) { curIdx = i; break; }
 	}
+	profileState.avatar = PRESET_AVATARS[(curIdx + 1) % PRESET_AVATARS.length].url;
+	renderProfileUI();
+	saveProfileToStorage();
+}
 
-	function saveProfileToStorage(){
-		try {
-			localStorage.setItem('aura_profile_state_v9', JSON.stringify(profileState));
-			localStorage.setItem('aura_title_board_v9', JSON.stringify(titleBoardEntries));
-		} catch (e) {}
+function addCurrentToTitleBoard(){
+	applyProfileInputs();
+	titleBoardEntries.unshift({
+		id: 't_' + Date.now(),
+		name: profileState.name,
+		title: profileState.title,
+		tier: profileState.tier,
+		webpFile: profileState.webpFile,
+		nameBgFile: profileState.nameBgFile,
+		danhHieuWebpFile: profileState.danhHieuWebpFile
+	});
+	if (titleBoardEntries.length > 20) titleBoardEntries.pop();
+	renderTitleBoard();
+	saveProfileToStorage();
+}
+
+function applyBoardEntry(idx){
+	var item = titleBoardEntries[idx];
+	if (!item) return;
+	profileState.name = item.name;
+	profileState.title = item.title;
+	profileState.tier = TIER_META[item.tier] ? item.tier : 'VIP';
+	if (typeof item.webpFile === 'string') profileState.webpFile = item.webpFile;
+	if (typeof item.nameBgFile === 'string') profileState.nameBgFile = item.nameBgFile;
+	if (typeof item.danhHieuWebpFile === 'string') {
+		profileState.danhHieuWebpFile = item.danhHieuWebpFile;
+		profileState.danhHieuSlots[3] = item.danhHieuWebpFile;
 	}
+	renderProfileUI();
+	saveProfileToStorage();
+}
 
-	function loadProfileFromStorage(){
-		try {
-			var rawP = localStorage.getItem('aura_profile_state_v9');
-			if (rawP) {
-				var parsedP = JSON.parse(rawP);
-				if (parsedP && typeof parsedP === 'object') {
-					profileState.name = parsedP.name || profileState.name;
-					profileState.title = parsedP.title || profileState.title;
-					profileState.tier = TIER_META[parsedP.tier] ? parsedP.tier : profileState.tier;
-					profileState.frame = parsedP.frame || profileState.frame;
-					profileState.webpFile = (typeof parsedP.webpFile === 'string') ? parsedP.webpFile : profileState.webpFile;
-					profileState.webpBaseDir = (typeof parsedP.webpBaseDir === 'string') ? parsedP.webpBaseDir : profileState.webpBaseDir;
-					profileState.nameBgFile = (typeof parsedP.nameBgFile === 'string') ? parsedP.nameBgFile : profileState.nameBgFile;
-					profileState.nameBgDir = (typeof parsedP.nameBgDir === 'string') ? parsedP.nameBgDir : profileState.nameBgDir;
-					profileState.danhHieuWebpFile = (typeof parsedP.danhHieuWebpFile === 'string') ? parsedP.danhHieuWebpFile : profileState.danhHieuWebpFile;
-					profileState.danhHieuWebpDir = (typeof parsedP.danhHieuWebpDir === 'string') ? parsedP.danhHieuWebpDir : profileState.danhHieuWebpDir;
-					if (Array.isArray(parsedP.danhHieuSlots)) profileState.danhHieuSlots = parsedP.danhHieuSlots.slice(0, 4);
-					if (typeof parsedP.activeSlotIdx === 'number') profileState.activeSlotIdx = ((parsedP.activeSlotIdx % 4) + 4) % 4;
-					if (typeof parsedP.activeDrawer === 'string') profileState.activeDrawer = parsedP.activeDrawer;
-					profileState.avatar = parsedP.avatar || profileState.avatar;
-					profileState.collapsed = Boolean(parsedP.collapsed);
-				}
-			}
-			var rawB = localStorage.getItem('aura_title_board_v9');
-			if (rawB) {
-				var parsedB = JSON.parse(rawB);
-				if (Array.isArray(parsedB) && parsedB.length > 0) {
-					titleBoardEntries = parsedB;
-				}
-			}
-		} catch (e) {}
+function removeBoardEntry(idx){
+	if (titleBoardEntries.length <= 1) return;
+	titleBoardEntries.splice(idx, 1);
+	renderTitleBoard();
+	saveProfileToStorage();
+}
+
+function renderTitleBoard(){
+	var listEl = document.getElementById('titleBoardList');
+	if (!listEl) return;
+	var html = '';
+	for (var i = 0; i < titleBoardEntries.length; i++) {
+		var it = titleBoardEntries[i];
+		var isSel = (it.name === profileState.name && it.title === profileState.title && it.tier === profileState.tier);
+		html +=
+			'<div class="title-board-item' + (isSel ? ' selected' : '') + '">' +
+				'<div class="title-board-meta">' +
+					'<b>' + escapePlainText(it.name) + '</b> <span style="color:#fde68a;">[' + escapePlainText(it.tier) + ']</span><br>' +
+					'<span style="color:#cbd5e1;">Danh hiệu: ' + escapePlainText(it.title) + '</span><br>' +
+					'<span style="color:#fef08a;font-family:Consolas,monospace;font-size:11px;">DH .webp: ' + escapePlainText(it.danhHieuWebpFile || 'Chữ thường') + '</span><br>' +
+					'<span style="color:#5eead4;font-family:Consolas,monospace;font-size:11px;">Khung: ' + escapePlainText(it.webpFile || 'Mặc định') + '</span><br>' +
+					'<span style="color:#f9a8d4;font-family:Consolas,monospace;font-size:11px;">BG tên: ' + escapePlainText(it.nameBgFile || 'Không có') + '</span>' +
+				'</div>' +
+				'<div class="title-board-actions">' +
+					'<button type="button" class="ctrl-mini-btn" onclick="applyBoardEntry(' + i + ')">Dùng</button>' +
+					'<button type="button" class="ctrl-mini-btn" onclick="removeBoardEntry(' + i + ')">Xóa</button>' +
+				'</div>' +
+			'</div>';
 	}
+	listEl.innerHTML = html;
+}
 
-	function toggleProfileDrawer(drawerName){
-		profileState.activeDrawer = (profileState.activeDrawer === drawerName) ? '' : drawerName;
-		renderProfileUI();
-		saveProfileToStorage();
-	}
+function renderProfileUI(){
+	populateWebpSelect();
+	populateNameBgSelect();
+	populateDanhHieuWebpSelect();
 
-	function clickTitleSlotBtn(idx){
-		profileState.activeSlotIdx = ((Number(idx) || 0) % 4 + 4) % 4;
-		if (!Array.isArray(profileState.danhHieuSlots)) profileState.danhHieuSlots = ['','','',''];
-		var chosen = profileState.danhHieuSlots[profileState.activeSlotIdx] || '';
-		if (chosen) profileState.danhHieuWebpFile = chosen;
-		renderProfileUI();
-		saveProfileToStorage();
-	}
+	var cardEl = document.getElementById('profileVipCard');
+	var foldBtn = document.getElementById('profileFoldBtn');
+	var stageEl = document.getElementById('avatarStageBox');
+	var imgEl = document.getElementById('avatarPreviewImg');
+	var webpImgEl = document.getElementById('avatarWebpOverlay');
+	var nameStageEl = document.getElementById('nameBgStageBox');
+	var dhImgEl = document.getElementById('danhHieuWebpImg');
+	var webpBannerEl = document.getElementById('selectedWebpBanner');
+	var bgBannerEl = document.getElementById('selectedNameBgBanner');
+	var dhBannerEl = document.getElementById('selectedDanhHieuBanner');
+	var crownEl = document.getElementById('vipCrownTag');
+	var nameDispEl = document.getElementById('profileDisplayName');
+	var tierPillEl = document.getElementById('profileTierPill');
+	var titleBadgeEl = document.getElementById('profileTitleBadge');
 
-	function syncRotatorBadge(){
-		var slots = Array.isArray(profileState.danhHieuSlots) ? profileState.danhHieuSlots : ['','','',''];
-		var idx = ((Number(profileState.activeSlotIdx) || 0) % 4 + 4) % 4;
-		var file = slots[idx] || profileState.danhHieuWebpFile || '';
-		var cleanDir = String(profileState.danhHieuWebpDir || '').replace(/\/+$/, '');
-		var src = file ? (cleanDir ? (cleanDir + '/' + file) : file) : '';
+	var tMeta = TIER_META[profileState.tier] || TIER_META.VIP;
+	if (cardEl) cardEl.className = 'profile-vip-card tier-' + profileState.tier.toLowerCase() + (profileState.collapsed ? ' collapsed' : '');
+	if (foldBtn) foldBtn.textContent = profileState.collapsed ? 'Mở rộng' : 'Thu gọn';
+	if (stageEl) stageEl.className = 'avatar-stage ' + (profileState.frame || 'frame-default');
+	if (imgEl) imgEl.src = profileState.avatar || DEFAULT_AVATAR_SVG;
+	if (crownEl) crownEl.textContent = tMeta.crown;
+	if (nameDispEl) nameDispEl.textContent = profileState.name;
+	if (tierPillEl) tierPillEl.textContent = tMeta.label;
+	if (titleBadgeEl) titleBadgeEl.textContent = '✦ ' + profileState.title;
 
-		var lbl = document.getElementById('avatarTitleRotatorLbl');
-		var tierEl = document.getElementById('avatarTitleRotatorTier');
-		var img = document.getElementById('avatarTitleRotatorImg');
-
-		if (lbl) lbl.textContent = file ? file.replace(/\.webp$/i, '') : profileState.title;
-		if (tierEl) tierEl.textContent = TITLE_ROTATOR_TIERS[idx] || profileState.tier;
-		if (img) {
-			img.classList.remove('loaded');
-			if (src) {
-				img.onload = function(){ img.classList.add('loaded'); };
-				img.onerror = function(){ img.classList.remove('loaded'); img.removeAttribute('src'); };
-				img.src = src;
-				if (img.complete && img.naturalWidth > 0) img.classList.add('loaded');
-			} else {
-				img.removeAttribute('src');
-			}
-		}
-	}
-
-	function stepTitleRotator(){
-		var nextIdx = ((Number(profileState.activeSlotIdx) || 0) + 1) % 4;
-		clickTitleSlotBtn(nextIdx);
-	}
-
-	function cycleTitleSlotManual(){
-		stepTitleRotator();
-		startTitleRotator();
-	}
-
-	function startTitleRotator(){
-		if (titleRotatorTimer) clearInterval(titleRotatorTimer);
-		titleRotatorTimer = setInterval(function(){
-			if (!document.hidden) stepTitleRotator();
-		}, 1000);
-	}
-
-	function setDanhHieuSlot(idx, fileName){
-		if (!Array.isArray(profileState.danhHieuSlots)) profileState.danhHieuSlots = ['','','',''];
-		profileState.danhHieuSlots[idx] = fileName || '';
-		if (idx === profileState.activeSlotIdx) profileState.danhHieuWebpFile = fileName || '';
-		renderProfileUI();
-		saveProfileToStorage();
-	}
-
-	function populateWebpSelect(){
-		var sel = document.getElementById('profileWebpSelect');
-		if (!sel) return;
-		var html = '<option value="">-- Không dùng khung .webp --</option>';
-		for (var i = 0; i < WEBP_AVATAR_FRAMES.length; i++) {
-			var fname = WEBP_AVATAR_FRAMES[i];
-			html += '<option value="' + fname + '">' + fname + '</option>';
-		}
-		sel.innerHTML = html;
-		sel.value = profileState.webpFile || '';
-	}
-
-	function populateNameBgSelect(){
-		var sel = document.getElementById('profileNameBgSelect');
-		if (!sel) return;
-		var html = '<option value="">-- Không dùng background tên --</option>';
-		for (var i = 0; i < NAME_BG_ASSETS.length; i++) {
-			var item = NAME_BG_ASSETS[i];
-			html += '<option value="' + item.file + '">' + item.file + '</option>';
-		}
-		sel.innerHTML = html;
-		sel.value = profileState.nameBgFile || '';
-	}
-
-	function populateDanhHieuWebpSelect(){
-		var dhOpts = '<option value="">-- Không dùng danh hiệu .webp --</option>';
-		for (var i = 0; i < DANH_HIEU_WEBP_LIST.length; i++) {
-			var dname = DANH_HIEU_WEBP_LIST[i];
-			dhOpts += '<option value="' + dname + '">' + dname + '</option>';
-		}
-		var sel = document.getElementById('profileDanhHieuWebpSelect');
-		if (sel) { sel.innerHTML = dhOpts; sel.value = profileState.danhHieuWebpFile || ''; }
-		for (var s = 0; s < 4; s++) {
-			var sEl = document.getElementById('dhSlotSelect' + s);
-			if (sEl) { sEl.innerHTML = dhOpts; sEl.value = (profileState.danhHieuSlots && profileState.danhHieuSlots[s]) || ''; }
+	var cleanWebpDir = String(profileState.webpBaseDir || '').replace(/\/+$/, '');
+	var fullWebpSrc = profileState.webpFile ? (cleanWebpDir ? (cleanWebpDir + '/' + profileState.webpFile) : profileState.webpFile) : '';
+	if (webpImgEl) {
+		webpImgEl.classList.remove('loaded');
+		if (fullWebpSrc) {
+			webpImgEl.className = 'avatar-webp-overlay has-frame';
+			webpImgEl.onload = function(){ webpImgEl.classList.add('loaded'); };
+			webpImgEl.onerror = function(){ webpImgEl.classList.remove('loaded'); webpImgEl.removeAttribute('src'); };
+			webpImgEl.src = fullWebpSrc;
+			if (webpImgEl.complete && webpImgEl.naturalWidth > 0) webpImgEl.classList.add('loaded');
+		} else {
+			webpImgEl.removeAttribute('src');
+			webpImgEl.className = 'avatar-webp-overlay';
 		}
 	}
 
-	function setProfileCardCollapsed(collapsed){
-		profileState.collapsed = Boolean(collapsed);
-		var cardEl = document.getElementById('profileVipCard');
-		var btnEl = document.getElementById('profileFoldBtn');
-		if (cardEl) cardEl.classList.toggle('collapsed', profileState.collapsed);
-		if (btnEl) btnEl.textContent = profileState.collapsed ? 'Mở rộng' : 'Thu gọn';
-		saveProfileToStorage();
-	}
-
-	function toggleProfileCardCollapse(){
-		setProfileCardCollapsed(!profileState.collapsed);
-	}
-
-	function setVipTier(tierKey){
-		if (!TIER_META[tierKey]) return;
-		profileState.tier = tierKey;
-		renderProfileUI();
-		saveProfileToStorage();
-	}
-
-	function setAvatarFrame(frameClass){
-		profileState.frame = frameClass || 'frame-default';
-		renderProfileUI();
-		saveProfileToStorage();
-	}
-
-	function setWebpFrame(fileName){
-		profileState.webpFile = fileName || '';
-		renderProfileUI();
-		saveProfileToStorage();
-	}
-
-	function setNameBgAsset(fileName){
-		profileState.nameBgFile = fileName || '';
-		renderProfileUI();
-		saveProfileToStorage();
-	}
-
-	function setDanhHieuWebpAsset(fileName){
-		profileState.danhHieuWebpFile = fileName || '';
-		if (!Array.isArray(profileState.danhHieuSlots)) profileState.danhHieuSlots = ['','','',''];
-		profileState.danhHieuSlots[profileState.activeSlotIdx || 0] = fileName || '';
-		renderProfileUI();
-		saveProfileToStorage();
-	}
-
-	function applyProfileInputs(){
-		var nameEl = document.getElementById('profileNameInput');
-		var titleEl = document.getElementById('profileTitleInput');
-		var tierEl = document.getElementById('profileTierSelect');
-		var frameEl = document.getElementById('profileFrameSelect');
-		var webpEl = document.getElementById('profileWebpSelect');
-		var dirEl = document.getElementById('profileWebpDirInput');
-		var bgSelEl = document.getElementById('profileNameBgSelect');
-		var bgDirEl = document.getElementById('profileNameBgDirInput');
-		var dhSelEl = document.getElementById('profileDanhHieuWebpSelect');
-		var dhDirEl = document.getElementById('profileDanhHieuDirInput');
-		var urlEl = document.getElementById('profileAvatarUrlInput');
-
-		if (nameEl && nameEl.value.trim()) profileState.name = nameEl.value.trim();
-		if (titleEl && titleEl.value.trim()) profileState.title = titleEl.value.trim();
-		if (tierEl && TIER_META[tierEl.value]) profileState.tier = tierEl.value;
-		if (frameEl && frameEl.value) profileState.frame = frameEl.value;
-		if (webpEl) profileState.webpFile = webpEl.value || '';
-		if (dirEl && document.activeElement === dirEl) profileState.webpBaseDir = dirEl.value.trim();
-		if (bgSelEl) profileState.nameBgFile = bgSelEl.value || '';
-		if (bgDirEl && document.activeElement === bgDirEl) profileState.nameBgDir = bgDirEl.value.trim();
-		if (dhSelEl) profileState.danhHieuWebpFile = dhSelEl.value || '';
-		if (dhDirEl && document.activeElement === dhDirEl) profileState.danhHieuWebpDir = dhDirEl.value.trim();
-		if (urlEl && urlEl.value.trim()) profileState.avatar = urlEl.value.trim();
-
-		renderProfileUI();
-		saveProfileToStorage();
-	}
-
-	function handleAvatarFileUpload(inputEl){
-		if (!inputEl || !inputEl.files || !inputEl.files[0]) return;
-		var file = inputEl.files[0];
-		var reader = new FileReader();
-		reader.onload = function(evt){
-			if (evt && evt.target && evt.target.result) {
-				profileState.avatar = evt.target.result;
-				var urlEl = document.getElementById('profileAvatarUrlInput');
-				if (urlEl) urlEl.value = '';
-				renderProfileUI();
-				saveProfileToStorage();
-			}
-		};
-		reader.readAsDataURL(file);
-	}
-
-	function cyclePresetAvatar(){
-		var curIdx = -1;
-		for (var i = 0; i < PRESET_AVATARS.length; i++) {
-			if (PRESET_AVATARS[i].url === profileState.avatar) {
-				curIdx = i;
-				break;
-			}
+	var foundBg = findNameBgAsset(profileState.nameBgFile);
+	var effectiveBgDir = String(profileState.nameBgDir || '').replace(/\/+$/, '') || (foundBg ? foundBg.dir.replace(/\/+$/, '') : '');
+	var fullBgSrc = profileState.nameBgFile ? (effectiveBgDir ? (effectiveBgDir + '/' + profileState.nameBgFile) : profileState.nameBgFile) : '';
+	if (nameStageEl) {
+		if (fullBgSrc) {
+			nameStageEl.style.backgroundImage = 'url("' + fullBgSrc + '")';
+			nameStageEl.className = 'name-bg-stage has-name-bg';
+		} else {
+			nameStageEl.style.backgroundImage = '';
+			nameStageEl.className = 'name-bg-stage';
 		}
-		var next = PRESET_AVATARS[(curIdx + 1) % PRESET_AVATARS.length];
-		profileState.avatar = next.url;
-		renderProfileUI();
-		saveProfileToStorage();
 	}
 
-	function addCurrentToTitleBoard(){
-		applyProfileInputs();
-		var newItem = {
-			id: 't_' + Date.now(),
-			name: profileState.name,
-			title: profileState.title,
-			tier: profileState.tier,
-			webpFile: profileState.webpFile,
-			nameBgFile: profileState.nameBgFile,
-			danhHieuWebpFile: profileState.danhHieuWebpFile
-		};
-		titleBoardEntries.unshift(newItem);
-		if (titleBoardEntries.length > 20) titleBoardEntries.pop();
-		renderTitleBoard();
-		saveProfileToStorage();
-	}
-
-	function applyBoardEntry(idx){
-		var item = titleBoardEntries[idx];
-		if (!item) return;
-		profileState.name = item.name;
-		profileState.title = item.title;
-		profileState.tier = TIER_META[item.tier] ? item.tier : 'VIP';
-		if (typeof item.webpFile === 'string') profileState.webpFile = item.webpFile;
-		if (typeof item.nameBgFile === 'string') profileState.nameBgFile = item.nameBgFile;
-		if (typeof item.danhHieuWebpFile === 'string') {
-			profileState.danhHieuWebpFile = item.danhHieuWebpFile;
-			profileState.danhHieuSlots[3] = item.danhHieuWebpFile;
+	var cleanDhDir = String(profileState.danhHieuWebpDir || '').replace(/\/+$/, '');
+	var fullDhSrc = profileState.danhHieuWebpFile ? (cleanDhDir ? (cleanDhDir + '/' + profileState.danhHieuWebpFile) : profileState.danhHieuWebpFile) : '';
+	if (dhImgEl) {
+		dhImgEl.classList.remove('loaded');
+		if (fullDhSrc) {
+			dhImgEl.className = 'danh-hieu-webp-img visible';
+			dhImgEl.alt = profileState.danhHieuWebpFile;
+			dhImgEl.onload = function(){ dhImgEl.classList.add('loaded'); };
+			dhImgEl.onerror = function(){ dhImgEl.classList.remove('loaded'); dhImgEl.removeAttribute('src'); };
+			dhImgEl.src = fullDhSrc;
+			if (dhImgEl.complete && dhImgEl.naturalWidth > 0) dhImgEl.classList.add('loaded');
+		} else {
+			dhImgEl.removeAttribute('src');
+			dhImgEl.className = 'danh-hieu-webp-img';
 		}
-		renderProfileUI();
-		saveProfileToStorage();
 	}
 
-	function removeBoardEntry(idx){
-		if (titleBoardEntries.length <= 1) return;
-		titleBoardEntries.splice(idx, 1);
-		renderTitleBoard();
-		saveProfileToStorage();
+	syncRotatorBadge();
+
+	if (webpBannerEl) webpBannerEl.textContent = profileState.webpFile ? ('Khung .webp: ' + profileState.webpFile) : 'Khung .webp: Chưa chọn';
+	if (bgBannerEl) bgBannerEl.textContent = profileState.nameBgFile ? ('Background tên: ' + profileState.nameBgFile) : 'Background tên: Chưa chọn';
+	if (dhBannerEl) dhBannerEl.textContent = profileState.danhHieuWebpFile ? ('Danh hiệu .webp: ' + (fullDhSrc || profileState.danhHieuWebpFile)) : 'Danh hiệu .webp: Chưa chọn';
+
+	var setVal = function(id, val){ var el = document.getElementById(id); if (el && document.activeElement !== el) el.value = val; };
+	setVal('profileNameInput', profileState.name);
+	setVal('profileTitleInput', profileState.title);
+	setVal('profileWebpDirInput', profileState.webpBaseDir || '');
+	setVal('profileNameBgDirInput', profileState.nameBgDir || '');
+	setVal('profileDanhHieuDirInput', profileState.danhHieuWebpDir || '');
+	var tierSel = document.getElementById('profileTierSelect'); if (tierSel) tierSel.value = profileState.tier;
+	var frameSel = document.getElementById('profileFrameSelect'); if (frameSel) frameSel.value = profileState.frame || 'frame-default';
+	var webpSel = document.getElementById('profileWebpSelect'); if (webpSel) webpSel.value = profileState.webpFile || '';
+	var bgSel = document.getElementById('profileNameBgSelect'); if (bgSel) bgSel.value = profileState.nameBgFile || '';
+	var dhSel = document.getElementById('profileDanhHieuWebpSelect'); if (dhSel) dhSel.value = profileState.danhHieuWebpFile || '';
+
+	var tiers = ['VIP', 'SVIP', 'URSVIP', 'ULTRAVIP'];
+	for (var i = 0; i < tiers.length; i++) {
+		var b = document.getElementById('tierBtn_' + tiers[i]);
+		if (b) b.className = (profileState.tier === tiers[i]) ? 'tier-btn active' : 'tier-btn';
 	}
+	['titles', 'frame', 'board'].forEach(function(dName){
+		var tBtn = document.getElementById('drawerTabBtn_' + dName);
+		var tPanel = document.getElementById('drawerPanel_' + dName);
+		var isOpen = (profileState.activeDrawer === dName);
+		if (tBtn) tBtn.className = 'profile-tab-btn' + (isOpen ? ' active' : '');
+		if (tPanel) tPanel.className = 'profile-drawer-panel' + (isOpen ? ' open' : '');
+	});
+	renderTitleBoard();
+}
 
-	function renderTitleBoard(){
-		var listEl = document.getElementById('titleBoardList');
-		if (!listEl) return;
-		var html = '';
-		for (var i = 0; i < titleBoardEntries.length; i++) {
-			var it = titleBoardEntries[i];
-			var isSel = (it.name === profileState.name && it.title === profileState.title && it.tier === profileState.tier);
-			var frameLabel = it.webpFile ? it.webpFile : 'Mặc định';
-			var bgLabel = it.nameBgFile ? it.nameBgFile : 'Không có';
-			var dhLabel = it.danhHieuWebpFile ? it.danhHieuWebpFile : 'Chữ thường';
-			html +=
-				'<div class="title-board-item' + (isSel ? ' selected' : '') + '">' +
-					'<div class="title-board-meta">' +
-						'<b>' + escapePlainText(it.name) + '</b> ' +
-						'<span style="color:#fde68a;">[' + escapePlainText(it.tier) + ']</span><br>' +
-						'<span style="color:#cbd5e1;">Danh hiệu: ' + escapePlainText(it.title) + '</span><br>' +
-						'<span style="color:#fef08a;font-family:Consolas,monospace;font-size:11px;">DH .webp: ' + escapePlainText(dhLabel) + '</span><br>' +
-						'<span style="color:#5eead4;font-family:Consolas,monospace;font-size:11px;">Khung: ' + escapePlainText(frameLabel) + '</span><br>' +
-						'<span style="color:#f9a8d4;font-family:Consolas,monospace;font-size:11px;">BG tên: ' + escapePlainText(bgLabel) + '</span>' +
-					'</div>' +
-					'<div class="title-board-actions">' +
-						'<button type="button" class="ctrl-mini-btn" onclick="applyBoardEntry(' + i + ')">Dùng</button>' +
-						'<button type="button" class="ctrl-mini-btn" onclick="removeBoardEntry(' + i + ')">Xóa</button>' +
-					'</div>' +
-				'</div>';
-		}
-		listEl.innerHTML = html;
+/* ========== 100 CÂU THẢ THÍNH / 100 BÀI THƠ HÀI / 100 LỜI YÊU (RIÊNG BIỆT) ========== */
+var thinh100Bank = [
+	'Gặp em xong, linh lực của anh dâng trào như vừa nuốt viên đan dược tăng 99% độ mê.',
+	'Trái đất tròn vo, nhưng điểm dừng của anh chỉ có mình em.',
+	'Tu tiên cả đời mới mong phi thăng, còn gặp em một cái là anh lên thiên đàng luôn rồi!',
+	'Em có biết vì sao Wifi nhà anh yếu không? Vì toàn bộ băng thông đang bận tải hình bóng em!',
+	'Bế quan trăm năm chưa phá được tâm ma, hóa ra tâm ma lớn nhất chính là nụ cười của em.',
+	'Anh không cần bảo kiếm vô song, chỉ cần một tin nhắn "hôm nay em rảnh" của em.',
+	'Nhìn em cười một cái, nguyên thần anh suýt rớt khỏi xác.',
+	'Tông môn có thể mất, nhưng chỗ đứng của em trong tim anh thì vĩnh viễn bất bại.',
+	'Hôm nay trời đẹp, nhưng không đẹp bằng lúc em chịu rep tin nhắn.',
+	'Đạo lữ của anh ơi, cho anh xin một vé làm người bảo hộ trọn đời.',
+	'Hôm nay anh không cần nạp VIP, chỉ cần em cười một cái là đủ kích hoạt hào quang.',
+	'Lịch sử ghi nhận nhiều kỳ tích, nhưng kỳ tích lớn nhất là anh gặp được em.',
+	'Anh vốn hệ Lôi, vậy mà chạm vào ánh mắt em lại hóa hệ Mê.',
+	'Trời có thể mưa tầm tã, nhưng nụ cười của em vẫn là nắng ấm nhất.',
+	'Nếu trái tim là một cái map, thì tọa độ của em luôn nằm ở trung tâm.',
+	'Người ta luyện đan cầu trường sinh, anh chỉ cầu mỗi tối được chúc em ngủ ngon.',
+	'Em đừng thả thính nữa, lồng ngực anh sắp quá tải rồi.',
+	'Cà phê làm anh tỉnh táo, còn em làm anh mất ngủ.',
+	'Giang hồ hiểm ác, nhưng sau lưng em luôn có anh chắn gió.',
+	'Anh không giỏi tính toán, nhưng cộng trừ nhân chia thế nào cũng ra: Anh + Em = Đủ.',
+	'Thế giới có 8 tỷ người, mà thuật tìm kiếm của anh chỉ trả về mỗi em.',
+	'Nghe nói em thích người dịu dàng, trùng hợp ghê, anh đang bật chế độ đó.',
+	'Linh thạch có thể hết, nhưng sự ưu tiên dành cho em thì không bao giờ cạn.',
+	'Em đứng ở đâu, chỗ đó tự nhiên thành cảnh đẹp.',
+	'Mỗi lần em online, thanh HP của anh hồi đầy trong nửa giây.',
+	'Anh chẳng cần bản đồ kho báu, vì kho báu lớn nhất đang đọc tin nhắn này.',
+	'Gió chiều có thể thổi bay mây, nhưng không thổi bay được nỗi nhớ em.',
+	'Nếu yêu em là một nhiệm vụ, anh xin nhận làm nhiệm vụ hằng ngày không cần phần thưởng.',
+	'Ánh đèn neon rực rỡ mấy cũng không sáng bằng lúc em gọi tên anh.',
+	'Độ khó của cuộc sống tăng cao, may mà có em làm buff tinh thần.',
+	'Anh không phải thợ săn, nhưng cứ thấy em là tự động khóa mục tiêu.',
+	'Một câu "ừ" của em giá trị hơn cả rương đồ thần thoại.',
+	'Có những ngày chẳng cần làm gì, chỉ cần nghĩ tới em là thấy nhẹ lòng.',
+	'Trà sữa thiếu trân châu thì nhạt, đời anh thiếu em thì lạc hướng.',
+	'Mắt em có ma thuật gì mà nhìn một lần là quên luôn đường về?',
+	'Giữa muôn trùng sóng gió, em là bến đỗ an toàn nhất.',
+	'Anh sẵn sàng làm NPC đứng canh trước cổng nhà em chỉ để được chào buổi sáng.',
+	'Không cần kim cương lấp lánh, chỉ cần thấy em bình yên là đủ.',
+	'Nếu tình yêu có bảng xếp hạng, em giữ Top 1 vĩnh viễn.',
+	'Hôm nay em mặc gì cũng đẹp, nhưng đẹp nhất vẫn là khi cười với anh.',
+	'Linh thú mạnh nhất không phải rồng lửa, mà là trái tim đập loạn vì em.',
+	'Anh không hứa cho em cả bầu trời, chỉ hứa luôn ngước lên cùng em.',
+	'Đừng hỏi vì sao anh hay cười, cứ mở lịch sử chat là thấy lý do.',
+	'Một tin nhắn của em bằng cả trăm chiêu thức hồi máu.',
+	'Càng quen em, anh càng tin vào chữ duyên.',
+	'Khoảng cách địa lý chỉ là con số, còn thương em là thật.',
+	'Em là ngoại lệ duy nhất trong mọi nguyên tắc của anh.',
+	'Nếu có kiếp sau, anh vẫn muốn bấm nút "đồng ý" thêm lần nữa.',
+	'Chữ ký đẹp nhất của anh là cái tên em trong danh bạ.',
+	'Trời lạnh rồi, nhớ mặc ấm, còn phần sưởi tim cứ để anh lo.',
+	'Anh không giỏi văn chương, chỉ biết viết đúng hai chữ: thương em.',
+	'Mỗi lần em dỗi, thế giới của anh lại chậm lại vài nhịp.',
+	'Cảm ơn em đã xuất hiện và làm mọi thứ bớt nhạt nhòa.',
+	'Đứng cạnh em, mọi áp lực ngoài kia đều tự động thu nhỏ.',
+	'Nếu em là một bản nhạc, anh xin nghe đi nghe lại không bao giờ tắt.',
+	'Anh không cần phép dịch chuyển tức thời, chỉ mong vừa nhớ em là thấy em.',
+	'Chưa từng thấy ai vừa đáng yêu vừa đúng gu như em.',
+	'Sức mạnh lớn nhất của anh là sự kiên nhẫn chờ em rep.',
+	'Đêm khuya có sao trời, ban ngày có em.',
+	'Em có thể đổi avatar trăm lần, nhưng vị trí trong lòng anh thì cố định.',
+	'Một cái gật đầu của em đủ làm cả ngày của anh bừng sáng.',
+	'Anh chẳng cần danh hiệu hào nhoáng, chỉ cần danh hiệu "người thương của em".',
+	'Thế gian rộng lớn, may mà không lạc mất nhau.',
+	'Nếu có giải thưởng cho người nhớ em nhiều nhất, chắc anh lập hat-trick.',
+	'Em là lý do khiến những ngày bình thường trở nên đáng nhớ.',
+	'Không cần hẹn ước đao to búa lớn, chỉ cần đi cùng nhau thêm một đoạn.',
+	'Nụ cười của em là liều thuốc giảm stress hiệu quả nhất.',
+	'Dù bận rộn tới đâu, anh vẫn chừa sẵn một góc nhỏ cho em.',
+	'Anh thích cách em xuất hiện nhẹ nhàng mà ở lại rất lâu.',
+	'Có em rồi, mấy lời chúc may mắn khác cũng thành thừa.',
+	'Đôi khi chẳng cần nói gì, chỉ cần biết em đang ổn là đủ.',
+	'Em là điểm sáng khiến khung hình cuộc sống của anh có màu.',
+	'Nếu trái tim có bộ đếm, nhịp nhanh nhất luôn dành cho em.',
+	'Hôm nay anh lại thua em thêm một hiệp — hiệp thua vì quá thương.',
+	'Cảm giác được em quan tâm giống như mở hòm ra trúng đồ hiếm.',
+	'Đừng hỏi anh thích gì, cứ nhìn người đang đọc dòng này là rõ.',
+	'Thời gian trôi nhanh thật, nhất là những lúc nói chuyện với em.',
+	'Anh không cần cả thế giới vỗ tay, chỉ cần em mỉm cười.',
+	'Mọi con đường đều dẫn về nhà, và nhà là nơi có em.',
+	'Em làm mấy câu sến súa của anh nghe cũng có lý.',
+	'Nếu có nút tua lại, anh sẽ tua chậm khoảnh khắc gặp em.',
+	'Chẳng cần filter lung linh, em tự nhiên đã đủ nổi bật.',
+	'Sự hiện diện của em là món quà không cần gói.',
+	'Anh có thể quên nhiều thứ, trừ cách em làm anh rung động.',
+	'Tình cảm này không cần phô trương, chỉ cần bền bỉ.',
+	'Gặp đúng người, mọi chờ đợi đều hóa xứng đáng.',
+	'Em là dấu chấm hết cho những ngày lang thang vô định.',
+	'Một cái ôm từ xa cũng đủ làm ấm cả buổi tối.',
+	'Càng nhìn càng thấy em giống "chân ái" của anh.',
+	'Không cần lời hứa hoa mỹ, hành động của anh luôn hướng về em.',
+	'Nếu hạnh phúc có hình dáng, chắc nó giống nụ cười của em.',
+	'Hôm nay em có mệt không? Ghé vào đây nghỉ một chút nhé.',
+	'Anh nhận phần ngốc nghếch, còn phần cưng chiều thì dành hết cho em.',
+	'Dù ngoài kia ồn ào thế nào, bên em vẫn là vùng yên tĩnh.',
+	'Chữ "thương" viết ngắn vậy thôi mà giữ được lâu lắm.',
+	'Cảm ơn vì đã cho anh cơ hội được thích em.',
+	'Đừng đi đâu xa nhé, anh vẫn đứng ở đây chờ.',
+	'Mỗi ngày thêm một chút, chẳng mấy chốc đầy cả đời.',
+	'Nếu em hỏi anh cần gì nhất lúc này, câu trả lời vẫn là em.',
+	'Hết 100 câu rồi, nhưng thương em thì vẫn chưa hết.'
+];
+
+var funnyPoem100Bank = [
+	'Trăm năm bia đá cũng mòn,\nGặp em một cái linh hồn bay luôn!',
+	'Trà sữa thì ngọt trân châu,\nCòn anh thì chỉ mong có em.',
+	'Bế quan luyện kiếm bao năm,\nNhìn em cười một cái tâm rụng liền!',
+	'Hôm nay trời đẹp mây xanh,\nCho anh xin phép làm anh của nàng.',
+	'Ăn no rồi lại nằm dài,\nNhớ em một cái bấm hoài không thôi.',
+	'Kiếm pháp anh chưa đạt cảnh giới,\nMà si mê em đã mãn cấp rồi.',
+	'Đêm khuya không ngủ lướt màn,\nThấy em online là tim vỡ tan.',
+	'Ví tiền thì mỏng như tờ,\nMà thương em lại dày hơn cuốn từ điển.',
+	'Sáng ra chưa kịp đánh răng,\nĐã mở điện thoại xem nàng rep chưa.',
+	'Định làm lãng tử giang hồ,\nAi ngờ gặp em thành đồ lụy tình.',
+	'Trời mưa bong bóng phập phồng,\nAnh đây chỉ muốn làm chồng... à thôi.',
+	'Cơm nguội hâm lại còn ngon,\nCòn anh hâm mộ em luôn từng ngày.',
+	'Đang tu luyện giữa rừng sâu,\nNghe tin em dỗi vội mau quay về.',
+	'Lương chưa về tới tài khoản,\nMà độ thương em đã vượt hạn mức.',
+	'Nắng chiều tắt nắng hoàng hôn,\nEm mà không rep là hồn anh bay.',
+	'Học hành thì dốt đặc cán mai,\nMà canh giờ em rep thì siêu phàm.',
+	'Mì tôm hai trứng hết rồi,\nNhưng tình anh gửi vẫn ngồi đợi em.',
+	'Đao kiếm vô tình không sợ,\nChỉ sợ em bơ suốt cả ngày.',
+	'Trồng rau chờ ngày hái quả,\nThả thính chờ em... hóa ra vẫn chờ.',
+	'Gió đưa cành trúc la đà,\nAnh đây xin ứng cử là người yêu.',
+	'Ngủ trưa một giấc thật sâu,\nMơ thấy em bảo: "Ừ, lâu rồi chưa gặp".',
+	'Bình thường lạnh lùng như băng,\nGặp em một cái hóa thằng hề ngay.',
+	'Pin điện thoại còn 1 phần trăm,\nMà vẫn cố nhắn chúc em ngủ ngon.',
+	'Thiên hạ đệ nhất khinh công,\nChạy hoài vẫn kẹt trong vòng tay em.',
+	'Trà đào cam sả mát lòng,\nCòn anh mát dạ khi mong được gần.',
+	'Định ăn kiêng giữ dáng thon,\nAi ngờ rủ em đi ăn thêm phần.',
+	'Mây trôi lững lờ cuối trời,\nAnh đây chỉ muốn được mời em ăn.',
+	'Đọc sách thì ngủ gật ngay,\nĐọc tin em nhắn tỉnh say cả ngày.',
+	'Kiếp này không nợ công danh,\nChỉ nợ em một ly chanh... với đời.',
+	'Rồng bay phượng múa trên cao,\nAnh nằm dưới đất ngước vào... nhớ em.',
+	'Thứ Hai uể oải lê thê,\nMay mà có em kéo về trạng thái vui.',
+	'Đừng hỏi anh có gì không,\nChỉ có tấm lòng... với đống meme.',
+	'Trăng lên đỉnh núi sáng ngời,\nAnh ngồi đếm sao... rồi lại ngồi chờ.',
+	'Luyện công tẩu hỏa nhập ma,\nVì xem ảnh cũ hóa ra quá ghiền.',
+	'Bánh tráng trộn cay xé lưỡi,\nThương em thì ngọt tới tận xương.',
+	'Đi làm thì ngáp ngắn dài,\nVề nhà nhắn em là tài năng xuất hiện.',
+	'Nghe nói em thích soái ca,\nAnh đây xin nhận... soái ca hệ hài.',
+	'Đường về nhà em xa xôi,\nNhưng đường vào tim em thôi... hơi kẹt.',
+	'Nước chảy đá mòn là thường,\nAnh đây kiên nhẫn... đợi nàng thương thôi.',
+	'Mùa đông gió rét căm căm,\nCó thêm em nữa khỏi nằm co ro.',
+	'Ví thì rỗng, bụng thì kêu,\nNhưng mà quyết tâm... vẫn chiều em luôn.',
+	'Đang làm việc rất nghiêm túc,\nBỗng dưng nhớ em... thôi cục tác cười.',
+	'Chữ nghĩa thì chẳng bao nhiêu,\nNhưng mà quyết tâm... viết nhiều lời hay.',
+	'Thả một câu, chờ ba canh,\nThấy em "seen" cái... thôi đành cười trừ.',
+	'Cây cao bóng cả che mát,\nEm mà giận dỗi là nát tim anh.',
+	'Ăn vặt thì chẳng bao giờ ngán,\nNhắn tin với em thì chán sao nổi.',
+	'Sáng cà phê, tối trà chanh,\nĐêm về lại tự... hành xác vì nhớ.',
+	'Đao chưa kịp rút khỏi bao,\nEm cười một cái đã trao mất hồn.',
+	'Trời xanh mây trắng nắng vàng,\nAnh đây xin nộp đơn sang làm chồng.',
+	'Định sống tối giản, ít lời,\nGặp em cái lại nói hoài không thôi.',
+	'Hôm nay trời đổ cơn mưa,\nAnh ngồi hóng gió... và chưa thấy rep.',
+	'Mỗi ngày một chút dễ thương,\nCộng dồn lại chắc... ra phường đăng ký.',
+	'Đang tập làm người trưởng thành,\nThấy em dỗi cái lại thành trẻ con.',
+	'Linh đan chưa kịp luyện xong,\nĐã bị em hớp mất phần hồn kia.',
+	'Chạy deadline muốn rụng rời,\nNhớ em một cái lại cười như điên.',
+	'Sông sâu còn có thể dò,\nLòng anh thương em... khỏi đo cho mệt.',
+	'Ngồi yên một chỗ chẳng sao,\nChỉ cần em gọi là lao tới liền.',
+	'Chè Thái sầu riêng thơm lừng,\nThương em thì chắc... không ngừng nghỉ đâu.',
+	'Đêm khuya bụng réo ầm ầm,\nMà vẫn cố gõ vài dòng cho vui.',
+	'Trăm đường binh pháp trong tay,\nGặp em một cái... bay luôn chiến thuật.',
+	'Nắng lên cho má em hồng,\nAnh đây xin nhận làm chồng... dự bị.',
+	'Lướt TikTok cả buổi chiều,\nChẳng bằng một cái... em kêu tên mình.',
+	'Thế gian lắm kẻ đa tình,\nRiêng anh chỉ có... một mình em thôi.',
+	'Trà sữa size L full topping,\nThương em mức max không cần loading.',
+	'Đang ngồi tính toán tương lai,\nBỗng dưng lòi ra... tên em ở đầu.',
+	'Mưa rơi ướt áo ướt quần,\nThương em thì ướt... cả phần con tim.',
+	'Học võ để tự vệ thân,\nAi ngờ gặp em... tự nguyện đầu hàng.',
+	'Ngày nào cũng muốn đi chơi,\nNhưng mà đi với em thôi mới vui.',
+	'Đèn xanh đèn đỏ còn chờ,\nHuống gì em bảo... đợi thêm chút.',
+	'Bút sa gà chết là thường,\nAnh đây lỡ viết... chữ thương mất rồi.',
+	'Ngồi buồn bẻ que đếm ngày,\nBao giờ mới được... nắm tay dạo vườn.',
+	'Cơm canh nóng hổi vừa thổi,\nNhớ em một cái... quên luôn cả ăn.',
+	'Định làm đại hiệp oai phong,\nAi ngờ nghe tiếng em mong lại hiền.',
+	'Trời quang mây tạnh đẹp ghê,\nĐúng ngày em hứa... chưa về tới nơi.',
+	'Sức bền thì có hạn thôi,\nRiêng phần chiều em... đứng ngồi không yên.',
+	'Đêm nay trăng sáng vằng vặc,\nAnh ngồi tự hỏi... sao mặt em xinh.',
+	'Cà phê sữa đá đậm đà,\nThương em đậm nhất... cả nhà đều hay.',
+	'Đang tập thói quen dậy sớm,\nVì muốn là người... chúc em đầu ngày.',
+	'Gặp người lạ thì ít lời,\nGặp em một cái... nói hoài hết hơi.',
+	'Kho báu chôn giấu dưới sâu,\nCòn anh chôn chặt... mối sầu nhớ em.',
+	'Đừng đùa với lửa dễ bỏng,\nĐừng đùa với anh... dễ hỏng tim luôn.',
+	'Trưa hè oi ả quá trời,\nQuạt quay vù vù... vẫn lời nhớ em.',
+	'Lên đồ bảnh bao ra đường,\nMục tiêu duy nhất... là phường nhà em.',
+	'Đang yên đang lành tự nhiên,\nMở ảnh em ngắm... rồi cười một mình.',
+	'Thơ hay thì chẳng có nhiều,\nChỉ mong đọc xong... em chiều một xíu.',
+	'Đường dài mới biết ngựa hay,\nYêu lâu mới biết... mê ngay từ đầu.',
+	'Hôm nay không có gì làm,\nĐem lòng ra nhớ... cho ngàn phần vui.',
+	'Trái cây dầm sữa mát lành,\nThương em thì mát... cả cành lẫn hoa.',
+	'Nghe lời bác sĩ ăn rau,\nNghe lời con tim... đi đâu cũng về.',
+	'Đêm khuya gõ phím lạch cạch,\nGửi vài câu nhảm... mong em bật cười.',
+	'Cửa nhà khóa kỹ lắm rồi,\nMà sao em bước vào ngồi... gọn ghẽ thế.',
+	'Nắng chiều rải mật vàng ươm,\nAnh đây chỉ muốn... được thương em hoài.',
+	'Ví hơi eo hẹp một xíu,\nNhưng mà độ mê... thì siêu cấp VIP.',
+	'Đang tính đổi kiểu tóc mới,\nSợ em không nhận ra... nên thôi để vậy.',
+	'Gió xuân nhè nhẹ thổi qua,\nChúc em một ngày... thật là dễ thương.',
+	'Hết bài thơ hài thứ chín mươi sáu,\nVẫn chưa hết cái... sự lụy em.',
+	'Ăn no rồi lại cười khì,\nVì nhớ ra mình... sắp đi gặp nàng.',
+	'Chữ tâm kia mới bằng ba,\nChữ thương em chắc... gấp ba lần liền.',
+	'Hết 100 bài thơ rồi,\nCòn anh thì vẫn... ngồi đây đợi em.'
+];
+
+var love100Bank = [
+	'Thương em nhiều tới mức thấy em dỗi cũng thấy dễ thương như boss mèo đòi pate.',
+	'Bấm trúng nút này rồi là hết đường thoát khỏi vòng tay anh, kể cả có xài khinh công!',
+	'Người ta thì sợ lỡ chuyến xe buýt cuối, còn anh chỉ sợ lỡ mất một ngày làm em cười.',
+	'Ví em là cốc trà sữa full topping thì anh nguyện làm cái ống hút gắn chặt suốt đời.',
+	'Đạo tâm anh vốn vững như bàn thạch, mà gặp em cười một cái là tự nhiên rớt mất nửa cây máu.',
+	'Dù có xuyên qua bao nhiêu kiếp nạn, anh vẫn chọn đứng về phía em.',
+	'Yêu em là điều tự nhiên nhất mà anh từng làm.',
+	'Cảm ơn em đã mang tới cho cuộc đời anh nhiều sự dịu dàng đến thế.',
+	'Mỗi ngày trôi qua, anh lại thấy thương em thêm một chút.',
+	'Không cần phải hoàn hảo, chỉ cần là em là đủ.',
+	'Anh thích cách em lắng nghe, thích cách em cười, và thích cả những lúc em im lặng.',
+	'Nếu có ai hỏi anh hạnh phúc là gì, anh sẽ kể về em.',
+	'Bên em, anh không cần phải gồng mình tỏ ra mạnh mẽ.',
+	'Chặng đường phía trước còn dài, đi chậm cũng được, miễn là có em.',
+	'Thương em không phải vì nhất thời, mà là vì đã chọn.',
+	'Giữa bao nhiêu lựa chọn, em vẫn là câu trả lời đầu tiên của anh.',
+	'Anh mong mọi điều tốt đẹp nhất trên đời đều tìm thấy em.',
+	'Dù nắng hay mưa, anh vẫn muốn là người hỏi thăm em đầu tiên.',
+	'Cảm ơn em vì đã xuất hiện đúng lúc anh cần nhất.',
+	'Tình yêu của anh dành cho em luôn rõ ràng và không đổi.',
+	'Chỉ cần thấy em khỏe mạnh, mọi mệt mỏi của anh đều tan biến.',
+	'Anh yêu cả những thói quen nhỏ xíu của em.',
+	'Nếu một ngày em thấy cô đơn, hãy nhớ anh luôn ở đây.',
+	'Em là lý do khiến anh muốn cố gắng mỗi ngày.',
+	'Không cần hoa lệ, chỉ cần bình yên cạnh nhau.',
+	'Thương em đến mức chẳng muốn giận em quá năm phút.',
+	'Mỗi tin nhắn của em đều làm ngày của anh nhẹ đi.',
+	'Anh trân trọng từng khoảnh khắc nhỏ bé mình có cùng nhau.',
+	'Dù thế giới thay đổi, sự ưu tiên của anh vẫn là em.',
+	'Em làm cho những ngày bình thường trở nên đáng mong chờ.',
+	'Anh không giỏi nói lời hoa mỹ, chỉ mong em cảm nhận được thật lòng.',
+	'Cảm ơn em đã kiên nhẫn với anh.',
+	'Yêu em là niềm vui bền bỉ nhất.',
+	'Khi em cười, cả không gian như sáng hơn.',
+	'Anh muốn cùng em đi qua thêm nhiều mùa nữa.',
+	'Thương em theo cách êm ái và lâu dài nhất.',
+	'Đôi khi chỉ cần một ánh nhìn của em là đủ hiểu.',
+	'Em là người khiến anh muốn trở thành phiên bản tốt hơn.',
+	'Dù bận rộn đến đâu, anh vẫn luôn dành chỗ cho em.',
+	'Tình cảm này không cần phô trương, chỉ cần em an tâm.',
+	'Anh thích nhất là lúc hai ta hiểu nhau không cần nhiều lời.',
+	'Cảm ơn vì đã cho anh được yêu thương em.',
+	'Em là bến bình yên sau những ngày dài.',
+	'Thương em từ những điều giản dị nhất.',
+	'Không ai có thể thay thế vị trí của em trong lòng anh.',
+	'Mong rằng nụ cười của em luôn rạng rỡ như hôm nay.',
+	'Anh sẵn sàng làm chỗ dựa mỗi khi em cần.',
+	'Yêu em là quyết định đúng đắn nhất của anh.',
+	'Mỗi lần nhớ em, anh chỉ muốn gặp em ngay.',
+	'Em là mảnh ghép làm bức tranh cuộc sống đủ đầy.',
+	'Dù có chuyện gì xảy ra, anh vẫn nắm tay em.',
+	'Thương em nhiều hơn những gì anh có thể diễn đạt.',
+	'Cảm ơn em đã làm dịu đi những ngày căng thẳng.',
+	'Anh thích cảm giác có em đồng hành.',
+	'Tình yêu này đủ lớn để che chở cho em.',
+	'Em là điều tuyệt vời nhất anh từng giữ gìn.',
+	'Mong mỗi sáng thức dậy của em đều bình an.',
+	'Anh luôn tự hào khi có em ở bên.',
+	'Yêu em không cần lý do, chỉ cần cảm xúc.',
+	'Chờ đợi em chưa bao giờ làm anh thấy uổng phí.',
+	'Em là bản nhạc hay nhất trong lòng anh.',
+	'Dù xa hay gần, em vẫn luôn ở rất gần.',
+	'Thương em qua từng mùa nắng mưa.',
+	'Anh muốn cùng em viết tiếp nhiều trang đẹp.',
+	'Cảm ơn em vì đã luôn là chính mình.',
+	'Ở cạnh em, thời gian như trôi chậm lại.',
+	'Anh yêu cách em quan tâm người khác.',
+	'Mọi lời chúc tốt đẹp nhất đều xin gửi cho em.',
+	'Thương em bằng cả sự chân thành.',
+	'Em là ánh sáng nhỏ trong những ngày tối.',
+	'Anh không hứa không bao giờ giận, chỉ hứa luôn quay về.',
+	'Yêu em là hành trình đẹp nhất anh từng đi.',
+	'Cảm ơn vì đã đến và ở lại.',
+	'Em là người khiến anh tin vào sự gắn bó.',
+	'Dù mệt mỏi thế nào, nghĩ tới em là có thêm sức.',
+	'Thương em từng chút một, không vội vàng.',
+	'Anh muốn lắng nghe mọi câu chuyện của em.',
+	'Em là món quà vô giá của hiện tại.',
+	'Chúc em luôn được cưng chiều đúng mức.',
+	'Tình cảm này vẫn vẹn nguyên như ngày đầu.',
+	'Anh thích nhìn em say sưa làm điều mình thích.',
+	'Em là lý do khiến anh mỉm cười vô cớ.',
+	'Dù có đi đâu, anh vẫn muốn về bên em.',
+	'Thương em sâu đậm và bền bỉ.',
+	'Cảm ơn em vì đã tạo nên những kỷ niệm.',
+	'Em là người đầu tiên và cuối cùng anh nghĩ tới mỗi tối.',
+	'Anh luôn ở đây, sẵn sàng nghe em kể.',
+	'Yêu em là sự bình yên có tên gọi.',
+	'Mong rằng em luôn đủ đầy và hạnh phúc.',
+	'Thương em không điều kiện.',
+	'Em làm cho trái tim anh biết rung động lần nữa.',
+	'Dù mai sau thế nào, anh vẫn trân trọng em.',
+	'Cảm ơn em vì đã làm thế giới của anh ấm áp.',
+	'Anh yêu em nhiều hơn hôm qua, ít hơn ngày mai.',
+	'Em là điều đẹp đẽ nhất anh từng gặp.',
+	'Chặng đường này, có em là đủ.',
+	'Thương em bằng tất cả những gì anh có.',
+	'Mong mỗi ngày của em đều dịu dàng như lời này.',
+	'Anh vẫn sẽ thương em, lâu thật lâu.',
+	'Trăm lời yêu gom lại, vẫn chỉ muốn nói: Anh thương em.'
+];
+
+var thinhQueue = [], poemQueue = [], love100Queue = [];
+function shuffleIndices(len){
+	var arr = [];
+	for (var i = 0; i < len; i++) arr.push(i);
+	for (var j = arr.length - 1; j > 0; j--) {
+		var k = Math.floor(Math.random() * (j + 1));
+		var tmp = arr[j]; arr[j] = arr[k]; arr[k] = tmp;
 	}
-
-	function renderProfileUI(){
-		populateWebpSelect();
-		populateNameBgSelect();
-		populateDanhHieuWebpSelect();
-
-		var cardEl = document.getElementById('profileVipCard');
-		var foldBtn = document.getElementById('profileFoldBtn');
-		var stageEl = document.getElementById('avatarStageBox');
-		var imgEl = document.getElementById('avatarPreviewImg');
-		var webpImgEl = document.getElementById('avatarWebpOverlay');
-		var nameStageEl = document.getElementById('nameBgStageBox');
-		var dhImgEl = document.getElementById('danhHieuWebpImg');
-		var webpBannerEl = document.getElementById('selectedWebpBanner');
-		var bgBannerEl = document.getElementById('selectedNameBgBanner');
-		var dhBannerEl = document.getElementById('selectedDanhHieuBanner');
-		var crownEl = document.getElementById('vipCrownTag');
-		var nameDispEl = document.getElementById('profileDisplayName');
-		var tierPillEl = document.getElementById('profileTierPill');
-		var titleBadgeEl = document.getElementById('profileTitleBadge');
-
-		var nameInp = document.getElementById('profileNameInput');
-		var titleInp = document.getElementById('profileTitleInput');
-		var tierSel = document.getElementById('profileTierSelect');
-		var frameSel = document.getElementById('profileFrameSelect');
-		var webpSel = document.getElementById('profileWebpSelect');
-		var dirInp = document.getElementById('profileWebpDirInput');
-		var bgSel = document.getElementById('profileNameBgSelect');
-		var bgDirInp = document.getElementById('profileNameBgDirInput');
-		var dhSel = document.getElementById('profileDanhHieuWebpSelect');
-		var dhDirInp = document.getElementById('profileDanhHieuDirInput');
-		var genNameInp = document.getElementById('genNameInput');
-		var genTitleInp = document.getElementById('genContentInput');
-
-		var tMeta = TIER_META[profileState.tier] || TIER_META.VIP;
-		var tierLower = profileState.tier.toLowerCase();
-
-		if (cardEl) cardEl.className = 'profile-vip-card tier-' + tierLower + (profileState.collapsed ? ' collapsed' : '');
-		if (foldBtn) foldBtn.textContent = profileState.collapsed ? 'Mở rộng' : 'Thu gọn';
-		if (stageEl) stageEl.className = 'avatar-stage ' + (profileState.frame || 'frame-default');
-		if (imgEl) imgEl.src = profileState.avatar || DEFAULT_AVATAR_SVG;
-		if (crownEl) crownEl.textContent = tMeta.crown;
-		if (nameDispEl) nameDispEl.textContent = profileState.name;
-		if (tierPillEl) tierPillEl.textContent = tMeta.label;
-		if (titleBadgeEl) titleBadgeEl.textContent = '✦ ' + profileState.title;
-
-		var cleanWebpDir = String(profileState.webpBaseDir || '').replace(/\/+$/, '');
-		var fullWebpSrc = profileState.webpFile
-			? (cleanWebpDir ? (cleanWebpDir + '/' + profileState.webpFile) : profileState.webpFile)
-			: '';
-
-		if (webpImgEl) {
-			webpImgEl.classList.remove('loaded');
-			if (fullWebpSrc) {
-				webpImgEl.className = 'avatar-webp-overlay has-frame';
-				webpImgEl.onload = function(){ webpImgEl.classList.add('loaded'); };
-				webpImgEl.onerror = function(){
-					webpImgEl.classList.remove('loaded');
-					webpImgEl.removeAttribute('src');
-				};
-				webpImgEl.src = fullWebpSrc;
-				if (webpImgEl.complete && webpImgEl.naturalWidth > 0) webpImgEl.classList.add('loaded');
-			} else {
-				webpImgEl.removeAttribute('src');
-				webpImgEl.className = 'avatar-webp-overlay';
-			}
-		}
-
-		var foundBg = findNameBgAsset(profileState.nameBgFile);
-		var customBgDir = String(profileState.nameBgDir || '').replace(/\/+$/, '');
-		var effectiveBgDir = customBgDir || (foundBg ? foundBg.dir.replace(/\/+$/, '') : '');
-		var fullBgSrc = profileState.nameBgFile
-			? (effectiveBgDir ? (effectiveBgDir + '/' + profileState.nameBgFile) : profileState.nameBgFile)
-			: '';
-
-		if (nameStageEl) {
-			if (fullBgSrc) {
-				nameStageEl.style.backgroundImage = 'url("' + fullBgSrc + '")';
-				nameStageEl.className = 'name-bg-stage has-name-bg';
-			} else {
-				nameStageEl.style.backgroundImage = '';
-				nameStageEl.className = 'name-bg-stage';
-			}
-		}
-
-		var cleanDhDir = String(profileState.danhHieuWebpDir || '').replace(/\/+$/, '');
-		var fullDhSrc = profileState.danhHieuWebpFile
-			? (cleanDhDir ? (cleanDhDir + '/' + profileState.danhHieuWebpFile) : profileState.danhHieuWebpFile)
-			: '';
-
-		if (dhImgEl) {
-			dhImgEl.classList.remove('loaded');
-			if (fullDhSrc) {
-				dhImgEl.className = 'danh-hieu-webp-img visible';
-				dhImgEl.alt = profileState.danhHieuWebpFile;
-				dhImgEl.onload = function(){ dhImgEl.classList.add('loaded'); };
-				dhImgEl.onerror = function(){
-					dhImgEl.classList.remove('loaded');
-					dhImgEl.removeAttribute('src');
-				};
-				dhImgEl.src = fullDhSrc;
-				if (dhImgEl.complete && dhImgEl.naturalWidth > 0) dhImgEl.classList.add('loaded');
-			} else {
-				dhImgEl.removeAttribute('src');
-				dhImgEl.className = 'danh-hieu-webp-img';
-			}
-		}
-
-		syncRotatorBadge();
-
-		if (webpBannerEl) webpBannerEl.textContent = profileState.webpFile ? ('Khung .webp: ' + profileState.webpFile) : 'Khung .webp: Chưa chọn';
-		if (bgBannerEl) bgBannerEl.textContent = profileState.nameBgFile ? ('Background tên: ' + profileState.nameBgFile) : 'Background tên: Chưa chọn';
-		if (dhBannerEl) dhBannerEl.textContent = profileState.danhHieuWebpFile ? ('Danh hiệu .webp: ' + (fullDhSrc || profileState.danhHieuWebpFile)) : 'Danh hiệu .webp: Chưa chọn';
-
-		if (nameInp && document.activeElement !== nameInp) nameInp.value = profileState.name;
-		if (titleInp && document.activeElement !== titleInp) titleInp.value = profileState.title;
-		if (tierSel) tierSel.value = profileState.tier;
-		if (frameSel) frameSel.value = profileState.frame || 'frame-default';
-		if (webpSel) webpSel.value = profileState.webpFile || '';
-		if (dirInp && document.activeElement !== dirInp) dirInp.value = profileState.webpBaseDir || '';
-		if (bgSel) bgSel.value = profileState.nameBgFile || '';
-		if (bgDirInp && document.activeElement !== bgDirInp) bgDirInp.value = profileState.nameBgDir || '';
-		if (dhSel) dhSel.value = profileState.danhHieuWebpFile || '';
-		if (dhDirInp && document.activeElement !== dhDirInp) dhDirInp.value = profileState.danhHieuWebpDir || '';
-		if (genNameInp && !genNameInp.value) genNameInp.placeholder = 'Nhập tên (vd: ' + profileState.name + ')...';
-		if (genTitleInp && !genTitleInp.value) genTitleInp.placeholder = 'Danh hiệu (vd: ' + profileState.title + ')...';
-
-		var tiers = ['VIP', 'SVIP', 'URSVIP', 'ULTRAVIP'];
-		for (var i = 0; i < tiers.length; i++) {
-			var b = document.getElementById('tierBtn_' + tiers[i]);
-			if (b) b.className = (profileState.tier === tiers[i]) ? 'tier-btn active' : 'tier-btn';
-		}
-
-		['titles', 'frame', 'board'].forEach(function(dName){
-			var tBtn = document.getElementById('drawerTabBtn_' + dName);
-			var tPanel = document.getElementById('drawerPanel_' + dName);
-			var isOpen = (profileState.activeDrawer === dName);
-			if (tBtn) tBtn.className = 'profile-tab-btn' + (isOpen ? ' active' : '');
-			if (tPanel) tPanel.className = 'profile-drawer-panel' + (isOpen ? ' open' : '');
-		});
-
-		renderTitleBoard();
+	return arr;
+}
+function nextUniqueFrom(bank, queue){
+	if (!queue || queue.length === 0) {
+		var fresh = shuffleIndices(bank.length);
+		for (var i = 0; i < fresh.length; i++) queue.push(fresh[i]);
 	}
+	return bank[queue.pop()];
+}
+function generateRandomThinh(){
+	var picked = nextUniqueFrom(thinh100Bank, thinhQueue);
+	startCustomTypewriter('<b>[ THẢ THÍNH AURA • 100 CÂU ]</b><br><br>' + escapePlainText(picked), picked);
+}
+function generateRandomFunnyPoem(){
+	var picked = nextUniqueFrom(funnyPoem100Bank, poemQueue);
+	startCustomTypewriter('<b>[ THƠ HÀI • 100 BÀI ]</b><br><br>' + escapePlainText(picked), picked.replace(/\r?\n/g, ' / '));
+}
+function generateRandomLove100(){
+	var picked = nextUniqueFrom(love100Bank, love100Queue);
+	startCustomTypewriter('<b>[ LỜI YÊU • 100 CÂU ]</b><br><br>' + escapePlainText(picked), picked);
+}
 
-	var love100Bank = [
-		'Thương em nhiều tới mức thấy em dỗi cũng thấy dễ thương như boss mèo đòi pate.',
-		'Bấm trúng nút này rồi là hết đường thoát khỏi vòng tay anh, kể cả có xài khinh công!',
-		'Người ta thì sợ lỡ chuyến xe buýt cuối, còn anh chỉ sợ lỡ mất một ngày làm em cười.',
-		'Ví em là cốc trà sữa full topping thì anh nguyện làm cái ống hút gắn chặt suốt đời.',
-		'Đạo tâm anh vốn vững như bàn thạch, mà gặp em cười một cái là tự nhiên rớt mất nửa cây máu.'
-	];
-
-	var love100Queue = [];
-	var lastPickedLove100 = '';
-
-	function nextUniqueLove100(){
-		if (!love100Queue || love100Queue.length === 0) {
-			love100Queue = shuffleIndices(love100Bank.length);
-		}
-		var idx = love100Queue.pop();
-		var lineText = love100Bank[idx];
-		lastPickedLove100 = lineText;
-		return lineText;
+/* ========== TẠO TÊN 5 MẪU + 🇦🇧🇨 ========== */
+var boxedLetterMap = {
+	'A':'🇦','B':'🇧','C':'🇨','D':'🇩','E':'🇪','F':'🇫','G':'🇬','H':'🇭','I':'🇮','J':'🇯','K':'🇰','L':'🇱','M':'🇲',
+	'N':'🇳','O':'🇴','P':'🇵','Q':'🇶','R':'🇷','S':'🇸','T':'🇹','U':'🇺','V':'🇻','W':'🇼','X':'🇽','Y':'🇾','Z':'🇿'
+};
+function toBoxedLetters(str){
+	var upper = String(str || '').toUpperCase(), out = [];
+	for (var i = 0; i < upper.length; i++) {
+		var ch = upper.charAt(i);
+		out.push(boxedLetterMap[ch] ? boxedLetterMap[ch] : (ch === ' ' ? ' ' : str.charAt(i)));
 	}
-
-	function generateRandomLove100(){
-		var picked = nextUniqueLove100();
-		var html = '<b>[ LỜI YÊU • TỰ SINH ]</b><br><br>' + escapePlainText(picked);
-		startCustomTypewriter(html, picked);
+	return out.join(' ').replace(/\s{2,}/g, '  ').trim();
+}
+var nameStyleIndex = 0, gifHighlightEnabled = true;
+var nameStyleLabels = ['Mẫu 1: Viền ▁▁⌇ + Ⓥ','Mẫu 2: ✿ ♬ 亗 ★','Mẫu 3: Ｉ❤ＶＮ ▓★▓','Mẫu 4: Khung ╭─╮︱...︱╰─╯','Mẫu 5: Chữ ô vuông 🇦 🇧 🇨...'];
+function buildFormattedNameCode(rawName, rawContent, styleIdx){
+	var nameVal = (rawName && rawName.trim()) ? rawName.trim() : profileState.name;
+	var contentVal = (rawContent && rawContent.trim()) ? rawContent.trim() : profileState.title;
+	if (styleIdx === 1) return '[b][c][FFCC33]✿ ♬ メ ༒ ☉ 亗 〆★ [FF6600]' + contentVal + ' [FFD319]Ⓥ[EE82EE]' + nameVal;
+	if (styleIdx === 2) return '[b][c][FFFFFF]Ｉ❤ＶＮ[FF0000]▓[FFFF33]★[FF0000]▓[FF9900] ⑧⓪⁑ ' + contentVal + ' [EE82EE]' + nameVal;
+	if (styleIdx === 3) return '[b][c][FFCC33]╭─╮\n︱ ꚠ ︱' + contentVal + '┊' + nameVal + '[ff00ff]\n╰─╯';
+	if (styleIdx === 4) return '[b][c][ff9000]▁[ffffff]▁[808080]⌇ [FF6600]' + toBoxedLetters(contentVal) + ' [C][B][FFD319]Ⓥ[EE82EE]' + toBoxedLetters(nameVal);
+	return '[b][c][ff9000]▁[ffffff]▁[808080]⌇ [FF6600]' + contentVal + ' [C][B][FFD319]Ⓥ[EE82EE]' + nameVal;
+}
+function wrapGif112Text(innerHtml){ return '<span class="gif-112-text" style="color: red; font-weight: bold; color:#FF0000;">' + innerHtml + '</span>'; }
+function wrapLineFullSparkle(lineHtml){ return '<span class="aura-line-sparkle">' + lineHtml + '</span>'; }
+function apply111And112GifToTypedHtml(rawHtml){
+	var clean = String(rawHtml || '')
+		.replace(/<span[^>]*class=["']?gif-112-(?:text|highlight)["']?[^>]*>/gi, '')
+		.replace(/<span[^>]*class=["']?aura-line-sparkle["']?[^>]*>/gi, '')
+		.replace(/<\/span>/gi, '');
+	if (!gifHighlightEnabled) return clean;
+	return clean.split(/(<br\s*\/?>|<\/p\s*>)/i).map(function(part){
+		if (!part || /^(?:<br\s*\/?>|<\/p\s*>)$/i.test(part)) return part;
+		if (!part.replace(/<[^>]+>/g, '').replace(/&nbsp;/gi, ' ').trim()) return part;
+		return /color\s*:\s*(?:red|#ff0000|#ff3333)/i.test(part) ? wrapLineFullSparkle(wrapGif112Text(part)) : wrapLineFullSparkle(part);
+	}).join('');
+}
+function renderHexColorPreviewHtml(rawCode){
+	var str = String(rawCode || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\[(?:b|c)\]/gi,'');
+	var parts = str.split(/(\[[0-9a-fA-F]{6}\])/g), out = '', curColor = '#FF0000';
+	for (var i = 0; i < parts.length; i++) {
+		var seg = parts[i];
+		if (!seg) continue;
+		if (/^\[[0-9a-fA-F]{6}\]$/.test(seg)) curColor = '#' + seg.slice(1, 7);
+		else out += '<span style="color:' + curColor + ';font-weight:bold;">' + seg + '</span>';
 	}
-
-	var boxedLetterMap = {
-		'A': '🇦', 'B': '🇧', 'C': '🇨', 'D': '🇩', 'E': '🇪', 'F': '🇫',
-		'G': '🇬', 'H': '🇭', 'I': '🇮', 'J': '🇯', 'K': '🇰', 'L': '🇱',
-		'M': '🇲', 'N': '🇳', 'O': '🇴', 'P': '🇵', 'Q': '🇶', 'R': '🇷',
-		'S': '🇸', 'T': '🇹', 'U': '🇺', 'V': '🇻', 'W': '🇼', 'X': '🇽',
-		'Y': '🇾', 'Z': '🇿'
-	};
-
-	function toBoxedLetters(str){
-		var upper = String(str || '').toUpperCase();
-		var out = [];
-		for (var i = 0; i < upper.length; i++) {
-			var ch = upper.charAt(i);
-			if (boxedLetterMap[ch]) out.push(boxedLetterMap[ch]);
-			else if (ch === ' ') out.push(' ');
-			else out.push(str.charAt(i));
-		}
-		return out.join(' ').replace(/\s{2,}/g, '  ').trim();
-	}
-
-	var nameStyleIndex = 0;
-	var gifHighlightEnabled = true;
-	var nameStyleLabels = [
-		'Mẫu 1: Viền ▁▁⌇ + Ⓥ',
-		'Mẫu 2: ✿ ♬ 亗 ★',
-		'Mẫu 3: Ｉ❤ＶＮ ▓★▓',
-		'Mẫu 4: Khung ╭─╮︱...︱╰─╯',
-		'Mẫu 5: Chữ ô vuông 🇦 🇧 🇨...'
-	];
-
-	function buildFormattedNameCode(rawName, rawContent, styleIdx){
-		var nameVal = (rawName && rawName.trim()) ? rawName.trim() : profileState.name;
-		var contentVal = (rawContent && rawContent.trim()) ? rawContent.trim() : profileState.title;
-		var boxedName = toBoxedLetters(nameVal);
-		var boxedContent = toBoxedLetters(contentVal);
-
-		if (styleIdx === 1) return '[b][c][FFCC33]✿ ♬ メ ༒ ☉ 亗 〆★ [FF6600]' + contentVal + ' [FFD319]Ⓥ[EE82EE]' + nameVal;
-		if (styleIdx === 2) return '[b][c][FFFFFF]Ｉ❤ＶＮ[FF0000]▓[FFFF33]★[FF0000]▓[FF9900] ⑧⓪⁑ ' + contentVal + ' [EE82EE]' + nameVal;
-		if (styleIdx === 3) return '[b][c][FFCC33]╭─╮\n︱ ꚠ ︱' + contentVal + '┊' + nameVal + '[ff00ff]\n╰─╯';
-		if (styleIdx === 4) return '[b][c][ff9000]▁[ffffff]▁[808080]⌇ [FF6600]' + boxedContent + ' [C][B][FFD319]Ⓥ[EE82EE]' + boxedName;
-		return '[b][c][ff9000]▁[ffffff]▁[808080]⌇ [FF6600]' + contentVal + ' [C][B][FFD319]Ⓥ[EE82EE]' + nameVal;
-	}
-
-	function wrapGif112Text(innerHtml){
-		return '<span class="gif-112-text" style="color: red; font-weight: bold; color:#FF0000;">' + innerHtml + '</span>';
-	}
-
-	function wrapLineFullSparkle(lineHtml){
-		return '<span class="aura-line-sparkle">' + lineHtml + '</span>';
-	}
-
-	function apply111And112GifToTypedHtml(rawHtml){
-		var clean = String(rawHtml || '')
-			.replace(/<span[^>]*class=["']?gif-112-(?:text|highlight)["']?[^>]*>/gi, '')
-			.replace(/<span[^>]*class=["']?aura-line-sparkle["']?[^>]*>/gi, '')
-			.replace(/<\/span>/gi, '');
-		if (!gifHighlightEnabled) return clean;
-
-		var lines = clean.split(/(<br\s*\/?>|<\/p\s*>)/i);
-		return lines.map(function(part){
-			if (!part) return '';
-			if (/^(?:<br\s*\/?>|<\/p\s*>)$/i.test(part)) return part;
-			var plainCheck = part.replace(/<[^>]+>/g, '').replace(/&nbsp;/gi, ' ').trim();
-			if (!plainCheck) return part;
-
-			var isRedLine = /color\s*:\s*(?:red|#ff0000|#ff3333)/i.test(part);
-			if (isRedLine) return wrapLineFullSparkle(wrapGif112Text(part));
-			return wrapLineFullSparkle(part);
-		}).join('');
-	}
-
-	function renderHexColorPreviewHtml(rawCode){
-		var str = String(rawCode || '')
-			.replace(/&/g, '&amp;')
-			.replace(/</g, '&lt;')
-			.replace(/>/g, '&gt;');
-		str = str.replace(/\[(?:b|c)\]/gi, '');
-		var parts = str.split(/(\[[0-9a-fA-F]{6}\])/g);
-		var out = '';
-		var curColor = '#FF0000';
-		for (var i = 0; i < parts.length; i++) {
-			var seg = parts[i];
-			if (!seg) continue;
-			if (/^\[[0-9a-fA-F]{6}\]$/.test(seg)) curColor = '#' + seg.slice(1, 7);
-			else out += '<span style="color:' + curColor + ';font-weight:bold;">' + seg + '</span>';
-		}
-		return gifHighlightEnabled ? wrapGif112Text(out) : out;
-	}
-
-	function toggleGif112Highlight(){
-		gifHighlightEnabled = !gifHighlightEnabled;
-		generateStyledName(false);
-	}
-
-	function generateStyledName(cycleNext, specificIndex){
-		var nameInput = document.getElementById('genNameInput');
-		var contentInput = document.getElementById('genContentInput');
-		if (typeof specificIndex === 'number') nameStyleIndex = ((specificIndex % 5) + 5) % 5;
-		else if (cycleNext) nameStyleIndex = (nameStyleIndex + 1) % 5;
-
-		var codeStr = buildFormattedNameCode(
-			nameInput ? nameInput.value : '',
-			contentInput ? contentInput.value : '',
-			nameStyleIndex
-		);
-		var outEl = document.getElementById('generatedNameCodeOut');
-		var prevEl = document.getElementById('generatedNamePreviewOut');
-		var hintEl = document.getElementById('menuModeHint');
-		if (outEl) outEl.textContent = codeStr;
-		if (prevEl) prevEl.innerHTML = renderHexColorPreviewHtml(codeStr);
-
-		var gifStatus = gifHighlightEnabled ? ' • Chữ có sẵn h2 đồng nhất aura • Hạt zoom to hơn' : ' • Đang tắt hiệu ứng GIF';
-		if (hintEl) hintEl.textContent = nameStyleLabels[nameStyleIndex] + gifStatus;
-
-		var html = '<b>[ TẠO TÊN • ' + escapePlainText(nameStyleLabels[nameStyleIndex]) + ' ]</b><br><br>' + escapePlainText(codeStr);
-		startCustomTypewriter(html, codeStr.replace(/\r?\n/g, ' / '));
-	}
-
-	function copyGeneratedNameCode(btnEl){
-		var outEl = document.getElementById('generatedNameCodeOut');
-		var text = outEl ? outEl.textContent.trim() : '';
-		if (!text) {
-			generateStyledName(false);
-			outEl = document.getElementById('generatedNameCodeOut');
-			text = outEl ? outEl.textContent.trim() : '';
-		}
-		if (gifHighlightEnabled) {
-			text = '<span style="color: red; font-weight: bold; color:#FF0000;background: url(112.gif)">' + text + '</span>';
-		}
-		copyTextWithFeedback(text, btnEl, 'Copy mã tên');
-	}
-
-	function move(){
-		var lbNo = document.getElementById('lbNo');
-		if (!lbNo) return;
-		var vw = window.innerWidth || document.documentElement.clientWidth || 360;
-		var vh = window.innerHeight || document.documentElement.clientHeight || 640;
-		var btnW = lbNo.offsetWidth || 110;
-		var btnH = lbNo.offsetHeight || 38;
-		var maxX = Math.max(20, vw - btnW - 10);
-		var maxY = Math.max(20, vh - btnH - 10);
-		lbNo.style.position = 'fixed';
-		lbNo.style.left = Math.round(Math.random() * maxX) + 'px';
-		lbNo.style.top = Math.round(Math.random() * maxY) + 'px';
-	}
-
-	function dongy(){
-		selectTextMode('love');
-	}
-</SCRIPT>
+	return gifHighlightEnabled ? wrapGif112Text(out) : out;
+}
+function toggleGif112Highlight(){ gifHighlightEnabled = !gifHighlightEnabled; generateStyledName(false); }
+function generateStyledName(cycleNext, specificIndex){
+	var nameInput = document.getElementById('genNameInput');
+	var contentInput = document.getElementById('genContentInput');
+	if (typeof specificIndex === 'number') nameStyleIndex = ((specificIndex % 5) + 5) % 5;
+	else if (cycleNext) nameStyleIndex = (nameStyleIndex + 1) % 5;
+	var codeStr = buildFormattedNameCode(nameInput ? nameInput.value : '', contentInput ? contentInput.value : '', nameStyleIndex);
+	var outEl = document.getElementById('generatedNameCodeOut');
+	var prevEl = document.getElementById('generatedNamePreviewOut');
+	var hintEl = document.getElementById('menuModeHint');
+	if (outEl) outEl.textContent = codeStr;
+	if (prevEl) prevEl.innerHTML = renderHexColorPreviewHtml(codeStr);
+	if (hintEl) hintEl.textContent = nameStyleLabels[nameStyleIndex] + (gifHighlightEnabled ? ' • Chữ có sẵn h2 đồng nhất aura • Hạt zoom to hơn' : ' • Đang tắt hiệu ứng GIF');
+	startCustomTypewriter('<b>[ TẠO TÊN • ' + escapePlainText(nameStyleLabels[nameStyleIndex]) + ' ]</b><br><br>' + escapePlainText(codeStr), codeStr.replace(/\r?\n/g, ' / '));
+}
+function copyGeneratedNameCode(btnEl){
+	var outEl = document.getElementById('generatedNameCodeOut');
+	var text = outEl ? outEl.textContent.trim() : '';
+	if (!text) { generateStyledName(false); outEl = document.getElementById('generatedNameCodeOut'); text = outEl ? outEl.textContent.trim() : ''; }
+	if (gifHighlightEnabled) text = '<span style="color: red; font-weight: bold; color:#FF0000;background: url(112.gif)">' + text + '</span>';
+	copyTextWithFeedback(text, btnEl, 'Copy mã tên');
+}
+function move(){
+	var lbNo = document.getElementById('lbNo');
+	if (!lbNo) return;
+	var vw = window.innerWidth || 360, vh = window.innerHeight || 640;
+	lbNo.style.position = 'fixed';
+	lbNo.style.left = Math.round(Math.random() * Math.max(20, vw - (lbNo.offsetWidth || 110) - 10)) + 'px';
+	lbNo.style.top = Math.round(Math.random() * Math.max(20, vh - (lbNo.offsetHeight || 38) - 10)) + 'px';
+}
+function dongy(){ selectTextMode('love'); }
+</script>
 </head>
 
 <body onLoad="javascript:teclear();">
@@ -1948,7 +1965,6 @@ flash_title()
 <div id="aura-bg"></div>
 <div id="aura-grid-3d"></div>
 
-<!-- Khung Avatar + Danh hiệu tự xoay 1s ngay trên đầu avatar -->
 <div id="profileVipCard" class="profile-vip-card tier-ultravip">
 	<div class="profile-card-header">
 		<span>✦ HỒ SƠ VIP • KHUNG .WEBP, BG &amp; DANH HIỆU</span>
@@ -2115,25 +2131,15 @@ flash_title()
 				<button type="button" class="menu-small-btn" onclick="applyCustomText()">Áp dụng &amp; ghi</button>
 			</div>
 		</div>
-
 		<div id="genControlsWrap" class="menu-custom-box" style="display:none;">
-			<div class="menu-action-row">
-				<button type="button" class="menu-small-btn" onclick="generateRandomThinh()">Sinh câu mới</button>
-			</div>
+			<div class="menu-action-row"><button type="button" class="menu-small-btn" onclick="generateRandomThinh()">Sinh câu mới (100)</button></div>
 		</div>
-
 		<div id="poemControlsWrap" class="menu-custom-box" style="display:none;">
-			<div class="menu-action-row">
-				<button type="button" class="menu-small-btn" onclick="generateRandomFunnyPoem()">Sinh thơ mới</button>
-			</div>
+			<div class="menu-action-row"><button type="button" class="menu-small-btn" onclick="generateRandomFunnyPoem()">Sinh thơ mới (100)</button></div>
 		</div>
-
 		<div id="loveControlsWrap" class="menu-custom-box" style="display:none;">
-			<div class="menu-action-row">
-				<button type="button" class="menu-small-btn" onclick="generateRandomLove100()">Sinh lời yêu mới</button>
-			</div>
+			<div class="menu-action-row"><button type="button" class="menu-small-btn" onclick="generateRandomLove100()">Sinh lời yêu mới (100)</button></div>
 		</div>
-
 		<div id="nameControlsWrap" class="menu-custom-box" style="display:none;">
 			<input type="text" id="genNameInput" class="menu-input-field" placeholder="Nhập tên (vd: Ngọc Ly)..." />
 			<input type="text" id="genContentInput" class="menu-input-field" placeholder="Nhập nội dung / danh hiệu..." />
@@ -2148,7 +2154,7 @@ flash_title()
 			<div class="name-preview-box" id="generatedNamePreviewOut">▁▁⌇ Nội dung ⓋTên của bạn</div>
 		</div>
 
-		<div class="menu-hint-text" id="menuModeHint">Khung avatar VIP/SVIP/URSVIP/ULTRAVIP + Danh hiệu xoay 1s trên đầu avatar + BG tên đã sẵn sàng.</div>
+		<div class="menu-hint-text" id="menuModeHint">100 thả thính • 100 thơ hài • 100 lời yêu • User Khách + xoay 1s sẵn sàng.</div>
 	</div>
 </div>
 
@@ -2169,40 +2175,28 @@ flash_title()
 			<div class="typewriter-history-title">Lịch sử đã ghi</div>
 			<div id="typedHistoryList"></div>
 		</div>
-		<SCRIPT language="javascript" type="text/javascript">
-presetMensaje = 
-'<span class="preset-unified-text"><font size="3" face="Courier New">&nbsp;&nbsp;&nbsp;  Anh yêu  em... nhiều lắm ...<br></font>'+' <br>'+ 
-'<font size="3">Có những điều thật giản dị và dễ hiểu nhưng đôi khi trong cuộc sống, chúng ta lại phải mất cả một cuộc đời trải nghiệm mới nhận ra nó. Anh cứ  ngỡ mình đã yêu em vì  mái tóc dài, ánh mắt dịu hiền, hay nụ cười hồn nhiên.</font>                <br>           '+
-'<br>           '+
-'<font size="3">Rồi thời gian trôi, có lúc anh lại thấy mình yêu em vì trái tim em nhân hậu, giọng nói dịu dàng ... Anh đã ấp ủ trong lòng và cố gắng suy nghĩ thật nhiều để có thể nói cho em biết  về những điều khiến Anh yêu Em.</font><br>'+
-'                    <br>'+
-'<font size="3">....và rồi ... anh ngồi đếm từng điều một ... 1...2...3... rồi 4...5...6.... bỗng anh thấy mình thật ngốc, bởi con số đó với anh sẽ là bất tận, anh yêu em vì quá nhiều lý do, cuối cùng thì...5...4...3...2… anh nhận ra rằng anh có thể yêu em vì bất cứ điều gì với lý do thật đơn giản …<br>"BỞI VÌ ANH YÊU EM…". Có lẽ nến, mưa, thảo nguyên và cả những dấu "..." sẽ mãi tồn tại và sống mãi <br>trong cuộc đời của anh! </font>  <br> <br>           '+
-'  <font size="3">  Vì trái tim anh đã thuộc về em... dẫu không thể nói hết được, nhưng<br> anh vẫn muốn làm tặng em trang web này!</font>'+
-'                    <br>'+
-'<br>&nbsp;&nbsp;&nbsp;&nbsp;<font>( °·.¸ °-:-</font> <font>ßë¢äüşė</font> <font>I</font> <font>£øvë</font> <font>¥øů</font> <font> -:-° ¸.·° )</font><br>'+
-'<p align="left"> <font face="Courier New" size="3">Copyright 2010 by changtraicuibap™<br>Email:hoanghaivnn_hp@yahoo.com or Y!M: hoanghaivnn_hp</font></p></span>';
+		<script language="javascript" type="text/javascript">
+presetMensaje =
+'<span class="preset-unified-text"><font size="3" face="Courier New">&nbsp;&nbsp;&nbsp;  Anh yêu  em... nhiều lắm ...<br></font><br>' +
+'<font size="3">Có những điều thật giản dị và dễ hiểu nhưng đôi khi trong cuộc sống, chúng ta lại phải mất cả một cuộc đời trải nghiệm mới nhận ra nó. Anh cứ ngỡ mình đã yêu em vì mái tóc dài, ánh mắt dịu hiền, hay nụ cười hồn nhiên.</font><br><br>' +
+'<font size="3">Rồi thời gian trôi, có lúc anh lại thấy mình yêu em vì trái tim em nhân hậu, giọng nói dịu dàng ... Anh đã ấp ủ trong lòng và cố gắng suy nghĩ thật nhiều để có thể nói cho em biết về những điều khiến Anh yêu Em.</font><br><br>' +
+'<font size="3">....và rồi ... anh ngồi đếm từng điều một ... 1...2...3... rồi 4...5...6.... bỗng anh thấy mình thật ngốc, bởi con số đó với anh sẽ là bất tận, anh yêu em vì quá nhiều lý do, cuối cùng thì...5...4...3...2… anh nhận ra rằng anh có thể yêu em vì bất cứ điều gì với lý do thật đơn giản …<br>"BỞI VÌ ANH YÊU EM…". Có lẽ nến, mưa, thảo nguyên và cả những dấu "..." sẽ mãi tồn tại và sống mãi <br>trong cuộc đời của anh!</font><br><br>' +
+'<font size="3">Vì trái tim anh đã thuộc về em... dẫu không thể nói hết được, nhưng<br> anh vẫn muốn làm tặng em trang web này!</font><br><br>' +
+'&nbsp;&nbsp;&nbsp;&nbsp;<font>( °·.¸ °-:-</font> <font>ßë¢äüşė</font> <font>I</font> <font>£øvë</font> <font>¥øů</font> <font> -:-° ¸.·° )</font><br>' +
+'<p align="left"><font face="Courier New" size="3">Copyright 2010 by changtraicuibap™<br>Email:hoanghaivnn_hp@yahoo.com or Y!M: hoanghaivnn_hp</font></p></span>';
 
 mensaje = apply111And112GifToTypedHtml(presetMensaje);
-line = 0;
-cursor = '_';
-rafId = null;
-lastTick = 0;
-accChars = 0;
-typeCharsPerSec = 55;
-userScrolledUp = false;
-typedHistory = [];
+line = 0; cursor = '_'; rafId = null; lastTick = 0; accChars = 0; typeCharsPerSec = 55; userScrolledUp = false; typedHistory = [];
 
 function countVisibleChars(htmlStr){
 	var tmp = document.createElement('div');
 	tmp.innerHTML = String(htmlStr || '');
 	return (tmp.textContent || tmp.innerText || '').length;
 }
-
 function sliceHtmlByVisibleChars(htmlStr, maxVisible){
 	var container = document.createElement('div');
 	container.innerHTML = String(htmlStr || '');
 	var remaining = Math.max(0, Number(maxVisible) || 0);
-
 	function walk(node){
 		if (node.nodeType === 3) {
 			var txt = node.nodeValue || '';
@@ -2216,99 +2210,60 @@ function sliceHtmlByVisibleChars(htmlStr, maxVisible){
 			for (var i = 0; i < children.length; i++) walk(children[i]);
 		}
 	}
-
 	var rootChildren = Array.prototype.slice.call(container.childNodes);
 	for (var i = 0; i < rootChildren.length; i++) walk(rootChildren[i]);
 	return container.innerHTML;
 }
-
 function stripHtmlToPlain(htmlStr){
 	var tmp = document.createElement('div');
 	tmp.innerHTML = String(htmlStr || '');
 	return (tmp.textContent || tmp.innerText || '').replace(/\u00a0/g, ' ').trim();
 }
-
 function pushTypedHistory(summaryText){
 	var clean = String(summaryText || '').trim();
-	if (!clean) return;
-	if (typedHistory.length > 0 && typedHistory[0] === clean) return;
+	if (!clean || (typedHistory.length > 0 && typedHistory[0] === clean)) return;
 	typedHistory.unshift(clean);
 	if (typedHistory.length > 15) typedHistory.pop();
 	renderTypedHistory();
 }
-
 function renderTypedHistory(){
 	var box = document.getElementById('typedHistoryList');
 	if (!box) return;
-	if (typedHistory.length === 0) {
-		box.innerHTML = '<div class="history-item-text" style="color:#cbd5e1;">Chưa có mục mới nào được ghi.</div>';
-		return;
-	}
+	if (typedHistory.length === 0) { box.innerHTML = '<div class="history-item-text" style="color:#cbd5e1;">Chưa có mục mới nào được ghi.</div>'; return; }
 	var html = '';
 	for (var i = 0; i < typedHistory.length; i++) {
-		html +=
-			'<div class="history-item">' +
-				'<div class="history-item-text">' + escapePlainText(typedHistory[i]) + '</div>' +
-				'<button type="button" class="history-item-btn" onclick="copyHistoryItem(' + i + ', this)">Copy</button>' +
-			'</div>';
+		html += '<div class="history-item"><div class="history-item-text">' + escapePlainText(typedHistory[i]) + '</div><button type="button" class="history-item-btn" onclick="copyHistoryItem(' + i + ', this)">Copy</button></div>';
 	}
 	box.innerHTML = html;
 }
-
 function copyTextWithFeedback(text, btnEl, defaultLabel){
 	if (!text) return;
 	function done(){
 		if (!btnEl) return;
 		btnEl.textContent = 'Đã copy';
-		btnEl.className = (btnEl.className.indexOf('typewriter-copy-btn') !== -1)
-			? 'typewriter-copy-btn copied'
-			: 'history-item-btn';
+		if (btnEl.className.indexOf('typewriter-copy-btn') !== -1) btnEl.className = 'typewriter-copy-btn copied';
 		setTimeout(function(){
 			if (!btnEl) return;
 			btnEl.textContent = defaultLabel || 'Copy';
 			if (btnEl.className.indexOf('typewriter-copy-btn') !== -1) btnEl.className = 'typewriter-copy-btn';
 		}, 1200);
 	}
-
-	if (navigator.clipboard && navigator.clipboard.writeText) {
-		navigator.clipboard.writeText(text).then(done).catch(function(){ fallbackCopyText(text, done); });
-	} else {
-		fallbackCopyText(text, done);
-	}
+	if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done).catch(function(){ fallbackCopyText(text, done); });
+	else fallbackCopyText(text, done);
 }
-
 function fallbackCopyText(text, doneCb){
 	var helper = document.createElement('textarea');
-	helper.value = text;
-	helper.setAttribute('readonly', '');
-	helper.style.position = 'fixed';
-	helper.style.left = '-9999px';
-	document.body.appendChild(helper);
-	helper.select();
+	helper.value = text; helper.setAttribute('readonly', ''); helper.style.position = 'fixed'; helper.style.left = '-9999px';
+	document.body.appendChild(helper); helper.select();
 	try { document.execCommand('copy'); } catch (e) {}
 	document.body.removeChild(helper);
 	if (typeof doneCb === 'function') doneCb();
 }
-
 function copyCurrentTypedText(btnEl){
 	var target = document.getElementById('ttecleado');
-	var plain = target ? stripHtmlToPlain(target.innerHTML) : stripHtmlToPlain(mensaje);
-	copyTextWithFeedback(plain, btnEl, 'Copy chữ');
+	copyTextWithFeedback(target ? stripHtmlToPlain(target.innerHTML) : stripHtmlToPlain(mensaje), btnEl, 'Copy chữ');
 }
-
-function copyHistoryItem(idx, btnEl){
-	copyTextWithFeedback(typedHistory[idx] || '', btnEl, 'Copy');
-}
-
-(function(){
-	var box = document.getElementById('typewriterScrollBox');
-	if (!box) return;
-	box.addEventListener('scroll', function(){
-		var nearBottom = (box.scrollHeight - box.scrollTop - box.clientHeight) < 32;
-		userScrolledUp = !nearBottom;
-	}, { passive: true });
-})();
-
+function copyHistoryItem(idx, btnEl){ copyTextWithFeedback(typedHistory[idx] || '', btnEl, 'Copy'); }
 function runTypeFrame(now){
 	var target = document.getElementById('ttecleado');
 	if (!target) return;
@@ -2316,267 +2271,109 @@ function runTypeFrame(now){
 	if (!lastTick) lastTick = now;
 	var dt = Math.min(0.1, (now - lastTick) / 1000);
 	lastTick = now;
-
 	accChars += dt * typeCharsPerSec;
 	var stepCount = Math.floor(accChars);
 	if (stepCount > 0) {
 		accChars -= stepCount;
 		line = Math.min(totalVisible, line + stepCount);
-		var partialHtml = sliceHtmlByVisibleChars(mensaje, line);
-		var activeCursor = (line >= totalVisible) ? '' : cursor;
-		target.innerHTML = partialHtml + activeCursor;
+		target.innerHTML = sliceHtmlByVisibleChars(mensaje, line) + (line >= totalVisible ? '' : cursor);
 	}
-
 	if (line < totalVisible) rafId = window.requestAnimationFrame(runTypeFrame);
 	else rafId = null;
 }
-
 function teclear(){
 	loadProfileFromStorage();
 	renderProfileUI();
 	startTitleRotator();
 	if (rafId) { window.cancelAnimationFrame(rafId); rafId = null; }
-	lastTick = 0;
-	accChars = 0;
+	lastTick = 0; accChars = 0;
 	renderTypedHistory();
 	rafId = window.requestAnimationFrame(runTypeFrame);
 }
-
 function startCustomTypewriter(newHtml, historyLabel){
 	mensaje = apply111And112GifToTypedHtml(newHtml);
-	line = 0;
-	cursor = '_';
-	userScrolledUp = true;
+	line = 0; cursor = '_'; userScrolledUp = true;
 	scrollTypewriterAndMenuToTop();
 	pushTypedHistory(historyLabel || stripHtmlToPlain(newHtml));
 	teclear();
 }
-
 function escapePlainText(str){
-	return String(str || '')
-		.replace(/&/g, '&amp;')
-		.replace(/</g, '&lt;')
-		.replace(/>/g, '&gt;')
-		.replace(/\r?\n/g, '<br>');
+	return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\r?\n/g,'<br>');
 }
-
 function toggleSingleMenu(forceState){
 	var panel = document.getElementById('single-menu-panel');
 	if (!panel) return;
 	var nextOpen = (typeof forceState === 'boolean') ? forceState : (panel.style.display !== 'block');
 	panel.style.display = nextOpen ? 'block' : 'none';
-	if (nextOpen) {
-		setMenuCollapsed(false);
-		scrollTypewriterAndMenuToTop();
-	}
+	if (nextOpen) { setMenuCollapsed(false); scrollTypewriterAndMenuToTop(); }
 }
-
 function setMenuCollapsed(collapsed){
 	var bodyEl = document.getElementById('singleMenuBody');
 	var foldBtn = document.getElementById('menuFoldBtn');
 	if (bodyEl) bodyEl.className = collapsed ? 'drag-menu-body collapsed' : 'drag-menu-body';
 	if (foldBtn) foldBtn.textContent = collapsed ? 'Mở rộng' : 'Thu gọn';
 }
-
 function toggleMenuCollapse(){
 	var bodyEl = document.getElementById('singleMenuBody');
-	if (!bodyEl) return;
-	var isCollapsed = bodyEl.className.indexOf('collapsed') !== -1;
-	setMenuCollapsed(!isCollapsed);
+	if (bodyEl) setMenuCollapsed(bodyEl.className.indexOf('collapsed') !== -1);
 }
-
 function setActiveModeButton(mode){
-	var bPreset = document.getElementById('modePresetBtn');
-	var bCustom = document.getElementById('modeCustomBtn');
-	var bGen = document.getElementById('modeGenBtn');
-	var bPoem = document.getElementById('modePoemBtn');
-	var bLove = document.getElementById('modeLoveBtn');
-	var bName = document.getElementById('modeNameBtn');
-	var customBox = document.getElementById('customEditorWrap');
-	var genBox = document.getElementById('genControlsWrap');
-	var poemBox = document.getElementById('poemControlsWrap');
-	var loveBox = document.getElementById('loveControlsWrap');
-	var nameBox = document.getElementById('nameControlsWrap');
-
-	if (bPreset) bPreset.className = (mode === 'preset') ? 'menu-mode-btn active' : 'menu-mode-btn';
-	if (bCustom) bCustom.className = (mode === 'custom') ? 'menu-mode-btn active' : 'menu-mode-btn';
-	if (bGen) bGen.className = (mode === 'gen') ? 'menu-mode-btn active' : 'menu-mode-btn';
-	if (bPoem) bPoem.className = (mode === 'poem') ? 'menu-mode-btn active' : 'menu-mode-btn';
-	if (bLove) bLove.className = (mode === 'love') ? 'menu-mode-btn active' : 'menu-mode-btn';
-	if (bName) bName.className = (mode === 'name') ? 'menu-mode-btn active' : 'menu-mode-btn';
-
-	if (customBox) customBox.style.display = (mode === 'custom') ? 'block' : 'none';
-	if (genBox) genBox.style.display = (mode === 'gen') ? 'block' : 'none';
-	if (poemBox) poemBox.style.display = (mode === 'poem') ? 'block' : 'none';
-	if (loveBox) loveBox.style.display = (mode === 'love') ? 'block' : 'none';
-	if (nameBox) nameBox.style.display = (mode === 'name') ? 'block' : 'none';
+	var modes = ['preset','custom','gen','poem','love','name'];
+	var ids = ['modePresetBtn','modeCustomBtn','modeGenBtn','modePoemBtn','modeLoveBtn','modeNameBtn'];
+	var wraps = ['','customEditorWrap','genControlsWrap','poemControlsWrap','loveControlsWrap','nameControlsWrap'];
+	for (var i = 0; i < modes.length; i++) {
+		var b = document.getElementById(ids[i]);
+		if (b) b.className = (mode === modes[i]) ? 'menu-mode-btn active' : 'menu-mode-btn';
+		if (wraps[i]) { var w = document.getElementById(wraps[i]); if (w) w.style.display = (mode === modes[i]) ? 'block' : 'none'; }
+	}
 }
-
 function selectTextMode(mode){
 	setActiveModeButton(mode);
 	scrollTypewriterAndMenuToTop();
 	var hint = document.getElementById('menuModeHint');
-
-	if (mode === 'preset') {
-		if (hint) hint.textContent = 'Đang chạy mẫu chữ có sẵn (đồng nhất màu aura).';
-		startCustomTypewriter(presetMensaje, 'Mẫu có sẵn: Anh yêu em... nhiều lắm...');
-	} else if (mode === 'custom') {
-		if (hint) hint.textContent = 'Nhập câu chữ theo ý bạn rồi bấm "Áp dụng & ghi".';
-	} else if (mode === 'gen') {
-		if (hint) hint.textContent = 'Kho thả thính chất • chống lặp • copy ngay ở khung chữ.';
-		generateRandomThinh();
-	} else if (mode === 'poem') {
-		if (hint) hint.textContent = 'Kho thơ hài yêu thả thính • tự sinh không trùng.';
-		generateRandomFunnyPoem();
-	} else if (mode === 'love') {
-		if (hint) hint.textContent = 'Kho lời yêu hài hước tự sinh • chống lặp liên tục.';
-		generateRandomLove100();
-	} else if (mode === 'name') {
-		if (hint) hint.textContent = '5 mẫu tên đầy đủ + ghép chữ 🇦🇧🇨... • xem trước + copy nhanh.';
-		generateStyledName(false);
-	}
+	if (mode === 'preset') { if (hint) hint.textContent = 'Đang chạy mẫu chữ có sẵn.'; startCustomTypewriter(presetMensaje, 'Mẫu có sẵn'); }
+	else if (mode === 'custom') { if (hint) hint.textContent = 'Nhập lời nhắn rồi bấm Áp dụng & ghi.'; }
+	else if (mode === 'gen') { if (hint) hint.textContent = 'Kho 100 thả thính • chống lặp.'; generateRandomThinh(); }
+	else if (mode === 'poem') { if (hint) hint.textContent = 'Kho 100 thơ hài • chống lặp.'; generateRandomFunnyPoem(); }
+	else if (mode === 'love') { if (hint) hint.textContent = 'Kho 100 lời yêu • chống lặp.'; generateRandomLove100(); }
+	else if (mode === 'name') { if (hint) hint.textContent = '5 mẫu tên + 🇦🇧🇨.'; generateStyledName(false); }
 }
-
 function applyCustomText(){
 	var ta = document.getElementById('customTypeText');
 	var raw = ta ? ta.value.trim() : '';
-	if (!raw) return;
-	startCustomTypewriter(escapePlainText(raw), raw);
-}
-
-var thinh100Bank = [
-	'Gặp em xong, linh lực của anh dâng trào như vừa nuốt viên đan dược tăng 99% độ mê.',
-	'Trái đất tròn vo, nhưng điểm dừng của anh chỉ có mình em.',
-	'Tu tiên cả đời mới mong phi thăng, còn gặp em một cái là anh lên thiên đàng luôn rồi!',
-	'Em có biết vì sao Wifi nhà anh yếu không? Vì toàn bộ băng thông đang bận tải hình bóng em!',
-	'Bế quan trăm năm chưa phá được tâm ma, hóa ra tâm ma lớn nhất chính là nụ cười của em.'
-];
-
-var funnyPoem100Bank = [
-	'Trăm năm bia đá cũng mòn,\nGặp em một cái linh hồn bay luôn!',
-	'Trà sữa thì ngọt trân châu,\nCòn anh thì chỉ mong có em.',
-	'Bế quan luyện kiếm bao năm,\nNhìn em cười một cái tâm rụng liền!',
-	'Hôm nay trời đẹp mây xanh,\nCho anh xin phép làm anh của nàng.',
-	'Ăn no rồi lại nằm dài,\nNhớ em một cái bấm hoài không thôi.'
-];
-
-var thinhQueue = [];
-var lastPickedThinh = '';
-var poemQueue = [];
-var lastPickedPoem = '';
-
-function shuffleIndices(len){
-	var arr = [];
-	for (var i = 0; i < len; i++) arr.push(i);
-	for (var j = arr.length - 1; j > 0; j--) {
-		var k = Math.floor(Math.random() * (j + 1));
-		var tmp = arr[j];
-		arr[j] = arr[k];
-		arr[k] = tmp;
-	}
-	return arr;
-}
-
-function nextUniqueThinh(){
-	if (!thinhQueue || thinhQueue.length === 0) thinhQueue = shuffleIndices(thinh100Bank.length);
-	var idx = thinhQueue.pop();
-	var lineText = thinh100Bank[idx];
-	lastPickedThinh = lineText;
-	return lineText;
-}
-
-function nextUniqueFunnyPoem(){
-	if (!poemQueue || poemQueue.length === 0) poemQueue = shuffleIndices(funnyPoem100Bank.length);
-	var idx = poemQueue.pop();
-	var poemText = funnyPoem100Bank[idx];
-	lastPickedPoem = poemText;
-	return poemText;
-}
-
-function generateRandomThinh(){
-	var picked = nextUniqueThinh();
-	var html = '<b>[ THẢ THÍNH AURA ]</b><br><br>' + escapePlainText(picked);
-	startCustomTypewriter(html, picked);
-}
-
-function generateRandomFunnyPoem(){
-	var pickedPoem = nextUniqueFunnyPoem();
-	var html = '<b>[ THƠ HÀI • YÊU THẢ THÍNH ]</b><br><br>' + escapePlainText(pickedPoem);
-	startCustomTypewriter(html, pickedPoem.replace(/\r?\n/g, ' / '));
+	if (raw) startCustomTypewriter(escapePlainText(raw), raw);
 }
 
 (function(){
 	function makeDraggable(handleEl, targetEl, onTapCallback){
 		if (!handleEl || !targetEl) return;
-		var dragging = false;
-		var moved = false;
-		var startX = 0;
-		var startY = 0;
-		var origLeft = 0;
-		var origTop = 0;
-
+		var dragging = false, moved = false, startX = 0, startY = 0, origLeft = 0, origTop = 0;
 		function getPoint(e){
-			if (e.touches && e.touches.length > 0) return { x: e.touches[0].clientX, y: e.touches[0].clientY };
-			if (e.changedTouches && e.changedTouches.length > 0) return { x: e.changedTouches[0].clientX, y: e.changedTouches[0].clientY };
-			return { x: e.clientX, y: e.clientY };
+			var t = (e.touches && e.touches[0]) || (e.changedTouches && e.changedTouches[0]) || e;
+			return { x: t.clientX, y: t.clientY };
 		}
-
 		function onDown(e){
 			if (e.target && e.target.tagName === 'BUTTON') return;
-			var pt = getPoint(e);
-			var rect = targetEl.getBoundingClientRect();
-			dragging = true;
-			moved = false;
-			startX = pt.x;
-			startY = pt.y;
-			origLeft = rect.left;
-			origTop = rect.top;
-			targetEl.style.left = origLeft + 'px';
-			targetEl.style.top = origTop + 'px';
-			targetEl.style.right = 'auto';
-			targetEl.style.bottom = 'auto';
+			var pt = getPoint(e), rect = targetEl.getBoundingClientRect();
+			dragging = true; moved = false; startX = pt.x; startY = pt.y; origLeft = rect.left; origTop = rect.top;
+			targetEl.style.left = origLeft + 'px'; targetEl.style.top = origTop + 'px'; targetEl.style.right = 'auto'; targetEl.style.bottom = 'auto';
 		}
-
 		function onMove(e){
 			if (!dragging) return;
-			var pt = getPoint(e);
-			var dx = pt.x - startX;
-			var dy = pt.y - startY;
-			if (Math.abs(dx) > 5 || Math.abs(dy) > 5) {
-				moved = true;
-				if (e.cancelable) e.preventDefault();
-			}
-			var vw = window.innerWidth || document.documentElement.clientWidth || 360;
-			var vh = window.innerHeight || document.documentElement.clientHeight || 640;
-			var w = targetEl.offsetWidth || 100;
-			var h = targetEl.offsetHeight || 40;
-			targetEl.style.left = Math.round(Math.max(6, Math.min(vw - w - 6, origLeft + dx))) + 'px';
-			targetEl.style.top = Math.round(Math.max(6, Math.min(vh - h - 6, origTop + dy))) + 'px';
+			var pt = getPoint(e), dx = pt.x - startX, dy = pt.y - startY;
+			if (Math.abs(dx) > 5 || Math.abs(dy) > 5) { moved = true; if (e.cancelable) e.preventDefault(); }
+			var vw = window.innerWidth || 360, vh = window.innerHeight || 640;
+			targetEl.style.left = Math.round(Math.max(6, Math.min(vw - (targetEl.offsetWidth || 100) - 6, origLeft + dx))) + 'px';
+			targetEl.style.top = Math.round(Math.max(6, Math.min(vh - (targetEl.offsetHeight || 40) - 6, origTop + dy))) + 'px';
 		}
-
-		function onUp(){
-			if (!dragging) return;
-			dragging = false;
-			if (!moved && typeof onTapCallback === 'function') onTapCallback();
-		}
-
-		handleEl.addEventListener('mousedown', onDown);
-		window.addEventListener('mousemove', onMove, { passive: false });
-		window.addEventListener('mouseup', onUp);
-
-		handleEl.addEventListener('touchstart', onDown, { passive: true });
-		window.addEventListener('touchmove', onMove, { passive: false });
-		window.addEventListener('touchend', onUp, { passive: true });
+		function onUp(){ dragging = false; if (!moved && typeof onTapCallback === 'function') onTapCallback(); }
+		handleEl.addEventListener('mousedown', onDown); window.addEventListener('mousemove', onMove, { passive: false }); window.addEventListener('mouseup', onUp);
+		handleEl.addEventListener('touchstart', onDown, { passive: true }); window.addEventListener('touchmove', onMove, { passive: false }); window.addEventListener('touchend', onUp, { passive: true });
 	}
-
-	var menuBtn = document.getElementById('single-menu-btn');
-	var menuPanel = document.getElementById('single-menu-panel');
-	var menuHeader = document.getElementById('singleMenuHeader');
-
-	makeDraggable(menuBtn, menuBtn, function(){ toggleSingleMenu(); });
-	makeDraggable(menuHeader, menuPanel, null);
+	makeDraggable(document.getElementById('single-menu-btn'), document.getElementById('single-menu-btn'), function(){ toggleSingleMenu(); });
+	makeDraggable(document.getElementById('singleMenuHeader'), document.getElementById('single-menu-panel'), null);
 })();
-</SCRIPT>
+</script>
 	</div>
 </div>
 
