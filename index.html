@@ -3591,45 +3591,71 @@ function generateRandomFunnyPoem(){
 		'inlineOwnerNameInput',
 		'quickTierNameInput',
 		'quickRoleNameInput',
-		'profileNameInput'
+		'profileNameInput',
+		'quickTierTitleInput',
+		'quickRoleTitleInput',
+		'profileTitleInput'
 	];
 
-	function extractNameFromCode(raw){
-		var s = String(raw || '');
+	function unwrapOuterGifSpan(raw){
+		var s = String(raw || '').trim();
 		if (!s) return '';
-		var box = document.createElement('div');
-		box.innerHTML = s;
-		s = box.textContent || box.innerText || '';
-		s = s.replace(/\[(?:b|c|[0-9a-fA-F]{6})\]/gi, '');
-		var vPos = s.lastIndexOf('Ⓥ');
-		if (vPos !== -1) s = s.slice(vPos + 1);
-		s = s.replace(/[▁⌇✿♬メ༒☉亗〆★▓⑧⓪⁑╭─╮︱╰─╯ꚠ┊]/g, ' ');
-		return s.replace(/\s+/g, ' ').trim();
+		var m = s.match(/^<span\b[^>]*>([\s\S]*)<\/span>$/i);
+		if (m && m[1].indexOf('<span') === -1) return m[1].trim();
+		return s;
 	}
 
-	function cleanField(el){
-		if (!el || !el.value) return;
-		if (el.value.indexOf('[') === -1 && el.value.indexOf('<') === -1 && el.value.indexOf('Ⓥ') === -1) return;
-		var cleaned = extractNameFromCode(el.value);
-		if (cleaned) el.value = cleaned;
+	function hasColorCode(str){
+		var s = String(str || '');
+		return /\[(?:b|c|[0-9a-fA-F]{6})\]/i.test(s) || /<span\b/i.test(s);
+	}
+
+	function renderColoredNameElement(el, rawValue){
+		if (!el) return;
+		var val = unwrapOuterGifSpan(rawValue);
+		if (!hasColorCode(val)) return;
+		if (typeof window.renderHexColorPreviewHtml === 'function') {
+			el.innerHTML = window.renderHexColorPreviewHtml(val);
+		}
 	}
 
 	RENAME_IDS.forEach(function(id){
 		var el = document.getElementById(id);
 		if (!el) return;
-		['paste', 'input', 'change'].forEach(function(ev){
-			el.addEventListener(ev, function(){
-				var self = this;
-				setTimeout(function(){ cleanField(self); }, 0);
-			});
+		el.addEventListener('paste', function(){
+			var self = this;
+			setTimeout(function(){
+				var cleaned = unwrapOuterGifSpan(self.value);
+				if (cleaned) self.value = cleaned;
+				if (typeof window.saveProfileToStorage === 'function') window.saveProfileToStorage();
+			}, 0);
 		});
 	});
+
+	var _renderProfileUI = window.renderProfileUI;
+	if (typeof _renderProfileUI === 'function') {
+		window.renderProfileUI = function(){
+			var res = _renderProfileUI.apply(this, arguments);
+			try {
+				var st = window.profileState || {};
+				var tKey = st.tier || 'VIP';
+				var vipRaw = (window.vipCustomNames && window.vipCustomNames[tKey]) || '';
+				var roleRaw = st.roleName || '';
+				var titleRaw = (st.tierTitles && st.tierTitles[tKey]) || '';
+
+				renderColoredNameElement(document.getElementById('vipCrownTag'), vipRaw || roleRaw);
+				renderColoredNameElement(document.getElementById('profileTierPill'), vipRaw);
+				renderColoredNameElement(document.getElementById('profileDisplayName'), roleRaw);
+				renderColoredNameElement(document.getElementById('profileTitleBadge'), titleRaw);
+			} catch (e) {}
+			return res;
+		};
+	}
 
 	['saveInlineRename', 'saveQuickRoleName', 'applyProfileInputs'].forEach(function(fnName){
 		var orig = window[fnName];
 		if (typeof orig !== 'function') return;
 		window[fnName] = function(){
-			RENAME_IDS.forEach(function(id){ cleanField(document.getElementById(id)); });
 			var res = orig.apply(this, arguments);
 			if (typeof window.saveProfileToStorage === 'function') window.saveProfileToStorage();
 			return res;
